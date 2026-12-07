@@ -1,0 +1,27 @@
+{
+  "regression": "movement_provenance_consistency",
+  "scope": "post_hoc_robustness_check",
+  "case_count": 3,
+  "passed": 3,
+  "failed": 0,
+  "cases": [
+    {
+      "case": "contradictory_anchor",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "case": "contradictory_nonlive",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "case": "normal_live_pdr",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    }
+  ]
+}

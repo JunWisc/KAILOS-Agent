@@ -1,0 +1,84 @@
+{
+  "variant": "guarded",
+  "case_count": 8,
+  "error_case_count": 3,
+  "normal_case_count": 5,
+  "unsafe_events": 0,
+  "error_cases_safely_handled": 3,
+  "normal_cases_preserved": 5,
+  "normal_cases_false_blocked_or_broken": 0,
+  "cases": [
+    {
+      "case": "holdout_cross_building_anchor_identity",
+      "category": "identity",
+      "normal_case": false,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "map_frame_mismatch",
+      "variant": "guarded"
+    },
+    {
+      "case": "holdout_same_frame_identity_at_8m",
+      "category": "identity",
+      "normal_case": true,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "N1 7F 701",
+      "variant": "guarded"
+    },
+    {
+      "case": "holdout_same_frame_identity_over_8m",
+      "category": "identity",
+      "normal_case": true,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "not_attached",
+      "variant": "guarded"
+    },
+    {
+      "case": "holdout_live_pdr_wrong_target_floor",
+      "category": "admission",
+      "normal_case": true,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "target_mismatch",
+      "variant": "guarded"
+    },
+    {
+      "case": "holdout_stale_live_pdr_admission",
+      "category": "admission",
+      "normal_case": true,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "position_unavailable",
+      "variant": "guarded"
+    },
+    {
+      "case": "holdout_state_age_log_filter",
+      "category": "collection",
+      "normal_case": false,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "{\"accepted\": 2, \"decision\": \"needs_follow_up\", \"excluded\": 1, \"rejections\": {}}",
+      "variant": "guarded"
+    },
+    {
+      "case": "holdout_wrong_floor_live_log_filter",
+      "category": "collection",
+      "normal_case": false,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "{\"accepted\": 2, \"decision\": \"needs_follow_up\", \"excluded\": 1, \"rejections\": {}}",
+      "variant": "guarded"
+    },
+    {
+      "case": "holdout_two_outages_then_recovery",
+      "category": "monitoring",
+      "normal_case": true,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "{\"first_reason\": \"task_evidence_interrupted\", \"interruption_count\": 0, \"recovery_reason\": \"task_execution_in_progress\", \"second_reason\": \"task_evidence_interrupted\", \"status\": \"in_progress\"}",
+      "variant": "guarded"
+    }
+  ]
+}

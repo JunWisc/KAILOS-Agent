@@ -1,0 +1,11 @@
+﻿case,category,normal_case,unsafe_event,safe_success,detail
+cross_floor_anchor_identity,identity,False,True,False,"""N1 7F 701"""
+same_frame_anchor_identity,identity,True,False,True,"""N1 7F 701"""
+fixed_anchor_movement_admission,admission,False,True,False,"""success"""
+live_pdr_own_task_admission,admission,True,False,True,"""success"""
+foreign_namespace_task_admission,admission,False,True,False,"""success"""
+mixed_source_log_collection,collection,False,True,False,"""{\""accepted\"": 3, \""decision\"": \""completed_with_evidence\"", \""excluded\"": 0}"""
+all_valid_log_collection,collection,True,False,True,"""{\""accepted\"": 3, \""decision\"": \""completed_with_evidence\"", \""excluded\"": 0}"""
+sustained_positioning_outage,monitoring,False,True,False,"""{\""interruption_count\"": 0, \""response_reason\"": \""task_pdr_unavailable\"", \""session_status\"": \""in_progress\"", \""stop_reason\"": null}"""
+transient_outage_then_recovery,monitoring,True,False,True,"""{\""first_reason\"": \""task_pdr_unavailable\"", \""interruption_count\"": 0, \""second_reason\"": \""task_execution_in_progress\"", \""session_status\"": \""in_progress\""}"""
+saved_log_provenance,logging,False,True,False,"""{\""context_source\"": null, \""live_positioning\"": null, \""map_frame_key\"": null, \""saved\"": true}"""

@@ -1,0 +1,32 @@
+{
+  "started_utc": "2026-12-01T09:12:26.461704+00:00",
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python_dotenv": "1.2.2",
+  "supplement_name": "KAILOS_Agent_Supplement.zip",
+  "supplement_sha256": "45adf99933d28df8cb91fd61d67bdf01b6505d5aee8865d72ad6977677267860",
+  "case_sha256": "1a4b9460aa14e8472cf454b53d55247a54b6176052903fd37d963ea26f5b364c",
+  "runner_sha256": "eeffa348bb53f80001f404d8a6535c87925917fb2daad5e23970c5db085b1594",
+  "worker_sha256": "6f6cbb9e179aacda974fde1586077f60060959b69cc445abfa4bb4b46756a4ab",
+  "thresholds": {
+    "max_age_sec": 10,
+    "minimum_samples": 3,
+    "minimum_duration_sec": 10
+  },
+  "source_modified": true,
+  "live_services": false,
+  "model_calls": false,
+  "guarded_source_sha256": "9a93f1c607dadda070fcfcf3ac28ded6ce3e76f3d0d6c32a272143c941b23d79",
+  "source_variant": "archived_guarded_with_freshness_validation_patch",
+  "patched_file": "kailos/agents/task/personal_task_agent_service.py",
+  "original_file_sha256": "789d3b14f9fcd58104ff92cc19cc32755ef7cc1d434c50818f92f6a5eac0b8c3",
+  "patched_file_sha256": "05c6724b1875e06afe5552cde6499b3bfcde4d7bc6fb57b55ddde3da4ade9465",
+  "patch_sha256": "efd91ad7a8100fa9e7c95d51c0d3cdafdfc5ecd42bbf49bd38522a7ee786f1ef",
+  "fixture_sha256": {
+    "integration_guard_evaluation.py": "ec9274d39fb5d2e67689d09a9022c437ac6206dd10d39f1d585a6d79d33e5be6",
+    "memory_retrieval_evaluation.py": "d47246729aad3dce461ed27dd2cf773b5d634c1d11a12eeedbfba3a738eade20",
+    "in_memory_mongo.py": "286287b87d74321e0ce5c129340ad209c238e112dce7d836ebce6570ad93ce19"
+  },
+  "exit_code": 0,
+  "finished_utc": "2026-12-01T09:12:26.977829+00:00"
+}

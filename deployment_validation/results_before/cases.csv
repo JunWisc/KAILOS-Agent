@@ -1,0 +1,8 @@
+﻿case,configuration,raw,accepted,unique_stored_observations,decision,expected_raw,expected_accepted,expected_unique_stored_observations,expected_decision,matches_predefined_record_count_policy,distinct_observation_shortfall_at_completion,duration_sec,excluded_by_reason,immediate_retry_throttled
+D01_fresh_distinct,default,3,3,3,completed_with_evidence,3,3,3,completed_with_evidence,True,False,122.5,{},
+D02_delayed_30s,default,3,0,3,needs_follow_up,3,0,3,needs_follow_up,True,False,122.5,"{""state_too_old"": 3}",
+D03_delayed_90s,default,3,0,3,needs_follow_up,3,0,3,needs_follow_up,True,False,122.5,"{""state_too_old"": 3}",
+D04_delayed_130s,default,0,0,0,needs_follow_up,0,0,0,needs_follow_up,True,False,122.5,{},
+D05_repeated_observation_default,default,2,1,1,needs_follow_up,2,1,1,needs_follow_up,True,False,122.5,"{""state_too_old"": 1}",True
+S01_distinct_unthrottled,unthrottled_stress,3,3,3,completed_with_evidence,3,3,3,completed_with_evidence,True,False,122.5,{},
+S02_repeated_unthrottled,unthrottled_stress,3,3,1,completed_with_evidence,3,3,1,completed_with_evidence,True,True,122.5,{},

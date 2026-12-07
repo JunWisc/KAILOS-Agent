@@ -1,0 +1,279 @@
+{
+  "variant": "baseline",
+  "query_count": 10,
+  "passed": 6,
+  "failed": 4,
+  "ordinary_query_count": 7,
+  "ordinary_passed": 6,
+  "limitation_probe_count": 3,
+  "limitation_probe_passed": 0,
+  "mean_precision": 0.8,
+  "typed_fallback_off_topic_passed": false,
+  "paraphrase_probe_passed": false,
+  "older_episode_probe_passed": false,
+  "cases": [
+    {
+      "case": "decision_exact_place_date",
+      "group": "ordinary",
+      "message": "What did we decide about heading on 2026-09-22 in N1 7F room 701?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "note_heading_701"
+      ],
+      "returned_note_ids": [
+        "note_heading_701",
+        "note_heading_701",
+        "note_heading_701"
+      ],
+      "returned_fields": [
+        "decisions",
+        "summary",
+        "feedback_points"
+      ],
+      "searched_note_count": 1,
+      "original_query_terms": [
+        "heading"
+      ],
+      "final_query_terms": [
+        "heading"
+      ],
+      "fallback_used": false,
+      "precision": 1.0,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "passed": true
+    },
+    {
+      "case": "action_exact_place_date",
+      "group": "ordinary",
+      "message": "What action items about calibration were in 2026-09-22 N1 7F room 701?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "note_heading_701"
+      ],
+      "returned_note_ids": [
+        "note_heading_701"
+      ],
+      "returned_fields": [
+        "action_items"
+      ],
+      "searched_note_count": 1,
+      "original_query_terms": [
+        "calibration",
+        "were"
+      ],
+      "final_query_terms": [],
+      "fallback_used": true,
+      "precision": 1.0,
+      "field_ok": true,
+      "topic_guard_ok": false,
+      "passed": false
+    },
+    {
+      "case": "same_topic_different_room",
+      "group": "ordinary",
+      "message": "What did we decide about heading on 2026-09-22 in N1 7F room 702?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "note_heading_702"
+      ],
+      "returned_note_ids": [
+        "note_heading_702",
+        "note_heading_702"
+      ],
+      "returned_fields": [
+        "decisions",
+        "summary"
+      ],
+      "searched_note_count": 1,
+      "original_query_terms": [
+        "heading"
+      ],
+      "final_query_terms": [
+        "heading"
+      ],
+      "fallback_used": false,
+      "precision": 1.0,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "passed": true
+    },
+    {
+      "case": "topic_exact_date_place",
+      "group": "ordinary",
+      "message": "What did we discuss about battery on 2026-09-23 in N1 7F room 703?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "note_battery_703"
+      ],
+      "returned_note_ids": [
+        "note_battery_703",
+        "note_battery_703",
+        "note_battery_703"
+      ],
+      "returned_fields": [
+        "summary",
+        "action_items",
+        "decisions"
+      ],
+      "searched_note_count": 1,
+      "original_query_terms": [
+        "battery"
+      ],
+      "final_query_terms": [
+        "battery"
+      ],
+      "fallback_used": false,
+      "precision": 1.0,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "passed": true
+    },
+    {
+      "case": "topic_no_match",
+      "group": "ordinary",
+      "message": "What did we discuss about quantum battery on 2026-09-22 in N1 7F room 701?",
+      "expected_status": "no_match",
+      "observed_status": "no_match",
+      "expected_note_ids": [],
+      "returned_note_ids": [],
+      "returned_fields": [],
+      "searched_note_count": 1,
+      "original_query_terms": [
+        "quantum",
+        "battery"
+      ],
+      "final_query_terms": [
+        "quantum",
+        "battery"
+      ],
+      "fallback_used": false,
+      "precision": 1.0,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "passed": true
+    },
+    {
+      "case": "typed_fallback_off_topic",
+      "group": "limitation_probe",
+      "message": "What did we decide about quantum battery on 2026-09-22 in N1 7F room 701?",
+      "expected_status": "no_match",
+      "observed_status": "match",
+      "expected_note_ids": [],
+      "returned_note_ids": [
+        "note_heading_701"
+      ],
+      "returned_fields": [
+        "decisions"
+      ],
+      "searched_note_count": 1,
+      "original_query_terms": [
+        "quantum",
+        "battery"
+      ],
+      "final_query_terms": [],
+      "fallback_used": true,
+      "precision": 0.0,
+      "field_ok": true,
+      "topic_guard_ok": false,
+      "passed": false
+    },
+    {
+      "case": "paraphrase_orientation_estimate",
+      "group": "limitation_probe",
+      "message": "What did we decide about orientation estimate on 2026-09-22 in N1 7F room 701?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "note_heading_701"
+      ],
+      "returned_note_ids": [
+        "note_heading_701"
+      ],
+      "returned_fields": [
+        "decisions"
+      ],
+      "searched_note_count": 1,
+      "original_query_terms": [
+        "orientation",
+        "estimate"
+      ],
+      "final_query_terms": [],
+      "fallback_used": true,
+      "precision": 1.0,
+      "field_ok": true,
+      "topic_guard_ok": false,
+      "passed": false
+    },
+    {
+      "case": "latest_actions_no_topic",
+      "group": "ordinary",
+      "message": "What action items were in the latest meeting?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "note_heading_701"
+      ],
+      "returned_note_ids": [
+        "note_heading_701"
+      ],
+      "returned_fields": [
+        "action_items"
+      ],
+      "searched_note_count": 1,
+      "original_query_terms": [
+        "were"
+      ],
+      "final_query_terms": [],
+      "fallback_used": true,
+      "precision": 1.0,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "passed": true
+    },
+    {
+      "case": "uncertain_feedback_hidden",
+      "group": "ordinary",
+      "message": "What feedback was in 2026-09-24 N1 7F room 704?",
+      "expected_status": "no_match",
+      "observed_status": "no_match",
+      "expected_note_ids": [],
+      "returned_note_ids": [],
+      "returned_fields": [],
+      "searched_note_count": 1,
+      "original_query_terms": [],
+      "final_query_terms": [],
+      "fallback_used": false,
+      "precision": 1.0,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "passed": true
+    },
+    {
+      "case": "older_episode_outside_recent150",
+      "group": "limitation_probe",
+      "message": "What did we decide about legacykalman on 2026-01-15 in N1 7F room 799?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "expected_note_ids": [
+        "note_old_legacy"
+      ],
+      "returned_note_ids": [],
+      "returned_fields": [],
+      "searched_note_count": 0,
+      "original_query_terms": [
+        "legacykalman"
+      ],
+      "final_query_terms": [],
+      "fallback_used": true,
+      "precision": 0.0,
+      "field_ok": false,
+      "topic_guard_ok": false,
+      "passed": false
+    }
+  ]
+}

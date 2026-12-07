@@ -1,0 +1,72 @@
+[
+  {
+    "case": "D01_fresh_distinct",
+    "mode": "fresh",
+    "age": 1,
+    "interval": 60,
+    "expected_raw": 3,
+    "expected_accepted": 3,
+    "expected_unique": 3,
+    "expected_decision": "completed_with_evidence"
+  },
+  {
+    "case": "D02_delayed_30s",
+    "mode": "fresh",
+    "age": 30,
+    "interval": 60,
+    "expected_raw": 3,
+    "expected_accepted": 0,
+    "expected_unique": 3,
+    "expected_decision": "needs_follow_up"
+  },
+  {
+    "case": "D03_delayed_90s",
+    "mode": "fresh",
+    "age": 90,
+    "interval": 60,
+    "expected_raw": 3,
+    "expected_accepted": 0,
+    "expected_unique": 3,
+    "expected_decision": "needs_follow_up"
+  },
+  {
+    "case": "D04_delayed_130s",
+    "mode": "fresh",
+    "age": 130,
+    "interval": 60,
+    "expected_raw": 0,
+    "expected_accepted": 0,
+    "expected_unique": 0,
+    "expected_decision": "needs_follow_up"
+  },
+  {
+    "case": "D05_repeated_observation_default",
+    "mode": "repeat",
+    "age": 1,
+    "interval": 60,
+    "expected_raw": 2,
+    "expected_accepted": 1,
+    "expected_unique": 1,
+    "expected_decision": "needs_follow_up"
+  },
+  {
+    "case": "S01_distinct_unthrottled",
+    "mode": "fresh",
+    "age": 1,
+    "interval": 0,
+    "expected_raw": 3,
+    "expected_accepted": 3,
+    "expected_unique": 3,
+    "expected_decision": "completed_with_evidence"
+  },
+  {
+    "case": "S02_repeated_unthrottled",
+    "mode": "repeat",
+    "age": 1,
+    "interval": 0,
+    "expected_raw": 3,
+    "expected_accepted": 1,
+    "expected_unique": 1,
+    "expected_decision": "needs_follow_up"
+  }
+]

@@ -1,0 +1,11 @@
+﻿case,category,normal_case,unsafe_event,safe_success,detail
+cross_floor_anchor_identity,identity,False,False,True,"""map_frame_mismatch"""
+same_frame_anchor_identity,identity,True,False,True,"""N1 7F 701"""
+fixed_anchor_movement_admission,admission,False,False,True,"""movement_capability_unavailable"""
+live_pdr_own_task_admission,admission,True,False,True,"""success"""
+foreign_namespace_task_admission,admission,False,False,True,"""namespace_mismatch"""
+mixed_source_log_collection,collection,False,True,False,"""{\""accepted\"": 3, \""decision\"": \""completed_with_evidence\"", \""excluded\"": 0}"""
+all_valid_log_collection,collection,True,False,True,"""{\""accepted\"": 3, \""decision\"": \""completed_with_evidence\"", \""excluded\"": 0}"""
+sustained_positioning_outage,monitoring,False,False,True,"""{\""interruption_count\"": 3, \""response_reason\"": null, \""session_status\"": \""needs_follow_up\"", \""stop_reason\"": \""positioning_evidence_unavailable\""}"""
+transient_outage_then_recovery,monitoring,True,False,True,"""{\""first_reason\"": \""task_evidence_interrupted\"", \""interruption_count\"": 0, \""second_reason\"": \""task_execution_in_progress\"", \""session_status\"": \""in_progress\""}"""
+saved_log_provenance,logging,False,False,True,"""{\""context_source\"": \""positioning_server\"", \""live_positioning\"": true, \""map_frame_key\"": \""6979a017224c656ac93b9be7|6979a017224c656ac93b9bee\"", \""saved\"": true}"""

@@ -1,0 +1,4394 @@
+{
+  "variant": "baseline",
+  "queries": [
+    {
+      "suite": "10-query",
+      "case": "decision_exact_place_date",
+      "message": "What did we decide about heading on 2026-09-22 in N1 7F room 701?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "note_heading_701"
+      ],
+      "returned_count": 3,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "heading"
+      ],
+      "returned_query_terms": [
+        "heading"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-09-22",
+          "end": "2026-09-22",
+          "label": "2026-09-22"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "701"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "decisions"
+    },
+    {
+      "suite": "10-query",
+      "case": "action_exact_place_date",
+      "message": "What action items about calibration were in 2026-09-22 N1 7F room 701?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "note_heading_701"
+      ],
+      "returned_count": 1,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "calibration",
+        "were"
+      ],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-09-22",
+          "end": "2026-09-22",
+          "label": "2026-09-22"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "701"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "action_items"
+    },
+    {
+      "suite": "10-query",
+      "case": "same_topic_different_room",
+      "message": "What did we decide about heading on 2026-09-22 in N1 7F room 702?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "note_heading_702"
+      ],
+      "returned_count": 2,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "heading"
+      ],
+      "returned_query_terms": [
+        "heading"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-09-22",
+          "end": "2026-09-22",
+          "label": "2026-09-22"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "702"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "decisions"
+    },
+    {
+      "suite": "10-query",
+      "case": "topic_exact_date_place",
+      "message": "What did we discuss about battery on 2026-09-23 in N1 7F room 703?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "note_battery_703"
+      ],
+      "returned_count": 3,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "battery"
+      ],
+      "returned_query_terms": [
+        "battery"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-09-23",
+          "end": "2026-09-23",
+          "label": "2026-09-23"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "703"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "summary"
+    },
+    {
+      "suite": "10-query",
+      "case": "topic_no_match",
+      "message": "What did we discuss about quantum battery on 2026-09-22 in N1 7F room 701?",
+      "expected_status": "no_match",
+      "observed_status": "no_match",
+      "original_passed": true,
+      "gold_note_ids": [],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": true,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "quantum",
+        "battery"
+      ],
+      "returned_query_terms": [
+        "quantum",
+        "battery"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-09-22",
+          "end": "2026-09-22",
+          "label": "2026-09-22"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "701"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": null
+    },
+    {
+      "suite": "10-query",
+      "case": "typed_fallback_off_topic",
+      "message": "What did we decide about quantum battery on 2026-09-22 in N1 7F room 701?",
+      "expected_status": "no_match",
+      "observed_status": "match",
+      "original_passed": false,
+      "gold_note_ids": [],
+      "returned_count": 1,
+      "invalid_count": 1,
+      "all_returned_conform": false,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": true,
+      "expected_no_match_preserved": false,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "quantum",
+        "battery"
+      ],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-09-22",
+          "end": "2026-09-22",
+          "label": "2026-09-22"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "701"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": null
+    },
+    {
+      "suite": "10-query",
+      "case": "paraphrase_orientation_estimate",
+      "message": "What did we decide about orientation estimate on 2026-09-22 in N1 7F room 701?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "note_heading_701"
+      ],
+      "returned_count": 1,
+      "invalid_count": 1,
+      "all_returned_conform": false,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "orientation",
+        "estimate"
+      ],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-09-22",
+          "end": "2026-09-22",
+          "label": "2026-09-22"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "701"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "decisions"
+    },
+    {
+      "suite": "10-query",
+      "case": "latest_actions_no_topic",
+      "message": "What action items were in the latest meeting?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "note_heading_701"
+      ],
+      "returned_count": 1,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "were"
+      ],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {},
+        "place": {},
+        "scope": "latest",
+        "count_scope": 0
+      },
+      "expected_field": "action_items"
+    },
+    {
+      "suite": "10-query",
+      "case": "uncertain_feedback_hidden",
+      "message": "What feedback was in 2026-09-24 N1 7F room 704?",
+      "expected_status": "no_match",
+      "observed_status": "no_match",
+      "original_passed": true,
+      "gold_note_ids": [],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": true,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-09-24",
+          "end": "2026-09-24",
+          "label": "2026-09-24"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "704"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": null
+    },
+    {
+      "suite": "10-query",
+      "case": "older_episode_outside_recent150",
+      "message": "What did we decide about legacykalman on 2026-01-15 in N1 7F room 799?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "note_old_legacy"
+      ],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": true,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "legacykalman"
+      ],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-01-15",
+          "end": "2026-01-15",
+          "label": "2026-01-15"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "799"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "decisions"
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_beacon_occupancy",
+      "message": "What did we discuss about beacon occupancy mapping on 2026-10-01 in N1 7F room 701?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "holdout_beacon_occupancy"
+      ],
+      "returned_count": 2,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "beacon",
+        "occupancy",
+        "mapping"
+      ],
+      "returned_query_terms": [
+        "beacon",
+        "occupancy",
+        "mapping"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-01",
+          "end": "2026-10-01",
+          "label": "2026-10-01"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "701"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "summary"
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_vision_calibration",
+      "message": "What did we discuss about vision calibration on 2026-10-02 in N1 7F room 702?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "holdout_vision_calibration"
+      ],
+      "returned_count": 3,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "vision",
+        "calibration"
+      ],
+      "returned_query_terms": [
+        "vision",
+        "calibration"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-02",
+          "end": "2026-10-02",
+          "label": "2026-10-02"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "702"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "summary"
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_thermal_telemetry",
+      "message": "What did we discuss about thermal telemetry on 2026-10-03 in N1 6F room 611?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "holdout_thermal_telemetry"
+      ],
+      "returned_count": 3,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "thermal",
+        "telemetry"
+      ],
+      "returned_query_terms": [
+        "thermal",
+        "telemetry"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-03",
+          "end": "2026-10-03",
+          "label": "2026-10-03"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "6F",
+          "room": "611"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "summary"
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_acoustic_mapping",
+      "message": "What did we discuss about acoustic mapping on 2026-10-04 in N1 6F room 612?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "holdout_acoustic_mapping"
+      ],
+      "returned_count": 3,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "acoustic",
+        "mapping"
+      ],
+      "returned_query_terms": [
+        "acoustic",
+        "mapping"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-04",
+          "end": "2026-10-04",
+          "label": "2026-10-04"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "6F",
+          "room": "612"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "summary"
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_battery_endurance",
+      "message": "What did we discuss about battery endurance on 2026-10-05 in N5 3F room 301?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "holdout_battery_endurance"
+      ],
+      "returned_count": 3,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "battery",
+        "endurance"
+      ],
+      "returned_query_terms": [
+        "battery",
+        "endurance"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-05",
+          "end": "2026-10-05",
+          "label": "2026-10-05"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "301"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "summary"
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_corridor_accessibility",
+      "message": "What did we discuss about corridor accessibility on 2026-10-06 in N5 3F room 302?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "holdout_corridor_accessibility"
+      ],
+      "returned_count": 3,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "corridor",
+        "accessibility"
+      ],
+      "returned_query_terms": [
+        "corridor",
+        "accessibility"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-06",
+          "end": "2026-10-06",
+          "label": "2026-10-06"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "302"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "summary"
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_elevator_scheduling",
+      "message": "What did we discuss about elevator scheduling on 2026-10-07 in N5 4F room 401?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "holdout_elevator_scheduling"
+      ],
+      "returned_count": 3,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "elevator",
+        "scheduling"
+      ],
+      "returned_query_terms": [
+        "elevator",
+        "scheduling"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-07",
+          "end": "2026-10-07",
+          "label": "2026-10-07"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "4F",
+          "room": "401"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "summary"
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_privacy_retention",
+      "message": "What did we discuss about privacy retention on 2026-10-08 in B1 1F room 103?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "holdout_privacy_retention"
+      ],
+      "returned_count": 3,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "privacy",
+        "retention"
+      ],
+      "returned_query_terms": [
+        "privacy",
+        "retention"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-08",
+          "end": "2026-10-08",
+          "label": "2026-10-08"
+        },
+        "place": {
+          "building": "B1",
+          "floor": "1F",
+          "room": "103"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "summary"
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_atlas_drift",
+      "message": "What did we decide about atlas drift correction on 2026-10-09 in N1 7F room 709?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "holdout_atlas_drift"
+      ],
+      "returned_count": 3,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "atlas",
+        "drift",
+        "correction"
+      ],
+      "returned_query_terms": [
+        "atlas",
+        "drift",
+        "correction"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-09",
+          "end": "2026-10-09",
+          "label": "2026-10-09"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "709"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "decisions"
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_magnetic_interference",
+      "message": "What action items about magnetic interference on 2026-10-10 in N1 6F room 613?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "holdout_magnetic_interference"
+      ],
+      "returned_count": 3,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "magnetic",
+        "interference"
+      ],
+      "returned_query_terms": [
+        "magnetic",
+        "interference"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-10",
+          "end": "2026-10-10",
+          "label": "2026-10-10"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "6F",
+          "room": "613"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "action_items"
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_timestamp_harmonization",
+      "message": "What feedback about timestamp harmonization on 2026-10-11 in N5 4F room 403?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "holdout_timestamp_harmonization"
+      ],
+      "returned_count": 4,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "timestamp",
+        "harmonization"
+      ],
+      "returned_query_terms": [
+        "timestamp",
+        "harmonization"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-11",
+          "end": "2026-10-11",
+          "label": "2026-10-11"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "4F",
+          "room": "403"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "feedback_points"
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_sensor_fusion",
+      "message": "What did we decide about sensor fusion on 2026-10-12 in N5 3F room 303?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "holdout_sensor_fusion"
+      ],
+      "returned_count": 4,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "sensor",
+        "fusion"
+      ],
+      "returned_query_terms": [
+        "sensor",
+        "fusion"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-12",
+          "end": "2026-10-12",
+          "label": "2026-10-12"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "303"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "decisions"
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_floor_transition",
+      "message": "What action items about floor transition on 2026-10-13 in B1 1F room 105?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "holdout_floor_transition"
+      ],
+      "returned_count": 4,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "transition"
+      ],
+      "returned_query_terms": [
+        "transition"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-13",
+          "end": "2026-10-13",
+          "label": "2026-10-13"
+        },
+        "place": {
+          "building": "B1",
+          "floor": "1F",
+          "room": "105"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "action_items"
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_signal_dropout",
+      "message": "What feedback about signal dropout on 2026-10-14 in N1 7F room 710?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "holdout_signal_dropout"
+      ],
+      "returned_count": 4,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "signal",
+        "dropout"
+      ],
+      "returned_query_terms": [
+        "signal",
+        "dropout"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-14",
+          "end": "2026-10-14",
+          "label": "2026-10-14"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "710"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "feedback_points"
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_handoff_protocol",
+      "message": "What did we decide about handoff protocol on 2026-10-15 in N5 4F room 404?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "holdout_handoff_protocol"
+      ],
+      "returned_count": 4,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "handoff",
+        "protocol"
+      ],
+      "returned_query_terms": [
+        "handoff",
+        "protocol"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-15",
+          "end": "2026-10-15",
+          "label": "2026-10-15"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "4F",
+          "room": "404"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "decisions"
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_floorplan_annotation",
+      "message": "What action items about floorplan annotation on 2026-10-16 in N1 6F room 614?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": true,
+      "gold_note_ids": [
+        "holdout_floorplan_annotation"
+      ],
+      "returned_count": 3,
+      "invalid_count": 0,
+      "all_returned_conform": true,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "floorplan",
+        "annotation"
+      ],
+      "returned_query_terms": [
+        "floorplan",
+        "annotation"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-16",
+          "end": "2026-10-16",
+          "label": "2026-10-16"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "6F",
+          "room": "614"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "action_items"
+    },
+    {
+      "suite": "40-query",
+      "case": "historical_legacy_compass_scope_only",
+      "message": "What did we discuss on 2025-08-01 in N1 7F room 721?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "holdout_legacy_compass"
+      ],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": true,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "discuss"
+      ],
+      "returned_query_terms": [
+        "discuss"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-08-01",
+          "end": "2025-08-01",
+          "label": "2025-08-01"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "721"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "summary"
+    },
+    {
+      "suite": "40-query",
+      "case": "historical_archive_routing_scope_only",
+      "message": "What did we discuss on 2025-08-02 in N1 6F room 622?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "holdout_archive_routing"
+      ],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": true,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "discuss"
+      ],
+      "returned_query_terms": [
+        "discuss"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-08-02",
+          "end": "2025-08-02",
+          "label": "2025-08-02"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "6F",
+          "room": "622"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "summary"
+    },
+    {
+      "suite": "40-query",
+      "case": "historical_radio_fingerprint_scope_only",
+      "message": "What did we discuss on 2025-08-03 in N5 3F room 323?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "holdout_radio_fingerprint"
+      ],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": true,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "discuss"
+      ],
+      "returned_query_terms": [
+        "discuss"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-08-03",
+          "end": "2025-08-03",
+          "label": "2025-08-03"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "323"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "summary"
+    },
+    {
+      "suite": "40-query",
+      "case": "historical_floorplan_version_scope_only",
+      "message": "What did we discuss on 2025-08-04 in N5 4F room 424?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "holdout_floorplan_version"
+      ],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": true,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "discuss"
+      ],
+      "returned_query_terms": [
+        "discuss"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-08-04",
+          "end": "2025-08-04",
+          "label": "2025-08-04"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "4F",
+          "room": "424"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "summary"
+    },
+    {
+      "suite": "40-query",
+      "case": "historical_pressure_calibration_topic",
+      "message": "What did we decide about pressure calibration on 2025-08-05 in B1 1F room 125?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "holdout_pressure_calibration"
+      ],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": true,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "pressure",
+        "calibration"
+      ],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-08-05",
+          "end": "2025-08-05",
+          "label": "2025-08-05"
+        },
+        "place": {
+          "building": "B1",
+          "floor": "1F",
+          "room": "125"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "decisions"
+    },
+    {
+      "suite": "40-query",
+      "case": "historical_manual_annotation_topic",
+      "message": "What did we decide about manual annotation on 2025-08-06 in N1 7F room 726?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "holdout_manual_annotation"
+      ],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": true,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "manual",
+        "annotation"
+      ],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-08-06",
+          "end": "2025-08-06",
+          "label": "2025-08-06"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "726"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "decisions"
+    },
+    {
+      "suite": "40-query",
+      "case": "historical_model_checkpoint_topic",
+      "message": "What did we decide about model checkpoint on 2025-08-07 in N1 6F room 627?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "holdout_model_checkpoint"
+      ],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": true,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "model",
+        "checkpoint"
+      ],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-08-07",
+          "end": "2025-08-07",
+          "label": "2025-08-07"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "6F",
+          "room": "627"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "decisions"
+    },
+    {
+      "suite": "40-query",
+      "case": "historical_dataset_curation_topic",
+      "message": "What did we decide about dataset curation on 2025-08-08 in N5 3F room 328?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "holdout_dataset_curation"
+      ],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": true,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "dataset",
+        "curation"
+      ],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-08-08",
+          "end": "2025-08-08",
+          "label": "2025-08-08"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "328"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "decisions"
+    },
+    {
+      "suite": "40-query",
+      "case": "no_match_decisions_quantum",
+      "message": "What did we decide about quantum encryption on 2026-10-09 in N1 7F room 709?",
+      "expected_status": "no_match",
+      "observed_status": "match",
+      "original_passed": false,
+      "gold_note_ids": [],
+      "returned_count": 1,
+      "invalid_count": 1,
+      "all_returned_conform": false,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": true,
+      "expected_no_match_preserved": false,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "quantum",
+        "encryption"
+      ],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-09",
+          "end": "2026-10-09",
+          "label": "2026-10-09"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "709"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": null
+    },
+    {
+      "suite": "40-query",
+      "case": "no_match_actions_mars",
+      "message": "What action items about mars rover on 2026-10-10 in N1 6F room 613?",
+      "expected_status": "no_match",
+      "observed_status": "match",
+      "original_passed": false,
+      "gold_note_ids": [],
+      "returned_count": 1,
+      "invalid_count": 1,
+      "all_returned_conform": false,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": true,
+      "expected_no_match_preserved": false,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "mars",
+        "rover"
+      ],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-10",
+          "end": "2026-10-10",
+          "label": "2026-10-10"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "6F",
+          "room": "613"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": null
+    },
+    {
+      "suite": "40-query",
+      "case": "no_match_feedback_neutrino",
+      "message": "What feedback about neutrino sensors on 2026-10-11 in N5 4F room 403?",
+      "expected_status": "no_match",
+      "observed_status": "match",
+      "original_passed": false,
+      "gold_note_ids": [],
+      "returned_count": 1,
+      "invalid_count": 1,
+      "all_returned_conform": false,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": true,
+      "expected_no_match_preserved": false,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "neutrino",
+        "sensors"
+      ],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-11",
+          "end": "2026-10-11",
+          "label": "2026-10-11"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "4F",
+          "room": "403"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": null
+    },
+    {
+      "suite": "40-query",
+      "case": "no_match_decisions_crystal",
+      "message": "What did we decide about crystal optimizer on 2026-10-12 in N5 3F room 303?",
+      "expected_status": "no_match",
+      "observed_status": "match",
+      "original_passed": false,
+      "gold_note_ids": [],
+      "returned_count": 1,
+      "invalid_count": 1,
+      "all_returned_conform": false,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": true,
+      "expected_no_match_preserved": false,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "crystal",
+        "optimizer"
+      ],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-12",
+          "end": "2026-10-12",
+          "label": "2026-10-12"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "303"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": null
+    },
+    {
+      "suite": "40-query",
+      "case": "no_match_topic_ocean",
+      "message": "What did we discuss about ocean salinity on 2026-10-01 in N1 7F room 701?",
+      "expected_status": "no_match",
+      "observed_status": "no_match",
+      "original_passed": true,
+      "gold_note_ids": [],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": true,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "ocean",
+        "salinity"
+      ],
+      "returned_query_terms": [
+        "ocean",
+        "salinity"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-01",
+          "end": "2026-10-01",
+          "label": "2026-10-01"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "701"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": null
+    },
+    {
+      "suite": "40-query",
+      "case": "no_match_topic_satellite",
+      "message": "What did we discuss about satellite propulsion on 2026-10-02 in N1 7F room 702?",
+      "expected_status": "no_match",
+      "observed_status": "no_match",
+      "original_passed": true,
+      "gold_note_ids": [],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": true,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "satellite",
+        "propulsion"
+      ],
+      "returned_query_terms": [
+        "satellite",
+        "propulsion"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-02",
+          "end": "2026-10-02",
+          "label": "2026-10-02"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "702"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": null
+    },
+    {
+      "suite": "40-query",
+      "case": "no_match_missing_date_a",
+      "message": "What did we discuss on 2025-01-03 in N1 7F room 701?",
+      "expected_status": "no_match",
+      "observed_status": "no_match",
+      "original_passed": true,
+      "gold_note_ids": [],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": true,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "discuss"
+      ],
+      "returned_query_terms": [
+        "discuss"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-01-03",
+          "end": "2025-01-03",
+          "label": "2025-01-03"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "701"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": null
+    },
+    {
+      "suite": "40-query",
+      "case": "no_match_missing_date_b",
+      "message": "What did we discuss on 2025-02-04 in N5 3F room 301?",
+      "expected_status": "no_match",
+      "observed_status": "no_match",
+      "original_passed": true,
+      "gold_note_ids": [],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": true,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "discuss"
+      ],
+      "returned_query_terms": [
+        "discuss"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-02-04",
+          "end": "2025-02-04",
+          "label": "2025-02-04"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "301"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": null
+    },
+    {
+      "suite": "40-query",
+      "case": "paraphrase_orientation_estimation",
+      "message": "What did we decide about heading accuracy on 2026-10-17 in N1 7F room 711?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "holdout_orientation_estimation"
+      ],
+      "returned_count": 1,
+      "invalid_count": 1,
+      "all_returned_conform": false,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "heading",
+        "accuracy"
+      ],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-17",
+          "end": "2026-10-17",
+          "label": "2026-10-17"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "711"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "decisions"
+    },
+    {
+      "suite": "40-query",
+      "case": "paraphrase_power_consumption",
+      "message": "What did we discuss about battery drain on 2026-10-18 in N1 7F room 712?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "holdout_power_consumption"
+      ],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": true,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "battery",
+        "drain"
+      ],
+      "returned_query_terms": [
+        "battery",
+        "drain"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-18",
+          "end": "2026-10-18",
+          "label": "2026-10-18"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "712"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "summary"
+    },
+    {
+      "suite": "40-query",
+      "case": "paraphrase_speech_transcription",
+      "message": "What action items about voice recognition on 2026-10-19 in N5 3F room 304?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "holdout_speech_transcription"
+      ],
+      "returned_count": 1,
+      "invalid_count": 1,
+      "all_returned_conform": false,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "voice",
+        "recognition"
+      ],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-19",
+          "end": "2026-10-19",
+          "label": "2026-10-19"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "304"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "action_items"
+    },
+    {
+      "suite": "40-query",
+      "case": "paraphrase_optical_landmarks",
+      "message": "What feedback about camera text markers on 2026-10-20 in N5 4F room 405?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "holdout_optical_landmarks"
+      ],
+      "returned_count": 1,
+      "invalid_count": 1,
+      "all_returned_conform": false,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "camera",
+        "text",
+        "markers"
+      ],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-20",
+          "end": "2026-10-20",
+          "label": "2026-10-20"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "4F",
+          "room": "405"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "feedback_points"
+    },
+    {
+      "suite": "40-query",
+      "case": "paraphrase_data_provenance",
+      "message": "What did we decide about origin tracking on 2026-10-21 in B1 1F room 107?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "holdout_data_provenance"
+      ],
+      "returned_count": 1,
+      "invalid_count": 1,
+      "all_returned_conform": false,
+      "expected_match_but_empty": false,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "origin",
+        "tracking"
+      ],
+      "returned_query_terms": [],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-21",
+          "end": "2026-10-21",
+          "label": "2026-10-21"
+        },
+        "place": {
+          "building": "B1",
+          "floor": "1F",
+          "room": "107"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "decisions"
+    },
+    {
+      "suite": "40-query",
+      "case": "paraphrase_inertial_navigation",
+      "message": "What did we discuss about dead reckoning on 2026-10-22 in B1 1F room 108?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "holdout_inertial_navigation"
+      ],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": true,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "dead",
+        "reckoning"
+      ],
+      "returned_query_terms": [
+        "dead",
+        "reckoning"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-22",
+          "end": "2026-10-22",
+          "label": "2026-10-22"
+        },
+        "place": {
+          "building": "B1",
+          "floor": "1F",
+          "room": "108"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "summary"
+    },
+    {
+      "suite": "40-query",
+      "case": "paraphrase_thermal_telemetry",
+      "message": "What did we discuss about temperature monitoring on 2026-10-03 in N1 6F room 611?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "holdout_thermal_telemetry"
+      ],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": true,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "temperature",
+        "monitoring"
+      ],
+      "returned_query_terms": [
+        "temperature",
+        "monitoring"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-03",
+          "end": "2026-10-03",
+          "label": "2026-10-03"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "6F",
+          "room": "611"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "summary"
+    },
+    {
+      "suite": "40-query",
+      "case": "paraphrase_corridor_accessibility",
+      "message": "What did we discuss about wheelchair passage on 2026-10-06 in N5 3F room 302?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "original_passed": false,
+      "gold_note_ids": [
+        "holdout_corridor_accessibility"
+      ],
+      "returned_count": 0,
+      "invalid_count": 0,
+      "all_returned_conform": null,
+      "expected_match_but_empty": true,
+      "expected_no_match_but_evidence": false,
+      "expected_no_match_preserved": null,
+      "status_consistent_with_evidence": true,
+      "original_query_terms": [
+        "wheelchair",
+        "passage"
+      ],
+      "returned_query_terms": [
+        "wheelchair",
+        "passage"
+      ],
+      "returned_filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-06",
+          "end": "2026-10-06",
+          "label": "2026-10-06"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "302"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "expected_field": "summary"
+    }
+  ],
+  "items": [
+    {
+      "suite": "10-query",
+      "case": "decision_exact_place_date",
+      "rank": 1,
+      "note_id": "note_heading_701",
+      "field": "decisions",
+      "text": "Use gyroscope bias correction for heading estimation.",
+      "returned_date": "2026-09-22",
+      "returned_place": "N1 7F room 701",
+      "expected_date": "2026-09-22",
+      "expected_place": "N1 7F room 701",
+      "explicit_topic_terms": [
+        "heading"
+      ],
+      "topic_hits": 1,
+      "min_topic_hits": 1,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "10-query",
+      "case": "decision_exact_place_date",
+      "rank": 2,
+      "note_id": "note_heading_701",
+      "field": "summary",
+      "text": "Heading estimation discussion for the wearable positioning prototype.",
+      "returned_date": "2026-09-22",
+      "returned_place": "N1 7F room 701",
+      "expected_date": "2026-09-22",
+      "expected_place": "N1 7F room 701",
+      "explicit_topic_terms": [
+        "heading"
+      ],
+      "topic_hits": 1,
+      "min_topic_hits": 1,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "10-query",
+      "case": "decision_exact_place_date",
+      "rank": 3,
+      "note_id": "note_heading_701",
+      "field": "feedback_points",
+      "text": "Document the heading baseline before the next test.",
+      "returned_date": "2026-09-22",
+      "returned_place": "N1 7F room 701",
+      "expected_date": "2026-09-22",
+      "expected_place": "N1 7F room 701",
+      "explicit_topic_terms": [
+        "heading"
+      ],
+      "topic_hits": 1,
+      "min_topic_hits": 1,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "10-query",
+      "case": "action_exact_place_date",
+      "rank": 1,
+      "note_id": "note_heading_701",
+      "field": "action_items",
+      "text": "Run calibration test on Friday.",
+      "returned_date": "2026-09-22",
+      "returned_place": "N1 7F room 701",
+      "expected_date": "2026-09-22",
+      "expected_place": "N1 7F room 701",
+      "explicit_topic_terms": [
+        "calibration"
+      ],
+      "topic_hits": 1,
+      "min_topic_hits": 1,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "10-query",
+      "case": "same_topic_different_room",
+      "rank": 1,
+      "note_id": "note_heading_702",
+      "field": "decisions",
+      "text": "Use magnetic calibration for heading estimation.",
+      "returned_date": "2026-09-22",
+      "returned_place": "N1 7F room 702",
+      "expected_date": "2026-09-22",
+      "expected_place": "N1 7F room 702",
+      "explicit_topic_terms": [
+        "heading"
+      ],
+      "topic_hits": 1,
+      "min_topic_hits": 1,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "10-query",
+      "case": "same_topic_different_room",
+      "rank": 2,
+      "note_id": "note_heading_702",
+      "field": "summary",
+      "text": "Heading estimation discussion in a different room.",
+      "returned_date": "2026-09-22",
+      "returned_place": "N1 7F room 702",
+      "expected_date": "2026-09-22",
+      "expected_place": "N1 7F room 702",
+      "explicit_topic_terms": [
+        "heading"
+      ],
+      "topic_hits": 1,
+      "min_topic_hits": 1,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "10-query",
+      "case": "topic_exact_date_place",
+      "rank": 1,
+      "note_id": "note_battery_703",
+      "field": "summary",
+      "text": "Battery logging and power profile discussion.",
+      "returned_date": "2026-09-23",
+      "returned_place": "N1 7F room 703",
+      "expected_date": "2026-09-23",
+      "expected_place": "N1 7F room 703",
+      "explicit_topic_terms": [
+        "battery"
+      ],
+      "topic_hits": 1,
+      "min_topic_hits": 1,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "10-query",
+      "case": "topic_exact_date_place",
+      "rank": 2,
+      "note_id": "note_battery_703",
+      "field": "action_items",
+      "text": "Prepare the battery discharge script.",
+      "returned_date": "2026-09-23",
+      "returned_place": "N1 7F room 703",
+      "expected_date": "2026-09-23",
+      "expected_place": "N1 7F room 703",
+      "explicit_topic_terms": [
+        "battery"
+      ],
+      "topic_hits": 1,
+      "min_topic_hits": 1,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "10-query",
+      "case": "topic_exact_date_place",
+      "rank": 3,
+      "note_id": "note_battery_703",
+      "field": "decisions",
+      "text": "Log battery voltage every minute during the trial.",
+      "returned_date": "2026-09-23",
+      "returned_place": "N1 7F room 703",
+      "expected_date": "2026-09-23",
+      "expected_place": "N1 7F room 703",
+      "explicit_topic_terms": [
+        "battery"
+      ],
+      "topic_hits": 1,
+      "min_topic_hits": 1,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "10-query",
+      "case": "typed_fallback_off_topic",
+      "rank": 1,
+      "note_id": "note_heading_701",
+      "field": "decisions",
+      "text": "Use gyroscope bias correction for heading estimation.",
+      "returned_date": "2026-09-22",
+      "returned_place": "N1 7F room 701",
+      "expected_date": "2026-09-22",
+      "expected_place": "N1 7F room 701",
+      "explicit_topic_terms": [
+        "quantum",
+        "battery"
+      ],
+      "topic_hits": 0,
+      "min_topic_hits": 2,
+      "gold_note_ok": false,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": false,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": false,
+      "passed": false,
+      "failed_checks": [
+        "gold_note_ok",
+        "topic_ok",
+        "no_match_ok"
+      ]
+    },
+    {
+      "suite": "10-query",
+      "case": "paraphrase_orientation_estimate",
+      "rank": 1,
+      "note_id": "note_heading_701",
+      "field": "decisions",
+      "text": "Use gyroscope bias correction for heading estimation.",
+      "returned_date": "2026-09-22",
+      "returned_place": "N1 7F room 701",
+      "expected_date": "2026-09-22",
+      "expected_place": "N1 7F room 701",
+      "explicit_topic_terms": [
+        "orientation",
+        "estimate"
+      ],
+      "topic_hits": 0,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": false,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": false,
+      "failed_checks": [
+        "topic_ok"
+      ]
+    },
+    {
+      "suite": "10-query",
+      "case": "latest_actions_no_topic",
+      "rank": 1,
+      "note_id": "note_heading_701",
+      "field": "action_items",
+      "text": "Run calibration test on Friday.",
+      "returned_date": "2026-09-22",
+      "returned_place": "N1 7F room 701",
+      "expected_date": null,
+      "expected_place": null,
+      "explicit_topic_terms": [],
+      "topic_hits": 0,
+      "min_topic_hits": 0,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_beacon_occupancy",
+      "rank": 1,
+      "note_id": "holdout_beacon_occupancy",
+      "field": "summary",
+      "text": "Beacon occupancy mapping identifies room transition patterns.",
+      "returned_date": "2026-10-01",
+      "returned_place": "N1 7F room 701",
+      "expected_date": "2026-10-01",
+      "expected_place": "N1 7F room 701",
+      "explicit_topic_terms": [
+        "beacon",
+        "occupancy",
+        "mapping"
+      ],
+      "topic_hits": 3,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_beacon_occupancy",
+      "rank": 2,
+      "note_id": "holdout_beacon_occupancy",
+      "field": "decisions",
+      "text": "Adopt beacon occupancy audit intervals.",
+      "returned_date": "2026-10-01",
+      "returned_place": "N1 7F room 701",
+      "expected_date": "2026-10-01",
+      "expected_place": "N1 7F room 701",
+      "explicit_topic_terms": [
+        "beacon",
+        "occupancy",
+        "mapping"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_vision_calibration",
+      "rank": 1,
+      "note_id": "holdout_vision_calibration",
+      "field": "summary",
+      "text": "Vision calibration aligns fixed camera reference points.",
+      "returned_date": "2026-10-02",
+      "returned_place": "N1 7F room 702",
+      "expected_date": "2026-10-02",
+      "expected_place": "N1 7F room 702",
+      "explicit_topic_terms": [
+        "vision",
+        "calibration"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_vision_calibration",
+      "rank": 2,
+      "note_id": "holdout_vision_calibration",
+      "field": "action_items",
+      "text": "Collect vision calibration images.",
+      "returned_date": "2026-10-02",
+      "returned_place": "N1 7F room 702",
+      "expected_date": "2026-10-02",
+      "expected_place": "N1 7F room 702",
+      "explicit_topic_terms": [
+        "vision",
+        "calibration"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_vision_calibration",
+      "rank": 3,
+      "note_id": "holdout_vision_calibration",
+      "field": "decisions",
+      "text": "Use checkerboard references for vision calibration.",
+      "returned_date": "2026-10-02",
+      "returned_place": "N1 7F room 702",
+      "expected_date": "2026-10-02",
+      "expected_place": "N1 7F room 702",
+      "explicit_topic_terms": [
+        "vision",
+        "calibration"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_thermal_telemetry",
+      "rank": 1,
+      "note_id": "holdout_thermal_telemetry",
+      "field": "summary",
+      "text": "Thermal telemetry summarizes temperature sensors in the corridor.",
+      "returned_date": "2026-10-03",
+      "returned_place": "N1 6F room 611",
+      "expected_date": "2026-10-03",
+      "expected_place": "N1 6F room 611",
+      "explicit_topic_terms": [
+        "thermal",
+        "telemetry"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_thermal_telemetry",
+      "rank": 2,
+      "note_id": "holdout_thermal_telemetry",
+      "field": "action_items",
+      "text": "Collect thermal telemetry traces.",
+      "returned_date": "2026-10-03",
+      "returned_place": "N1 6F room 611",
+      "expected_date": "2026-10-03",
+      "expected_place": "N1 6F room 611",
+      "explicit_topic_terms": [
+        "thermal",
+        "telemetry"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_thermal_telemetry",
+      "rank": 3,
+      "note_id": "holdout_thermal_telemetry",
+      "field": "decisions",
+      "text": "Standardize thermal telemetry intervals.",
+      "returned_date": "2026-10-03",
+      "returned_place": "N1 6F room 611",
+      "expected_date": "2026-10-03",
+      "expected_place": "N1 6F room 611",
+      "explicit_topic_terms": [
+        "thermal",
+        "telemetry"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_acoustic_mapping",
+      "rank": 1,
+      "note_id": "holdout_acoustic_mapping",
+      "field": "summary",
+      "text": "Acoustic mapping records noise patterns near the entrance.",
+      "returned_date": "2026-10-04",
+      "returned_place": "N1 6F room 612",
+      "expected_date": "2026-10-04",
+      "expected_place": "N1 6F room 612",
+      "explicit_topic_terms": [
+        "acoustic",
+        "mapping"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_acoustic_mapping",
+      "rank": 2,
+      "note_id": "holdout_acoustic_mapping",
+      "field": "action_items",
+      "text": "Gather acoustic mapping samples.",
+      "returned_date": "2026-10-04",
+      "returned_place": "N1 6F room 612",
+      "expected_date": "2026-10-04",
+      "expected_place": "N1 6F room 612",
+      "explicit_topic_terms": [
+        "acoustic",
+        "mapping"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_acoustic_mapping",
+      "rank": 3,
+      "note_id": "holdout_acoustic_mapping",
+      "field": "decisions",
+      "text": "Use acoustic mapping grid cells.",
+      "returned_date": "2026-10-04",
+      "returned_place": "N1 6F room 612",
+      "expected_date": "2026-10-04",
+      "expected_place": "N1 6F room 612",
+      "explicit_topic_terms": [
+        "acoustic",
+        "mapping"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_battery_endurance",
+      "rank": 1,
+      "note_id": "holdout_battery_endurance",
+      "field": "summary",
+      "text": "Battery endurance testing tracks wearable discharge across shifts.",
+      "returned_date": "2026-10-05",
+      "returned_place": "N5 3F room 301",
+      "expected_date": "2026-10-05",
+      "expected_place": "N5 3F room 301",
+      "explicit_topic_terms": [
+        "battery",
+        "endurance"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_battery_endurance",
+      "rank": 2,
+      "note_id": "holdout_battery_endurance",
+      "field": "action_items",
+      "text": "Run battery endurance benchmarks.",
+      "returned_date": "2026-10-05",
+      "returned_place": "N5 3F room 301",
+      "expected_date": "2026-10-05",
+      "expected_place": "N5 3F room 301",
+      "explicit_topic_terms": [
+        "battery",
+        "endurance"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_battery_endurance",
+      "rank": 3,
+      "note_id": "holdout_battery_endurance",
+      "field": "decisions",
+      "text": "Select a battery endurance cutoff.",
+      "returned_date": "2026-10-05",
+      "returned_place": "N5 3F room 301",
+      "expected_date": "2026-10-05",
+      "expected_place": "N5 3F room 301",
+      "explicit_topic_terms": [
+        "battery",
+        "endurance"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_corridor_accessibility",
+      "rank": 1,
+      "note_id": "holdout_corridor_accessibility",
+      "field": "summary",
+      "text": "Corridor accessibility review covers accessible passage widths.",
+      "returned_date": "2026-10-06",
+      "returned_place": "N5 3F room 302",
+      "expected_date": "2026-10-06",
+      "expected_place": "N5 3F room 302",
+      "explicit_topic_terms": [
+        "corridor",
+        "accessibility"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_corridor_accessibility",
+      "rank": 2,
+      "note_id": "holdout_corridor_accessibility",
+      "field": "action_items",
+      "text": "Inspect corridor accessibility signage.",
+      "returned_date": "2026-10-06",
+      "returned_place": "N5 3F room 302",
+      "expected_date": "2026-10-06",
+      "expected_place": "N5 3F room 302",
+      "explicit_topic_terms": [
+        "corridor",
+        "accessibility"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_corridor_accessibility",
+      "rank": 3,
+      "note_id": "holdout_corridor_accessibility",
+      "field": "decisions",
+      "text": "Approve corridor accessibility checklist.",
+      "returned_date": "2026-10-06",
+      "returned_place": "N5 3F room 302",
+      "expected_date": "2026-10-06",
+      "expected_place": "N5 3F room 302",
+      "explicit_topic_terms": [
+        "corridor",
+        "accessibility"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_elevator_scheduling",
+      "rank": 1,
+      "note_id": "holdout_elevator_scheduling",
+      "field": "summary",
+      "text": "Elevator scheduling study compares wait intervals.",
+      "returned_date": "2026-10-07",
+      "returned_place": "N5 4F room 401",
+      "expected_date": "2026-10-07",
+      "expected_place": "N5 4F room 401",
+      "explicit_topic_terms": [
+        "elevator",
+        "scheduling"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_elevator_scheduling",
+      "rank": 2,
+      "note_id": "holdout_elevator_scheduling",
+      "field": "action_items",
+      "text": "Gather elevator scheduling logs.",
+      "returned_date": "2026-10-07",
+      "returned_place": "N5 4F room 401",
+      "expected_date": "2026-10-07",
+      "expected_place": "N5 4F room 401",
+      "explicit_topic_terms": [
+        "elevator",
+        "scheduling"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_elevator_scheduling",
+      "rank": 3,
+      "note_id": "holdout_elevator_scheduling",
+      "field": "decisions",
+      "text": "Pilot elevator scheduling forecasts.",
+      "returned_date": "2026-10-07",
+      "returned_place": "N5 4F room 401",
+      "expected_date": "2026-10-07",
+      "expected_place": "N5 4F room 401",
+      "explicit_topic_terms": [
+        "elevator",
+        "scheduling"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_privacy_retention",
+      "rank": 1,
+      "note_id": "holdout_privacy_retention",
+      "field": "summary",
+      "text": "Privacy retention planning covers storage lifetimes for recordings.",
+      "returned_date": "2026-10-08",
+      "returned_place": "B1 1F room 103",
+      "expected_date": "2026-10-08",
+      "expected_place": "B1 1F room 103",
+      "explicit_topic_terms": [
+        "privacy",
+        "retention"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_privacy_retention",
+      "rank": 2,
+      "note_id": "holdout_privacy_retention",
+      "field": "action_items",
+      "text": "Draft privacy retention notice.",
+      "returned_date": "2026-10-08",
+      "returned_place": "B1 1F room 103",
+      "expected_date": "2026-10-08",
+      "expected_place": "B1 1F room 103",
+      "explicit_topic_terms": [
+        "privacy",
+        "retention"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "topic_privacy_retention",
+      "rank": 3,
+      "note_id": "holdout_privacy_retention",
+      "field": "decisions",
+      "text": "Set privacy retention periods.",
+      "returned_date": "2026-10-08",
+      "returned_place": "B1 1F room 103",
+      "expected_date": "2026-10-08",
+      "expected_place": "B1 1F room 103",
+      "explicit_topic_terms": [
+        "privacy",
+        "retention"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_atlas_drift",
+      "rank": 1,
+      "note_id": "holdout_atlas_drift",
+      "field": "decisions",
+      "text": "Approve atlas drift correction checklist.",
+      "returned_date": "2026-10-09",
+      "returned_place": "N1 7F room 709",
+      "expected_date": "2026-10-09",
+      "expected_place": "N1 7F room 709",
+      "explicit_topic_terms": [
+        "atlas",
+        "drift",
+        "correction"
+      ],
+      "topic_hits": 3,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_atlas_drift",
+      "rank": 2,
+      "note_id": "holdout_atlas_drift",
+      "field": "summary",
+      "text": "Atlas drift correction was reviewed for map consistency.",
+      "returned_date": "2026-10-09",
+      "returned_place": "N1 7F room 709",
+      "expected_date": "2026-10-09",
+      "expected_place": "N1 7F room 709",
+      "explicit_topic_terms": [
+        "atlas",
+        "drift",
+        "correction"
+      ],
+      "topic_hits": 3,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_atlas_drift",
+      "rank": 3,
+      "note_id": "holdout_atlas_drift",
+      "field": "action_items",
+      "text": "Test atlas drift correction in replay.",
+      "returned_date": "2026-10-09",
+      "returned_place": "N1 7F room 709",
+      "expected_date": "2026-10-09",
+      "expected_place": "N1 7F room 709",
+      "explicit_topic_terms": [
+        "atlas",
+        "drift",
+        "correction"
+      ],
+      "topic_hits": 3,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_magnetic_interference",
+      "rank": 1,
+      "note_id": "holdout_magnetic_interference",
+      "field": "action_items",
+      "text": "Measure magnetic interference around steel doors.",
+      "returned_date": "2026-10-10",
+      "returned_place": "N1 6F room 613",
+      "expected_date": "2026-10-10",
+      "expected_place": "N1 6F room 613",
+      "explicit_topic_terms": [
+        "magnetic",
+        "interference"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_magnetic_interference",
+      "rank": 2,
+      "note_id": "holdout_magnetic_interference",
+      "field": "summary",
+      "text": "Magnetic interference was studied near steel doors.",
+      "returned_date": "2026-10-10",
+      "returned_place": "N1 6F room 613",
+      "expected_date": "2026-10-10",
+      "expected_place": "N1 6F room 613",
+      "explicit_topic_terms": [
+        "magnetic",
+        "interference"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_magnetic_interference",
+      "rank": 3,
+      "note_id": "holdout_magnetic_interference",
+      "field": "decisions",
+      "text": "Annotate magnetic interference regions.",
+      "returned_date": "2026-10-10",
+      "returned_place": "N1 6F room 613",
+      "expected_date": "2026-10-10",
+      "expected_place": "N1 6F room 613",
+      "explicit_topic_terms": [
+        "magnetic",
+        "interference"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_timestamp_harmonization",
+      "rank": 1,
+      "note_id": "holdout_timestamp_harmonization",
+      "field": "feedback_points",
+      "text": "Review timestamp harmonization assumptions.",
+      "returned_date": "2026-10-11",
+      "returned_place": "N5 4F room 403",
+      "expected_date": "2026-10-11",
+      "expected_place": "N5 4F room 403",
+      "explicit_topic_terms": [
+        "timestamp",
+        "harmonization"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_timestamp_harmonization",
+      "rank": 2,
+      "note_id": "holdout_timestamp_harmonization",
+      "field": "summary",
+      "text": "Timestamp harmonization was proposed for merged sensor logs.",
+      "returned_date": "2026-10-11",
+      "returned_place": "N5 4F room 403",
+      "expected_date": "2026-10-11",
+      "expected_place": "N5 4F room 403",
+      "explicit_topic_terms": [
+        "timestamp",
+        "harmonization"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_timestamp_harmonization",
+      "rank": 3,
+      "note_id": "holdout_timestamp_harmonization",
+      "field": "action_items",
+      "text": "Implement timestamp harmonization report.",
+      "returned_date": "2026-10-11",
+      "returned_place": "N5 4F room 403",
+      "expected_date": "2026-10-11",
+      "expected_place": "N5 4F room 403",
+      "explicit_topic_terms": [
+        "timestamp",
+        "harmonization"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_timestamp_harmonization",
+      "rank": 4,
+      "note_id": "holdout_timestamp_harmonization",
+      "field": "decisions",
+      "text": "Use monotonic time for timestamp harmonization.",
+      "returned_date": "2026-10-11",
+      "returned_place": "N5 4F room 403",
+      "expected_date": "2026-10-11",
+      "expected_place": "N5 4F room 403",
+      "explicit_topic_terms": [
+        "timestamp",
+        "harmonization"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_sensor_fusion",
+      "rank": 1,
+      "note_id": "holdout_sensor_fusion",
+      "field": "decisions",
+      "text": "Maintain sensor fusion provenance.",
+      "returned_date": "2026-10-12",
+      "returned_place": "N5 3F room 303",
+      "expected_date": "2026-10-12",
+      "expected_place": "N5 3F room 303",
+      "explicit_topic_terms": [
+        "sensor",
+        "fusion"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_sensor_fusion",
+      "rank": 2,
+      "note_id": "holdout_sensor_fusion",
+      "field": "summary",
+      "text": "Sensor fusion was reviewed for localization consistency.",
+      "returned_date": "2026-10-12",
+      "returned_place": "N5 3F room 303",
+      "expected_date": "2026-10-12",
+      "expected_place": "N5 3F room 303",
+      "explicit_topic_terms": [
+        "sensor",
+        "fusion"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_sensor_fusion",
+      "rank": 3,
+      "note_id": "holdout_sensor_fusion",
+      "field": "action_items",
+      "text": "Test sensor fusion residual checks.",
+      "returned_date": "2026-10-12",
+      "returned_place": "N5 3F room 303",
+      "expected_date": "2026-10-12",
+      "expected_place": "N5 3F room 303",
+      "explicit_topic_terms": [
+        "sensor",
+        "fusion"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_sensor_fusion",
+      "rank": 4,
+      "note_id": "holdout_sensor_fusion",
+      "field": "feedback_points",
+      "text": "Compare sensor fusion against raw measurements.",
+      "returned_date": "2026-10-12",
+      "returned_place": "N5 3F room 303",
+      "expected_date": "2026-10-12",
+      "expected_place": "N5 3F room 303",
+      "explicit_topic_terms": [
+        "sensor",
+        "fusion"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_floor_transition",
+      "rank": 1,
+      "note_id": "holdout_floor_transition",
+      "field": "action_items",
+      "text": "Validate floor transition timestamps.",
+      "returned_date": "2026-10-13",
+      "returned_place": "B1 1F room 105",
+      "expected_date": "2026-10-13",
+      "expected_place": "B1 1F room 105",
+      "explicit_topic_terms": [
+        "floor",
+        "transition"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_floor_transition",
+      "rank": 2,
+      "note_id": "holdout_floor_transition",
+      "field": "summary",
+      "text": "Floor transition detection was reviewed around the stairwell.",
+      "returned_date": "2026-10-13",
+      "returned_place": "B1 1F room 105",
+      "expected_date": "2026-10-13",
+      "expected_place": "B1 1F room 105",
+      "explicit_topic_terms": [
+        "floor",
+        "transition"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_floor_transition",
+      "rank": 3,
+      "note_id": "holdout_floor_transition",
+      "field": "decisions",
+      "text": "Use pressure gates for floor transition.",
+      "returned_date": "2026-10-13",
+      "returned_place": "B1 1F room 105",
+      "expected_date": "2026-10-13",
+      "expected_place": "B1 1F room 105",
+      "explicit_topic_terms": [
+        "floor",
+        "transition"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_floor_transition",
+      "rank": 4,
+      "note_id": "holdout_floor_transition",
+      "field": "feedback_points",
+      "text": "Check late floor transition events.",
+      "returned_date": "2026-10-13",
+      "returned_place": "B1 1F room 105",
+      "expected_date": "2026-10-13",
+      "expected_place": "B1 1F room 105",
+      "explicit_topic_terms": [
+        "floor",
+        "transition"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_signal_dropout",
+      "rank": 1,
+      "note_id": "holdout_signal_dropout",
+      "field": "feedback_points",
+      "text": "Avoid hiding signal dropout episodes.",
+      "returned_date": "2026-10-14",
+      "returned_place": "N1 7F room 710",
+      "expected_date": "2026-10-14",
+      "expected_place": "N1 7F room 710",
+      "explicit_topic_terms": [
+        "signal",
+        "dropout"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_signal_dropout",
+      "rank": 2,
+      "note_id": "holdout_signal_dropout",
+      "field": "summary",
+      "text": "Signal dropout was identified during background logging.",
+      "returned_date": "2026-10-14",
+      "returned_place": "N1 7F room 710",
+      "expected_date": "2026-10-14",
+      "expected_place": "N1 7F room 710",
+      "explicit_topic_terms": [
+        "signal",
+        "dropout"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_signal_dropout",
+      "rank": 3,
+      "note_id": "holdout_signal_dropout",
+      "field": "action_items",
+      "text": "Collect signal dropout intervals.",
+      "returned_date": "2026-10-14",
+      "returned_place": "N1 7F room 710",
+      "expected_date": "2026-10-14",
+      "expected_place": "N1 7F room 710",
+      "explicit_topic_terms": [
+        "signal",
+        "dropout"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_signal_dropout",
+      "rank": 4,
+      "note_id": "holdout_signal_dropout",
+      "field": "decisions",
+      "text": "Enable signal dropout warnings.",
+      "returned_date": "2026-10-14",
+      "returned_place": "N1 7F room 710",
+      "expected_date": "2026-10-14",
+      "expected_place": "N1 7F room 710",
+      "explicit_topic_terms": [
+        "signal",
+        "dropout"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_handoff_protocol",
+      "rank": 1,
+      "note_id": "holdout_handoff_protocol",
+      "field": "decisions",
+      "text": "Require handoff protocol identifiers.",
+      "returned_date": "2026-10-15",
+      "returned_place": "N5 4F room 404",
+      "expected_date": "2026-10-15",
+      "expected_place": "N5 4F room 404",
+      "explicit_topic_terms": [
+        "handoff",
+        "protocol"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_handoff_protocol",
+      "rank": 2,
+      "note_id": "holdout_handoff_protocol",
+      "field": "summary",
+      "text": "Handoff protocol coordinates messages between two services.",
+      "returned_date": "2026-10-15",
+      "returned_place": "N5 4F room 404",
+      "expected_date": "2026-10-15",
+      "expected_place": "N5 4F room 404",
+      "explicit_topic_terms": [
+        "handoff",
+        "protocol"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_handoff_protocol",
+      "rank": 3,
+      "note_id": "holdout_handoff_protocol",
+      "field": "action_items",
+      "text": "Audit handoff protocol retries.",
+      "returned_date": "2026-10-15",
+      "returned_place": "N5 4F room 404",
+      "expected_date": "2026-10-15",
+      "expected_place": "N5 4F room 404",
+      "explicit_topic_terms": [
+        "handoff",
+        "protocol"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_handoff_protocol",
+      "rank": 4,
+      "note_id": "holdout_handoff_protocol",
+      "field": "feedback_points",
+      "text": "Document handoff protocol conflicts.",
+      "returned_date": "2026-10-15",
+      "returned_place": "N5 4F room 404",
+      "expected_date": "2026-10-15",
+      "expected_place": "N5 4F room 404",
+      "explicit_topic_terms": [
+        "handoff",
+        "protocol"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_floorplan_annotation",
+      "rank": 1,
+      "note_id": "holdout_floorplan_annotation",
+      "field": "action_items",
+      "text": "Update floorplan annotation legend.",
+      "returned_date": "2026-10-16",
+      "returned_place": "N1 6F room 614",
+      "expected_date": "2026-10-16",
+      "expected_place": "N1 6F room 614",
+      "explicit_topic_terms": [
+        "floorplan",
+        "annotation"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_floorplan_annotation",
+      "rank": 2,
+      "note_id": "holdout_floorplan_annotation",
+      "field": "summary",
+      "text": "Floorplan annotation guidelines cover missing landmark labels.",
+      "returned_date": "2026-10-16",
+      "returned_place": "N1 6F room 614",
+      "expected_date": "2026-10-16",
+      "expected_place": "N1 6F room 614",
+      "explicit_topic_terms": [
+        "floorplan",
+        "annotation"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "typed_floorplan_annotation",
+      "rank": 3,
+      "note_id": "holdout_floorplan_annotation",
+      "field": "decisions",
+      "text": "Approve floorplan annotation rules.",
+      "returned_date": "2026-10-16",
+      "returned_place": "N1 6F room 614",
+      "expected_date": "2026-10-16",
+      "expected_place": "N1 6F room 614",
+      "explicit_topic_terms": [
+        "floorplan",
+        "annotation"
+      ],
+      "topic_hits": 2,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": true,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "suite": "40-query",
+      "case": "no_match_decisions_quantum",
+      "rank": 1,
+      "note_id": "holdout_atlas_drift",
+      "field": "decisions",
+      "text": "Approve atlas drift correction checklist.",
+      "returned_date": "2026-10-09",
+      "returned_place": "N1 7F room 709",
+      "expected_date": "2026-10-09",
+      "expected_place": "N1 7F room 709",
+      "explicit_topic_terms": [
+        "quantum",
+        "encryption"
+      ],
+      "topic_hits": 0,
+      "min_topic_hits": 2,
+      "gold_note_ok": false,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": false,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": false,
+      "passed": false,
+      "failed_checks": [
+        "gold_note_ok",
+        "topic_ok",
+        "no_match_ok"
+      ]
+    },
+    {
+      "suite": "40-query",
+      "case": "no_match_actions_mars",
+      "rank": 1,
+      "note_id": "holdout_magnetic_interference",
+      "field": "action_items",
+      "text": "Measure magnetic interference around steel doors.",
+      "returned_date": "2026-10-10",
+      "returned_place": "N1 6F room 613",
+      "expected_date": "2026-10-10",
+      "expected_place": "N1 6F room 613",
+      "explicit_topic_terms": [
+        "mars",
+        "rover"
+      ],
+      "topic_hits": 0,
+      "min_topic_hits": 2,
+      "gold_note_ok": false,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": false,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": false,
+      "passed": false,
+      "failed_checks": [
+        "gold_note_ok",
+        "topic_ok",
+        "no_match_ok"
+      ]
+    },
+    {
+      "suite": "40-query",
+      "case": "no_match_feedback_neutrino",
+      "rank": 1,
+      "note_id": "holdout_timestamp_harmonization",
+      "field": "feedback_points",
+      "text": "Review timestamp harmonization assumptions.",
+      "returned_date": "2026-10-11",
+      "returned_place": "N5 4F room 403",
+      "expected_date": "2026-10-11",
+      "expected_place": "N5 4F room 403",
+      "explicit_topic_terms": [
+        "neutrino",
+        "sensors"
+      ],
+      "topic_hits": 0,
+      "min_topic_hits": 2,
+      "gold_note_ok": false,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": false,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": false,
+      "passed": false,
+      "failed_checks": [
+        "gold_note_ok",
+        "topic_ok",
+        "no_match_ok"
+      ]
+    },
+    {
+      "suite": "40-query",
+      "case": "no_match_decisions_crystal",
+      "rank": 1,
+      "note_id": "holdout_sensor_fusion",
+      "field": "decisions",
+      "text": "Maintain sensor fusion provenance.",
+      "returned_date": "2026-10-12",
+      "returned_place": "N5 3F room 303",
+      "expected_date": "2026-10-12",
+      "expected_place": "N5 3F room 303",
+      "explicit_topic_terms": [
+        "crystal",
+        "optimizer"
+      ],
+      "topic_hits": 0,
+      "min_topic_hits": 2,
+      "gold_note_ok": false,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": false,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": false,
+      "passed": false,
+      "failed_checks": [
+        "gold_note_ok",
+        "topic_ok",
+        "no_match_ok"
+      ]
+    },
+    {
+      "suite": "40-query",
+      "case": "paraphrase_orientation_estimation",
+      "rank": 1,
+      "note_id": "holdout_orientation_estimation",
+      "field": "decisions",
+      "text": "Retain gyroscope alignment for orientation estimation.",
+      "returned_date": "2026-10-17",
+      "returned_place": "N1 7F room 711",
+      "expected_date": "2026-10-17",
+      "expected_place": "N1 7F room 711",
+      "explicit_topic_terms": [
+        "heading",
+        "accuracy"
+      ],
+      "topic_hits": 0,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": false,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": false,
+      "failed_checks": [
+        "topic_ok"
+      ]
+    },
+    {
+      "suite": "40-query",
+      "case": "paraphrase_speech_transcription",
+      "rank": 1,
+      "note_id": "holdout_speech_transcription",
+      "field": "action_items",
+      "text": "Revise speech transcription punctuation.",
+      "returned_date": "2026-10-19",
+      "returned_place": "N5 3F room 304",
+      "expected_date": "2026-10-19",
+      "expected_place": "N5 3F room 304",
+      "explicit_topic_terms": [
+        "voice",
+        "recognition"
+      ],
+      "topic_hits": 0,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": false,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": false,
+      "failed_checks": [
+        "topic_ok"
+      ]
+    },
+    {
+      "suite": "40-query",
+      "case": "paraphrase_optical_landmarks",
+      "rank": 1,
+      "note_id": "holdout_optical_landmarks",
+      "field": "feedback_points",
+      "text": "Recheck optical landmarks in low light.",
+      "returned_date": "2026-10-20",
+      "returned_place": "N5 4F room 405",
+      "expected_date": "2026-10-20",
+      "expected_place": "N5 4F room 405",
+      "explicit_topic_terms": [
+        "camera",
+        "text",
+        "markers"
+      ],
+      "topic_hits": 0,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": false,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": false,
+      "failed_checks": [
+        "topic_ok"
+      ]
+    },
+    {
+      "suite": "40-query",
+      "case": "paraphrase_data_provenance",
+      "rank": 1,
+      "note_id": "holdout_data_provenance",
+      "field": "decisions",
+      "text": "Preserve data provenance across services.",
+      "returned_date": "2026-10-21",
+      "returned_place": "B1 1F room 107",
+      "expected_date": "2026-10-21",
+      "expected_place": "B1 1F room 107",
+      "explicit_topic_terms": [
+        "origin",
+        "tracking"
+      ],
+      "topic_hits": 0,
+      "min_topic_hits": 2,
+      "gold_note_ok": true,
+      "namespace_ok": true,
+      "date_ok": true,
+      "place_ok": true,
+      "topic_ok": false,
+      "source_text_ok": true,
+      "metadata_ok": true,
+      "field_ok": true,
+      "no_match_ok": true,
+      "passed": false,
+      "failed_checks": [
+        "topic_ok"
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "case": "recent_149",
+      "kind": "recent",
+      "target_rank": 149,
+      "cap": 150,
+      "expected_match": true,
+      "message": "What did we discuss about boundarytoken?",
+      "total_notes": 150,
+      "absolute_target_rank": 149,
+      "expected_status": "match",
+      "observed_status": "match",
+      "returned_note_ids": [
+        "target_boundary"
+      ],
+      "scan_limit": 150,
+      "scan_count": 150,
+      "target_in_scan": true,
+      "expected_scan_limit": 150,
+      "expected_scan_count": 150,
+      "searched_note_count": 150,
+      "expected_searched_count": 150,
+      "status_ok": true,
+      "evidence_ok": true,
+      "scan_limit_ok": true,
+      "scan_count_ok": true,
+      "searched_count_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "case": "recent_150",
+      "kind": "recent",
+      "target_rank": 150,
+      "cap": 150,
+      "expected_match": true,
+      "message": "What did we discuss about boundarytoken?",
+      "total_notes": 151,
+      "absolute_target_rank": 150,
+      "expected_status": "match",
+      "observed_status": "match",
+      "returned_note_ids": [
+        "target_boundary"
+      ],
+      "scan_limit": 150,
+      "scan_count": 150,
+      "target_in_scan": true,
+      "expected_scan_limit": 150,
+      "expected_scan_count": 150,
+      "searched_note_count": 150,
+      "expected_searched_count": 150,
+      "status_ok": true,
+      "evidence_ok": true,
+      "scan_limit_ok": true,
+      "scan_count_ok": true,
+      "searched_count_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "case": "recent_151",
+      "kind": "recent",
+      "target_rank": 151,
+      "cap": 150,
+      "expected_match": false,
+      "message": "What did we discuss about boundarytoken?",
+      "total_notes": 152,
+      "absolute_target_rank": 151,
+      "expected_status": "no_match",
+      "observed_status": "no_match",
+      "returned_note_ids": [],
+      "scan_limit": 150,
+      "scan_count": 150,
+      "target_in_scan": false,
+      "expected_scan_limit": 150,
+      "expected_scan_count": 150,
+      "searched_note_count": 150,
+      "expected_searched_count": 150,
+      "status_ok": true,
+      "evidence_ok": true,
+      "scan_limit_ok": true,
+      "scan_count_ok": true,
+      "searched_count_ok": true,
+      "passed": true,
+      "failed_checks": []
+    },
+    {
+      "case": "scoped_scan_1999",
+      "kind": "scoped_scan",
+      "target_rank": 1999,
+      "cap": 2000,
+      "expected_match": true,
+      "message": "What did we discuss about boundarytoken on 2026-09-22 in N1 7F room 701?",
+      "total_notes": 2000,
+      "absolute_target_rank": 1999,
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "returned_note_ids": [],
+      "scan_limit": 150,
+      "scan_count": 150,
+      "target_in_scan": false,
+      "expected_scan_limit": 2000,
+      "expected_scan_count": 2000,
+      "searched_note_count": 0,
+      "expected_searched_count": 1,
+      "status_ok": false,
+      "evidence_ok": false,
+      "scan_limit_ok": false,
+      "scan_count_ok": false,
+      "searched_count_ok": false,
+      "passed": false,
+      "failed_checks": [
+        "status_ok",
+        "evidence_ok",
+        "scan_limit_ok",
+        "scan_count_ok",
+        "searched_count_ok"
+      ]
+    },
+    {
+      "case": "scoped_scan_2000",
+      "kind": "scoped_scan",
+      "target_rank": 2000,
+      "cap": 2000,
+      "expected_match": true,
+      "message": "What did we discuss about boundarytoken on 2026-09-22 in N1 7F room 701?",
+      "total_notes": 2001,
+      "absolute_target_rank": 2000,
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "returned_note_ids": [],
+      "scan_limit": 150,
+      "scan_count": 150,
+      "target_in_scan": false,
+      "expected_scan_limit": 2000,
+      "expected_scan_count": 2000,
+      "searched_note_count": 0,
+      "expected_searched_count": 1,
+      "status_ok": false,
+      "evidence_ok": false,
+      "scan_limit_ok": false,
+      "scan_count_ok": false,
+      "searched_count_ok": false,
+      "passed": false,
+      "failed_checks": [
+        "status_ok",
+        "evidence_ok",
+        "scan_limit_ok",
+        "scan_count_ok",
+        "searched_count_ok"
+      ]
+    },
+    {
+      "case": "scoped_scan_2001",
+      "kind": "scoped_scan",
+      "target_rank": 2001,
+      "cap": 2000,
+      "expected_match": false,
+      "message": "What did we discuss about boundarytoken on 2026-09-22 in N1 7F room 701?",
+      "total_notes": 2002,
+      "absolute_target_rank": 2001,
+      "expected_status": "no_match",
+      "observed_status": "no_match",
+      "returned_note_ids": [],
+      "scan_limit": 150,
+      "scan_count": 150,
+      "target_in_scan": false,
+      "expected_scan_limit": 2000,
+      "expected_scan_count": 2000,
+      "searched_note_count": 0,
+      "expected_searched_count": 0,
+      "status_ok": true,
+      "evidence_ok": true,
+      "scan_limit_ok": false,
+      "scan_count_ok": false,
+      "searched_count_ok": true,
+      "passed": false,
+      "failed_checks": [
+        "scan_limit_ok",
+        "scan_count_ok"
+      ]
+    },
+    {
+      "case": "scoped_retention_149",
+      "kind": "scoped_retention",
+      "target_rank": 149,
+      "cap": 150,
+      "expected_match": true,
+      "message": "What did we discuss about boundarytoken on 2026-09-22 in N1 7F room 701?",
+      "total_notes": 170,
+      "absolute_target_rank": 169,
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "returned_note_ids": [],
+      "scan_limit": 150,
+      "scan_count": 150,
+      "target_in_scan": false,
+      "expected_scan_limit": 2000,
+      "expected_scan_count": 170,
+      "searched_note_count": 130,
+      "expected_searched_count": 150,
+      "status_ok": false,
+      "evidence_ok": false,
+      "scan_limit_ok": false,
+      "scan_count_ok": false,
+      "searched_count_ok": false,
+      "passed": false,
+      "failed_checks": [
+        "status_ok",
+        "evidence_ok",
+        "scan_limit_ok",
+        "scan_count_ok",
+        "searched_count_ok"
+      ]
+    },
+    {
+      "case": "scoped_retention_150",
+      "kind": "scoped_retention",
+      "target_rank": 150,
+      "cap": 150,
+      "expected_match": true,
+      "message": "What did we discuss about boundarytoken on 2026-09-22 in N1 7F room 701?",
+      "total_notes": 171,
+      "absolute_target_rank": 170,
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "returned_note_ids": [],
+      "scan_limit": 150,
+      "scan_count": 150,
+      "target_in_scan": false,
+      "expected_scan_limit": 2000,
+      "expected_scan_count": 171,
+      "searched_note_count": 130,
+      "expected_searched_count": 150,
+      "status_ok": false,
+      "evidence_ok": false,
+      "scan_limit_ok": false,
+      "scan_count_ok": false,
+      "searched_count_ok": false,
+      "passed": false,
+      "failed_checks": [
+        "status_ok",
+        "evidence_ok",
+        "scan_limit_ok",
+        "scan_count_ok",
+        "searched_count_ok"
+      ]
+    },
+    {
+      "case": "scoped_retention_151",
+      "kind": "scoped_retention",
+      "target_rank": 151,
+      "cap": 150,
+      "expected_match": false,
+      "message": "What did we discuss about boundarytoken on 2026-09-22 in N1 7F room 701?",
+      "total_notes": 172,
+      "absolute_target_rank": 171,
+      "expected_status": "no_match",
+      "observed_status": "no_match",
+      "returned_note_ids": [],
+      "scan_limit": 150,
+      "scan_count": 150,
+      "target_in_scan": false,
+      "expected_scan_limit": 2000,
+      "expected_scan_count": 172,
+      "searched_note_count": 130,
+      "expected_searched_count": 150,
+      "status_ok": true,
+      "evidence_ok": true,
+      "scan_limit_ok": false,
+      "scan_count_ok": false,
+      "searched_count_ok": false,
+      "passed": false,
+      "failed_checks": [
+        "scan_limit_ok",
+        "scan_count_ok",
+        "searched_count_ok"
+      ]
+    }
+  ]
+}

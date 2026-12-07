@@ -1,0 +1,542 @@
+[
+  {
+    "id": "holdout_beacon_occupancy",
+    "title": "Beacon occupancy mapping",
+    "place": "N1 7F room 701",
+    "date": "2026-10-01",
+    "summary": "Beacon occupancy mapping identifies room transition patterns.",
+    "actions": [
+      "Record occupancy summaries for the hallway."
+    ],
+    "decisions": [
+      "Adopt beacon occupancy audit intervals."
+    ],
+    "feedback": [
+      "Clarify occupancy thresholds in the report."
+    ],
+    "record_order": 0,
+    "older": false
+  },
+  {
+    "id": "holdout_vision_calibration",
+    "title": "Vision calibration",
+    "place": "N1 7F room 702",
+    "date": "2026-10-02",
+    "summary": "Vision calibration aligns fixed camera reference points.",
+    "actions": [
+      "Collect vision calibration images."
+    ],
+    "decisions": [
+      "Use checkerboard references for vision calibration."
+    ],
+    "feedback": [
+      "Compare image exposure across cameras."
+    ],
+    "record_order": 1,
+    "older": false
+  },
+  {
+    "id": "holdout_thermal_telemetry",
+    "title": "Thermal telemetry",
+    "place": "N1 6F room 611",
+    "date": "2026-10-03",
+    "summary": "Thermal telemetry summarizes temperature sensors in the corridor.",
+    "actions": [
+      "Collect thermal telemetry traces."
+    ],
+    "decisions": [
+      "Standardize thermal telemetry intervals."
+    ],
+    "feedback": [
+      "Check thermal sensor drift."
+    ],
+    "record_order": 2,
+    "older": false
+  },
+  {
+    "id": "holdout_acoustic_mapping",
+    "title": "Acoustic mapping",
+    "place": "N1 6F room 612",
+    "date": "2026-10-04",
+    "summary": "Acoustic mapping records noise patterns near the entrance.",
+    "actions": [
+      "Gather acoustic mapping samples."
+    ],
+    "decisions": [
+      "Use acoustic mapping grid cells."
+    ],
+    "feedback": [
+      "Document noise outliers."
+    ],
+    "record_order": 3,
+    "older": false
+  },
+  {
+    "id": "holdout_battery_endurance",
+    "title": "Battery endurance",
+    "place": "N5 3F room 301",
+    "date": "2026-10-05",
+    "summary": "Battery endurance testing tracks wearable discharge across shifts.",
+    "actions": [
+      "Run battery endurance benchmarks."
+    ],
+    "decisions": [
+      "Select a battery endurance cutoff."
+    ],
+    "feedback": [
+      "Compare charging profiles."
+    ],
+    "record_order": 4,
+    "older": false
+  },
+  {
+    "id": "holdout_corridor_accessibility",
+    "title": "Corridor accessibility",
+    "place": "N5 3F room 302",
+    "date": "2026-10-06",
+    "summary": "Corridor accessibility review covers accessible passage widths.",
+    "actions": [
+      "Inspect corridor accessibility signage."
+    ],
+    "decisions": [
+      "Approve corridor accessibility checklist."
+    ],
+    "feedback": [
+      "List blocked passage points."
+    ],
+    "record_order": 5,
+    "older": false
+  },
+  {
+    "id": "holdout_elevator_scheduling",
+    "title": "Elevator scheduling",
+    "place": "N5 4F room 401",
+    "date": "2026-10-07",
+    "summary": "Elevator scheduling study compares wait intervals.",
+    "actions": [
+      "Gather elevator scheduling logs."
+    ],
+    "decisions": [
+      "Pilot elevator scheduling forecasts."
+    ],
+    "feedback": [
+      "Avoid peak hour sampling bias."
+    ],
+    "record_order": 6,
+    "older": false
+  },
+  {
+    "id": "holdout_privacy_retention",
+    "title": "Privacy retention",
+    "place": "B1 1F room 103",
+    "date": "2026-10-08",
+    "summary": "Privacy retention planning covers storage lifetimes for recordings.",
+    "actions": [
+      "Draft privacy retention notice."
+    ],
+    "decisions": [
+      "Set privacy retention periods."
+    ],
+    "feedback": [
+      "Specify deletion auditing procedures."
+    ],
+    "record_order": 7,
+    "older": false
+  },
+  {
+    "id": "holdout_atlas_drift",
+    "title": "Atlas drift correction",
+    "place": "N1 7F room 709",
+    "date": "2026-10-09",
+    "summary": "Atlas drift correction was reviewed for map consistency.",
+    "actions": [
+      "Test atlas drift correction in replay."
+    ],
+    "decisions": [
+      "Approve atlas drift correction checklist."
+    ],
+    "feedback": [
+      "Quantify residual drift error."
+    ],
+    "record_order": 8,
+    "older": false
+  },
+  {
+    "id": "holdout_magnetic_interference",
+    "title": "Magnetic interference",
+    "place": "N1 6F room 613",
+    "date": "2026-10-10",
+    "summary": "Magnetic interference was studied near steel doors.",
+    "actions": [
+      "Measure magnetic interference around steel doors."
+    ],
+    "decisions": [
+      "Annotate magnetic interference regions."
+    ],
+    "feedback": [
+      "Track temperature correlation."
+    ],
+    "record_order": 9,
+    "older": false
+  },
+  {
+    "id": "holdout_timestamp_harmonization",
+    "title": "Timestamp harmonization",
+    "place": "N5 4F room 403",
+    "date": "2026-10-11",
+    "summary": "Timestamp harmonization was proposed for merged sensor logs.",
+    "actions": [
+      "Implement timestamp harmonization report."
+    ],
+    "decisions": [
+      "Use monotonic time for timestamp harmonization."
+    ],
+    "feedback": [
+      "Review timestamp harmonization assumptions."
+    ],
+    "record_order": 10,
+    "older": false
+  },
+  {
+    "id": "holdout_sensor_fusion",
+    "title": "Sensor fusion",
+    "place": "N5 3F room 303",
+    "date": "2026-10-12",
+    "summary": "Sensor fusion was reviewed for localization consistency.",
+    "actions": [
+      "Test sensor fusion residual checks."
+    ],
+    "decisions": [
+      "Maintain sensor fusion provenance."
+    ],
+    "feedback": [
+      "Compare sensor fusion against raw measurements."
+    ],
+    "record_order": 11,
+    "older": false
+  },
+  {
+    "id": "holdout_floor_transition",
+    "title": "Floor transition",
+    "place": "B1 1F room 105",
+    "date": "2026-10-13",
+    "summary": "Floor transition detection was reviewed around the stairwell.",
+    "actions": [
+      "Validate floor transition timestamps."
+    ],
+    "decisions": [
+      "Use pressure gates for floor transition."
+    ],
+    "feedback": [
+      "Check late floor transition events."
+    ],
+    "record_order": 12,
+    "older": false
+  },
+  {
+    "id": "holdout_signal_dropout",
+    "title": "Signal dropout",
+    "place": "N1 7F room 710",
+    "date": "2026-10-14",
+    "summary": "Signal dropout was identified during background logging.",
+    "actions": [
+      "Collect signal dropout intervals."
+    ],
+    "decisions": [
+      "Enable signal dropout warnings."
+    ],
+    "feedback": [
+      "Avoid hiding signal dropout episodes."
+    ],
+    "record_order": 13,
+    "older": false
+  },
+  {
+    "id": "holdout_handoff_protocol",
+    "title": "Handoff protocol",
+    "place": "N5 4F room 404",
+    "date": "2026-10-15",
+    "summary": "Handoff protocol coordinates messages between two services.",
+    "actions": [
+      "Audit handoff protocol retries."
+    ],
+    "decisions": [
+      "Require handoff protocol identifiers."
+    ],
+    "feedback": [
+      "Document handoff protocol conflicts."
+    ],
+    "record_order": 14,
+    "older": false
+  },
+  {
+    "id": "holdout_floorplan_annotation",
+    "title": "Floorplan annotation",
+    "place": "N1 6F room 614",
+    "date": "2026-10-16",
+    "summary": "Floorplan annotation guidelines cover missing landmark labels.",
+    "actions": [
+      "Update floorplan annotation legend."
+    ],
+    "decisions": [
+      "Approve floorplan annotation rules."
+    ],
+    "feedback": [
+      "Mark ambiguous symbols."
+    ],
+    "record_order": 15,
+    "older": false
+  },
+  {
+    "id": "holdout_orientation_estimation",
+    "title": "Orientation estimation",
+    "place": "N1 7F room 711",
+    "date": "2026-10-17",
+    "summary": "Orientation estimation tests quantify wearable yaw changes.",
+    "actions": [
+      "Review orientation estimation variance."
+    ],
+    "decisions": [
+      "Retain gyroscope alignment for orientation estimation."
+    ],
+    "feedback": [
+      "Compare orientation estimation drift."
+    ],
+    "record_order": 16,
+    "older": false
+  },
+  {
+    "id": "holdout_power_consumption",
+    "title": "Power consumption",
+    "place": "N1 7F room 712",
+    "date": "2026-10-18",
+    "summary": "Power consumption logs quantify sensor energy usage.",
+    "actions": [
+      "Monitor power consumption across duty cycles."
+    ],
+    "decisions": [
+      "Choose power consumption sampling intervals."
+    ],
+    "feedback": [
+      "Track power consumption anomalies."
+    ],
+    "record_order": 17,
+    "older": false
+  },
+  {
+    "id": "holdout_speech_transcription",
+    "title": "Speech transcription",
+    "place": "N5 3F room 304",
+    "date": "2026-10-19",
+    "summary": "Speech transcription was checked against meeting audio.",
+    "actions": [
+      "Revise speech transcription punctuation."
+    ],
+    "decisions": [
+      "Adopt speech transcription review flags."
+    ],
+    "feedback": [
+      "Measure speech transcription omissions."
+    ],
+    "record_order": 18,
+    "older": false
+  },
+  {
+    "id": "holdout_optical_landmarks",
+    "title": "Optical landmarks",
+    "place": "N5 4F room 405",
+    "date": "2026-10-20",
+    "summary": "Optical landmarks use printed signs for place identification.",
+    "actions": [
+      "Inventory optical landmarks across halls."
+    ],
+    "decisions": [
+      "Index optical landmarks by building."
+    ],
+    "feedback": [
+      "Recheck optical landmarks in low light."
+    ],
+    "record_order": 19,
+    "older": false
+  },
+  {
+    "id": "holdout_data_provenance",
+    "title": "Data provenance",
+    "place": "B1 1F room 107",
+    "date": "2026-10-21",
+    "summary": "Data provenance defines origin metadata for recorded observations.",
+    "actions": [
+      "Catalog data provenance fields."
+    ],
+    "decisions": [
+      "Preserve data provenance across services."
+    ],
+    "feedback": [
+      "Validate data provenance fields after merging."
+    ],
+    "record_order": 20,
+    "older": false
+  },
+  {
+    "id": "holdout_inertial_navigation",
+    "title": "Inertial navigation",
+    "place": "B1 1F room 108",
+    "date": "2026-10-22",
+    "summary": "Inertial navigation uses step and heading updates.",
+    "actions": [
+      "Replay inertial navigation data."
+    ],
+    "decisions": [
+      "Keep inertial navigation uncertainty fields."
+    ],
+    "feedback": [
+      "Compare inertial navigation movement periods."
+    ],
+    "record_order": 21,
+    "older": false
+  },
+  {
+    "id": "holdout_legacy_compass",
+    "title": "Legacy compass",
+    "place": "N1 7F room 721",
+    "date": "2025-08-01",
+    "summary": "Legacy compass review discussed discontinued orientation filters.",
+    "actions": [
+      "Archive legacy compass snapshots."
+    ],
+    "decisions": [
+      "Retire legacy compass filter."
+    ],
+    "feedback": [
+      "Keep legacy compass baselines separate."
+    ],
+    "record_order": 22,
+    "older": true
+  },
+  {
+    "id": "holdout_archive_routing",
+    "title": "Archive routing",
+    "place": "N1 6F room 622",
+    "date": "2025-08-02",
+    "summary": "Archive routing was checked against previous record formats.",
+    "actions": [
+      "Document archive routing links."
+    ],
+    "decisions": [
+      "Preserve archive routing references."
+    ],
+    "feedback": [
+      "Check archive routing labels."
+    ],
+    "record_order": 23,
+    "older": true
+  },
+  {
+    "id": "holdout_radio_fingerprint",
+    "title": "Radio fingerprint",
+    "place": "N5 3F room 323",
+    "date": "2025-08-03",
+    "summary": "Radio fingerprint matching was reviewed for older building maps.",
+    "actions": [
+      "Export radio fingerprint samples."
+    ],
+    "decisions": [
+      "Retain radio fingerprint metadata."
+    ],
+    "feedback": [
+      "Note sparse radio fingerprint coverage."
+    ],
+    "record_order": 24,
+    "older": true
+  },
+  {
+    "id": "holdout_floorplan_version",
+    "title": "Floorplan version",
+    "place": "N5 4F room 424",
+    "date": "2025-08-04",
+    "summary": "Floorplan version reconciliation addressed outdated room numbers.",
+    "actions": [
+      "Store floorplan version identifiers."
+    ],
+    "decisions": [
+      "Pin floorplan version to every record."
+    ],
+    "feedback": [
+      "Compare floorplan version mismatches."
+    ],
+    "record_order": 25,
+    "older": true
+  },
+  {
+    "id": "holdout_pressure_calibration",
+    "title": "Pressure calibration",
+    "place": "B1 1F room 125",
+    "date": "2025-08-05",
+    "summary": "Pressure calibration records were reviewed during a test cycle.",
+    "actions": [
+      "Archive pressure calibration curves."
+    ],
+    "decisions": [
+      "Use pressure calibration reference offsets."
+    ],
+    "feedback": [
+      "Recheck pressure calibration stability."
+    ],
+    "record_order": 26,
+    "older": true
+  },
+  {
+    "id": "holdout_manual_annotation",
+    "title": "Manual annotation",
+    "place": "N1 7F room 726",
+    "date": "2025-08-06",
+    "summary": "Manual annotation was used for landmark corrections.",
+    "actions": [
+      "Audit manual annotation edits."
+    ],
+    "decisions": [
+      "Retain manual annotation author metadata."
+    ],
+    "feedback": [
+      "Check manual annotation consistency."
+    ],
+    "record_order": 27,
+    "older": true
+  },
+  {
+    "id": "holdout_model_checkpoint",
+    "title": "Model checkpoint",
+    "place": "N1 6F room 627",
+    "date": "2025-08-07",
+    "summary": "Model checkpoint selection considered reproducibility.",
+    "actions": [
+      "Freeze model checkpoint names."
+    ],
+    "decisions": [
+      "Retain model checkpoint hashes."
+    ],
+    "feedback": [
+      "Review model checkpoint licensing."
+    ],
+    "record_order": 28,
+    "older": true
+  },
+  {
+    "id": "holdout_dataset_curation",
+    "title": "Dataset curation",
+    "place": "N5 3F room 328",
+    "date": "2025-08-08",
+    "summary": "Dataset curation removed duplicate sensor traces.",
+    "actions": [
+      "Review dataset curation audit log."
+    ],
+    "decisions": [
+      "Document dataset curation exclusions."
+    ],
+    "feedback": [
+      "Check dataset curation sampling bias."
+    ],
+    "record_order": 29,
+    "older": true
+  }
+]

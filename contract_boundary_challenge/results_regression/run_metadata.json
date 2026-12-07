@@ -1,0 +1,24 @@
+{
+  "started_utc": "2026-12-01T09:16:28.143905+00:00",
+  "python": "3.10.11",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "supplement_sha256": "45adf99933d28df8cb91fd61d67bdf01b6505d5aee8865d72ad6977677267860",
+  "runner_sha256": "0558ca0e523070d421fb3112487f677240ed76a3400175134939097ce36d8df5",
+  "original_file_sha256": "789d3b14f9fcd58104ff92cc19cc32755ef7cc1d434c50818f92f6a5eac0b8c3",
+  "patched_file_sha256": "05c6724b1875e06afe5552cde6499b3bfcde4d7bc6fb57b55ddde3da4ade9465",
+  "live_services": false,
+  "model_calls": false,
+  "guarded_source_sha256": "9a93f1c607dadda070fcfcf3ac28ded6ce3e76f3d0d6c32a272143c941b23d79",
+  "fixture_sha256": {
+    "contract_ablation_evaluation.py": "da46b9939fe843309b6d9df499caefaaf519f65bc75b2a98a19674dd82169760",
+    "active_chat_outage_regression.py": "e9a758a23b5dcfa2777228b4153c1bb3755f82cd55a0fd5ecbd1ac2ed4767479",
+    "fig5_scope_regression.py": "3d7aaa0a8268b6f110ccd7b6be341d25e742702404711be99af727c9366ce7e7",
+    "in_memory_mongo.py": "286287b87d74321e0ce5c129340ad209c238e112dce7d836ebce6570ad93ce19",
+    "integration_guard_evaluation.py": "ec9274d39fb5d2e67689d09a9022c437ac6206dd10d39f1d585a6d79d33e5be6",
+    "integration_holdout_evaluation.py": "3b6f727faac8d15e034f3ff30ed115eaf905a589d12d03b3f3d719402809a802",
+    "memory_retrieval_evaluation.py": "d47246729aad3dce461ed27dd2cf773b5d634c1d11a12eeedbfba3a738eade20",
+    "movement_provenance_regression.py": "d911898b2d9cbce7b0f492ce25dcc719a8e86f9f07c6f670410d883025c18552"
+  },
+  "finished_utc": "2026-12-01T09:16:34.349017+00:00",
+  "exit_code": 0
+}

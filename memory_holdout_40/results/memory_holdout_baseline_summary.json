@@ -1,0 +1,2877 @@
+{
+  "variant": "baseline",
+  "provenance": "Unmodified production retrieval function from archived application snapshot",
+  "benchmark": "Independent fixed synthetic 40-question holdout; no external providers",
+  "query_count": 40,
+  "passed": 20,
+  "failed": 20,
+  "group_results": {
+    "topic": {
+      "passed": 8,
+      "total": 8
+    },
+    "typed": {
+      "passed": 8,
+      "total": 8
+    },
+    "historical": {
+      "passed": 0,
+      "total": 8
+    },
+    "no_match": {
+      "passed": 4,
+      "total": 8
+    },
+    "paraphrase": {
+      "passed": 0,
+      "total": 8
+    }
+  },
+  "note_count": 195,
+  "meaningful_note_count": 30,
+  "filler_note_count": 165,
+  "mean_evidence_precision": 0.6,
+  "case_file_sha256": "fa762244633969a095f0d41aae0b43cd4b879f388ae5840d243b912a805bf159",
+  "note_file_sha256": "b756e834e43d1259815189dc9b8d55e7cd26ab563e479c24ad19b3ddfd87e6d0",
+  "cases": [
+    {
+      "case": "topic_beacon_occupancy",
+      "group": "topic",
+      "message": "What did we discuss about beacon occupancy mapping on 2026-10-01 in N1 7F room 701?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_beacon_occupancy"
+      ],
+      "returned_note_ids": [
+        "holdout_beacon_occupancy",
+        "holdout_beacon_occupancy"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "summary",
+      "returned_fields": [
+        "summary",
+        "decisions"
+      ],
+      "original_query_terms": [
+        "beacon",
+        "occupancy",
+        "mapping"
+      ],
+      "final_query_terms": [
+        "beacon",
+        "occupancy",
+        "mapping"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-01",
+          "end": "2026-10-01",
+          "label": "2026-10-01"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "701"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 2,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": [
+        {
+          "score": 9.5,
+          "field": "summary",
+          "text": "Beacon occupancy mapping identifies room transition patterns.",
+          "note_id": "holdout_beacon_occupancy",
+          "note_name": "Beacon occupancy mapping",
+          "local_date": "2026-10-01",
+          "local_time": "16:00",
+          "local_weekday_en": "Thursday",
+          "place_label": "N1 7F room 701"
+        },
+        {
+          "score": 4.0,
+          "field": "decisions",
+          "text": "Adopt beacon occupancy audit intervals.",
+          "note_id": "holdout_beacon_occupancy",
+          "note_name": "Beacon occupancy mapping",
+          "local_date": "2026-10-01",
+          "local_time": "16:00",
+          "local_weekday_en": "Thursday",
+          "place_label": "N1 7F room 701"
+        }
+      ]
+    },
+    {
+      "case": "topic_vision_calibration",
+      "group": "topic",
+      "message": "What did we discuss about vision calibration on 2026-10-02 in N1 7F room 702?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_vision_calibration"
+      ],
+      "returned_note_ids": [
+        "holdout_vision_calibration",
+        "holdout_vision_calibration",
+        "holdout_vision_calibration"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "summary",
+      "returned_fields": [
+        "summary",
+        "action_items",
+        "decisions"
+      ],
+      "original_query_terms": [
+        "vision",
+        "calibration"
+      ],
+      "final_query_terms": [
+        "vision",
+        "calibration"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-02",
+          "end": "2026-10-02",
+          "label": "2026-10-02"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "702"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 3,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": [
+        {
+          "score": 7.5,
+          "field": "summary",
+          "text": "Vision calibration aligns fixed camera reference points.",
+          "note_id": "holdout_vision_calibration",
+          "note_name": "Vision calibration",
+          "local_date": "2026-10-02",
+          "local_time": "16:00",
+          "local_weekday_en": "Friday",
+          "place_label": "N1 7F room 702"
+        },
+        {
+          "score": 7.0,
+          "field": "action_items",
+          "text": "Collect vision calibration images.",
+          "note_id": "holdout_vision_calibration",
+          "note_name": "Vision calibration",
+          "local_date": "2026-10-02",
+          "local_time": "16:00",
+          "local_weekday_en": "Friday",
+          "place_label": "N1 7F room 702"
+        },
+        {
+          "score": 7.0,
+          "field": "decisions",
+          "text": "Use checkerboard references for vision calibration.",
+          "note_id": "holdout_vision_calibration",
+          "note_name": "Vision calibration",
+          "local_date": "2026-10-02",
+          "local_time": "16:00",
+          "local_weekday_en": "Friday",
+          "place_label": "N1 7F room 702"
+        }
+      ]
+    },
+    {
+      "case": "topic_thermal_telemetry",
+      "group": "topic",
+      "message": "What did we discuss about thermal telemetry on 2026-10-03 in N1 6F room 611?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_thermal_telemetry"
+      ],
+      "returned_note_ids": [
+        "holdout_thermal_telemetry",
+        "holdout_thermal_telemetry",
+        "holdout_thermal_telemetry"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "summary",
+      "returned_fields": [
+        "summary",
+        "action_items",
+        "decisions"
+      ],
+      "original_query_terms": [
+        "thermal",
+        "telemetry"
+      ],
+      "final_query_terms": [
+        "thermal",
+        "telemetry"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-03",
+          "end": "2026-10-03",
+          "label": "2026-10-03"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "6F",
+          "room": "611"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 3,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": [
+        {
+          "score": 7.5,
+          "field": "summary",
+          "text": "Thermal telemetry summarizes temperature sensors in the corridor.",
+          "note_id": "holdout_thermal_telemetry",
+          "note_name": "Thermal telemetry",
+          "local_date": "2026-10-03",
+          "local_time": "16:00",
+          "local_weekday_en": "Saturday",
+          "place_label": "N1 6F room 611"
+        },
+        {
+          "score": 7.0,
+          "field": "action_items",
+          "text": "Collect thermal telemetry traces.",
+          "note_id": "holdout_thermal_telemetry",
+          "note_name": "Thermal telemetry",
+          "local_date": "2026-10-03",
+          "local_time": "16:00",
+          "local_weekday_en": "Saturday",
+          "place_label": "N1 6F room 611"
+        },
+        {
+          "score": 7.0,
+          "field": "decisions",
+          "text": "Standardize thermal telemetry intervals.",
+          "note_id": "holdout_thermal_telemetry",
+          "note_name": "Thermal telemetry",
+          "local_date": "2026-10-03",
+          "local_time": "16:00",
+          "local_weekday_en": "Saturday",
+          "place_label": "N1 6F room 611"
+        }
+      ]
+    },
+    {
+      "case": "topic_acoustic_mapping",
+      "group": "topic",
+      "message": "What did we discuss about acoustic mapping on 2026-10-04 in N1 6F room 612?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_acoustic_mapping"
+      ],
+      "returned_note_ids": [
+        "holdout_acoustic_mapping",
+        "holdout_acoustic_mapping",
+        "holdout_acoustic_mapping"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "summary",
+      "returned_fields": [
+        "summary",
+        "action_items",
+        "decisions"
+      ],
+      "original_query_terms": [
+        "acoustic",
+        "mapping"
+      ],
+      "final_query_terms": [
+        "acoustic",
+        "mapping"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-04",
+          "end": "2026-10-04",
+          "label": "2026-10-04"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "6F",
+          "room": "612"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 3,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": [
+        {
+          "score": 7.5,
+          "field": "summary",
+          "text": "Acoustic mapping records noise patterns near the entrance.",
+          "note_id": "holdout_acoustic_mapping",
+          "note_name": "Acoustic mapping",
+          "local_date": "2026-10-04",
+          "local_time": "16:00",
+          "local_weekday_en": "Sunday",
+          "place_label": "N1 6F room 612"
+        },
+        {
+          "score": 7.0,
+          "field": "action_items",
+          "text": "Gather acoustic mapping samples.",
+          "note_id": "holdout_acoustic_mapping",
+          "note_name": "Acoustic mapping",
+          "local_date": "2026-10-04",
+          "local_time": "16:00",
+          "local_weekday_en": "Sunday",
+          "place_label": "N1 6F room 612"
+        },
+        {
+          "score": 7.0,
+          "field": "decisions",
+          "text": "Use acoustic mapping grid cells.",
+          "note_id": "holdout_acoustic_mapping",
+          "note_name": "Acoustic mapping",
+          "local_date": "2026-10-04",
+          "local_time": "16:00",
+          "local_weekday_en": "Sunday",
+          "place_label": "N1 6F room 612"
+        }
+      ]
+    },
+    {
+      "case": "topic_battery_endurance",
+      "group": "topic",
+      "message": "What did we discuss about battery endurance on 2026-10-05 in N5 3F room 301?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_battery_endurance"
+      ],
+      "returned_note_ids": [
+        "holdout_battery_endurance",
+        "holdout_battery_endurance",
+        "holdout_battery_endurance"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "summary",
+      "returned_fields": [
+        "summary",
+        "action_items",
+        "decisions"
+      ],
+      "original_query_terms": [
+        "battery",
+        "endurance"
+      ],
+      "final_query_terms": [
+        "battery",
+        "endurance"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-05",
+          "end": "2026-10-05",
+          "label": "2026-10-05"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "301"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 3,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": [
+        {
+          "score": 7.5,
+          "field": "summary",
+          "text": "Battery endurance testing tracks wearable discharge across shifts.",
+          "note_id": "holdout_battery_endurance",
+          "note_name": "Battery endurance",
+          "local_date": "2026-10-05",
+          "local_time": "16:00",
+          "local_weekday_en": "Monday",
+          "place_label": "N5 3F room 301"
+        },
+        {
+          "score": 7.0,
+          "field": "action_items",
+          "text": "Run battery endurance benchmarks.",
+          "note_id": "holdout_battery_endurance",
+          "note_name": "Battery endurance",
+          "local_date": "2026-10-05",
+          "local_time": "16:00",
+          "local_weekday_en": "Monday",
+          "place_label": "N5 3F room 301"
+        },
+        {
+          "score": 7.0,
+          "field": "decisions",
+          "text": "Select a battery endurance cutoff.",
+          "note_id": "holdout_battery_endurance",
+          "note_name": "Battery endurance",
+          "local_date": "2026-10-05",
+          "local_time": "16:00",
+          "local_weekday_en": "Monday",
+          "place_label": "N5 3F room 301"
+        }
+      ]
+    },
+    {
+      "case": "topic_corridor_accessibility",
+      "group": "topic",
+      "message": "What did we discuss about corridor accessibility on 2026-10-06 in N5 3F room 302?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_corridor_accessibility"
+      ],
+      "returned_note_ids": [
+        "holdout_corridor_accessibility",
+        "holdout_corridor_accessibility",
+        "holdout_corridor_accessibility"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "summary",
+      "returned_fields": [
+        "summary",
+        "action_items",
+        "decisions"
+      ],
+      "original_query_terms": [
+        "corridor",
+        "accessibility"
+      ],
+      "final_query_terms": [
+        "corridor",
+        "accessibility"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-06",
+          "end": "2026-10-06",
+          "label": "2026-10-06"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "302"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 3,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": [
+        {
+          "score": 7.5,
+          "field": "summary",
+          "text": "Corridor accessibility review covers accessible passage widths.",
+          "note_id": "holdout_corridor_accessibility",
+          "note_name": "Corridor accessibility",
+          "local_date": "2026-10-06",
+          "local_time": "16:00",
+          "local_weekday_en": "Tuesday",
+          "place_label": "N5 3F room 302"
+        },
+        {
+          "score": 7.0,
+          "field": "action_items",
+          "text": "Inspect corridor accessibility signage.",
+          "note_id": "holdout_corridor_accessibility",
+          "note_name": "Corridor accessibility",
+          "local_date": "2026-10-06",
+          "local_time": "16:00",
+          "local_weekday_en": "Tuesday",
+          "place_label": "N5 3F room 302"
+        },
+        {
+          "score": 7.0,
+          "field": "decisions",
+          "text": "Approve corridor accessibility checklist.",
+          "note_id": "holdout_corridor_accessibility",
+          "note_name": "Corridor accessibility",
+          "local_date": "2026-10-06",
+          "local_time": "16:00",
+          "local_weekday_en": "Tuesday",
+          "place_label": "N5 3F room 302"
+        }
+      ]
+    },
+    {
+      "case": "topic_elevator_scheduling",
+      "group": "topic",
+      "message": "What did we discuss about elevator scheduling on 2026-10-07 in N5 4F room 401?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_elevator_scheduling"
+      ],
+      "returned_note_ids": [
+        "holdout_elevator_scheduling",
+        "holdout_elevator_scheduling",
+        "holdout_elevator_scheduling"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "summary",
+      "returned_fields": [
+        "summary",
+        "action_items",
+        "decisions"
+      ],
+      "original_query_terms": [
+        "elevator",
+        "scheduling"
+      ],
+      "final_query_terms": [
+        "elevator",
+        "scheduling"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-07",
+          "end": "2026-10-07",
+          "label": "2026-10-07"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "4F",
+          "room": "401"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 3,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": [
+        {
+          "score": 7.5,
+          "field": "summary",
+          "text": "Elevator scheduling study compares wait intervals.",
+          "note_id": "holdout_elevator_scheduling",
+          "note_name": "Elevator scheduling",
+          "local_date": "2026-10-07",
+          "local_time": "16:00",
+          "local_weekday_en": "Wednesday",
+          "place_label": "N5 4F room 401"
+        },
+        {
+          "score": 7.0,
+          "field": "action_items",
+          "text": "Gather elevator scheduling logs.",
+          "note_id": "holdout_elevator_scheduling",
+          "note_name": "Elevator scheduling",
+          "local_date": "2026-10-07",
+          "local_time": "16:00",
+          "local_weekday_en": "Wednesday",
+          "place_label": "N5 4F room 401"
+        },
+        {
+          "score": 7.0,
+          "field": "decisions",
+          "text": "Pilot elevator scheduling forecasts.",
+          "note_id": "holdout_elevator_scheduling",
+          "note_name": "Elevator scheduling",
+          "local_date": "2026-10-07",
+          "local_time": "16:00",
+          "local_weekday_en": "Wednesday",
+          "place_label": "N5 4F room 401"
+        }
+      ]
+    },
+    {
+      "case": "topic_privacy_retention",
+      "group": "topic",
+      "message": "What did we discuss about privacy retention on 2026-10-08 in B1 1F room 103?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_privacy_retention"
+      ],
+      "returned_note_ids": [
+        "holdout_privacy_retention",
+        "holdout_privacy_retention",
+        "holdout_privacy_retention"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "summary",
+      "returned_fields": [
+        "summary",
+        "action_items",
+        "decisions"
+      ],
+      "original_query_terms": [
+        "privacy",
+        "retention"
+      ],
+      "final_query_terms": [
+        "privacy",
+        "retention"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-08",
+          "end": "2026-10-08",
+          "label": "2026-10-08"
+        },
+        "place": {
+          "building": "B1",
+          "floor": "1F",
+          "room": "103"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 3,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": [
+        {
+          "score": 7.5,
+          "field": "summary",
+          "text": "Privacy retention planning covers storage lifetimes for recordings.",
+          "note_id": "holdout_privacy_retention",
+          "note_name": "Privacy retention",
+          "local_date": "2026-10-08",
+          "local_time": "16:00",
+          "local_weekday_en": "Thursday",
+          "place_label": "B1 1F room 103"
+        },
+        {
+          "score": 7.0,
+          "field": "action_items",
+          "text": "Draft privacy retention notice.",
+          "note_id": "holdout_privacy_retention",
+          "note_name": "Privacy retention",
+          "local_date": "2026-10-08",
+          "local_time": "16:00",
+          "local_weekday_en": "Thursday",
+          "place_label": "B1 1F room 103"
+        },
+        {
+          "score": 7.0,
+          "field": "decisions",
+          "text": "Set privacy retention periods.",
+          "note_id": "holdout_privacy_retention",
+          "note_name": "Privacy retention",
+          "local_date": "2026-10-08",
+          "local_time": "16:00",
+          "local_weekday_en": "Thursday",
+          "place_label": "B1 1F room 103"
+        }
+      ]
+    },
+    {
+      "case": "typed_atlas_drift",
+      "group": "typed",
+      "message": "What did we decide about atlas drift correction on 2026-10-09 in N1 7F room 709?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_atlas_drift"
+      ],
+      "returned_note_ids": [
+        "holdout_atlas_drift",
+        "holdout_atlas_drift",
+        "holdout_atlas_drift"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "decisions",
+      "returned_fields": [
+        "decisions",
+        "summary",
+        "action_items"
+      ],
+      "original_query_terms": [
+        "atlas",
+        "drift",
+        "correction"
+      ],
+      "final_query_terms": [
+        "atlas",
+        "drift",
+        "correction"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-09",
+          "end": "2026-10-09",
+          "label": "2026-10-09"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "709"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 3,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": [
+        {
+          "score": 13.0,
+          "field": "decisions",
+          "text": "Approve atlas drift correction checklist.",
+          "note_id": "holdout_atlas_drift",
+          "note_name": "Atlas drift correction",
+          "local_date": "2026-10-09",
+          "local_time": "16:00",
+          "local_weekday_en": "Friday",
+          "place_label": "N1 7F room 709"
+        },
+        {
+          "score": 9.5,
+          "field": "summary",
+          "text": "Atlas drift correction was reviewed for map consistency.",
+          "note_id": "holdout_atlas_drift",
+          "note_name": "Atlas drift correction",
+          "local_date": "2026-10-09",
+          "local_time": "16:00",
+          "local_weekday_en": "Friday",
+          "place_label": "N1 7F room 709"
+        },
+        {
+          "score": 9.0,
+          "field": "action_items",
+          "text": "Test atlas drift correction in replay.",
+          "note_id": "holdout_atlas_drift",
+          "note_name": "Atlas drift correction",
+          "local_date": "2026-10-09",
+          "local_time": "16:00",
+          "local_weekday_en": "Friday",
+          "place_label": "N1 7F room 709"
+        }
+      ]
+    },
+    {
+      "case": "typed_magnetic_interference",
+      "group": "typed",
+      "message": "What action items about magnetic interference on 2026-10-10 in N1 6F room 613?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_magnetic_interference"
+      ],
+      "returned_note_ids": [
+        "holdout_magnetic_interference",
+        "holdout_magnetic_interference",
+        "holdout_magnetic_interference"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "action_items",
+      "returned_fields": [
+        "action_items",
+        "summary",
+        "decisions"
+      ],
+      "original_query_terms": [
+        "magnetic",
+        "interference"
+      ],
+      "final_query_terms": [
+        "magnetic",
+        "interference"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-10",
+          "end": "2026-10-10",
+          "label": "2026-10-10"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "6F",
+          "room": "613"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 3,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": [
+        {
+          "score": 11.0,
+          "field": "action_items",
+          "text": "Measure magnetic interference around steel doors.",
+          "note_id": "holdout_magnetic_interference",
+          "note_name": "Magnetic interference",
+          "local_date": "2026-10-10",
+          "local_time": "16:00",
+          "local_weekday_en": "Saturday",
+          "place_label": "N1 6F room 613"
+        },
+        {
+          "score": 7.5,
+          "field": "summary",
+          "text": "Magnetic interference was studied near steel doors.",
+          "note_id": "holdout_magnetic_interference",
+          "note_name": "Magnetic interference",
+          "local_date": "2026-10-10",
+          "local_time": "16:00",
+          "local_weekday_en": "Saturday",
+          "place_label": "N1 6F room 613"
+        },
+        {
+          "score": 7.0,
+          "field": "decisions",
+          "text": "Annotate magnetic interference regions.",
+          "note_id": "holdout_magnetic_interference",
+          "note_name": "Magnetic interference",
+          "local_date": "2026-10-10",
+          "local_time": "16:00",
+          "local_weekday_en": "Saturday",
+          "place_label": "N1 6F room 613"
+        }
+      ]
+    },
+    {
+      "case": "typed_timestamp_harmonization",
+      "group": "typed",
+      "message": "What feedback about timestamp harmonization on 2026-10-11 in N5 4F room 403?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_timestamp_harmonization"
+      ],
+      "returned_note_ids": [
+        "holdout_timestamp_harmonization",
+        "holdout_timestamp_harmonization",
+        "holdout_timestamp_harmonization",
+        "holdout_timestamp_harmonization"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "feedback_points",
+      "returned_fields": [
+        "feedback_points",
+        "summary",
+        "action_items",
+        "decisions"
+      ],
+      "original_query_terms": [
+        "timestamp",
+        "harmonization"
+      ],
+      "final_query_terms": [
+        "timestamp",
+        "harmonization"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-11",
+          "end": "2026-10-11",
+          "label": "2026-10-11"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "4F",
+          "room": "403"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 4,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": [
+        {
+          "score": 11.0,
+          "field": "feedback_points",
+          "text": "Review timestamp harmonization assumptions.",
+          "note_id": "holdout_timestamp_harmonization",
+          "note_name": "Timestamp harmonization",
+          "local_date": "2026-10-11",
+          "local_time": "16:00",
+          "local_weekday_en": "Sunday",
+          "place_label": "N5 4F room 403"
+        },
+        {
+          "score": 7.5,
+          "field": "summary",
+          "text": "Timestamp harmonization was proposed for merged sensor logs.",
+          "note_id": "holdout_timestamp_harmonization",
+          "note_name": "Timestamp harmonization",
+          "local_date": "2026-10-11",
+          "local_time": "16:00",
+          "local_weekday_en": "Sunday",
+          "place_label": "N5 4F room 403"
+        },
+        {
+          "score": 7.0,
+          "field": "action_items",
+          "text": "Implement timestamp harmonization report.",
+          "note_id": "holdout_timestamp_harmonization",
+          "note_name": "Timestamp harmonization",
+          "local_date": "2026-10-11",
+          "local_time": "16:00",
+          "local_weekday_en": "Sunday",
+          "place_label": "N5 4F room 403"
+        },
+        {
+          "score": 7.0,
+          "field": "decisions",
+          "text": "Use monotonic time for timestamp harmonization.",
+          "note_id": "holdout_timestamp_harmonization",
+          "note_name": "Timestamp harmonization",
+          "local_date": "2026-10-11",
+          "local_time": "16:00",
+          "local_weekday_en": "Sunday",
+          "place_label": "N5 4F room 403"
+        }
+      ]
+    },
+    {
+      "case": "typed_sensor_fusion",
+      "group": "typed",
+      "message": "What did we decide about sensor fusion on 2026-10-12 in N5 3F room 303?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_sensor_fusion"
+      ],
+      "returned_note_ids": [
+        "holdout_sensor_fusion",
+        "holdout_sensor_fusion",
+        "holdout_sensor_fusion",
+        "holdout_sensor_fusion"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "decisions",
+      "returned_fields": [
+        "decisions",
+        "summary",
+        "action_items",
+        "feedback_points"
+      ],
+      "original_query_terms": [
+        "sensor",
+        "fusion"
+      ],
+      "final_query_terms": [
+        "sensor",
+        "fusion"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-12",
+          "end": "2026-10-12",
+          "label": "2026-10-12"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "303"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 4,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": [
+        {
+          "score": 11.0,
+          "field": "decisions",
+          "text": "Maintain sensor fusion provenance.",
+          "note_id": "holdout_sensor_fusion",
+          "note_name": "Sensor fusion",
+          "local_date": "2026-10-12",
+          "local_time": "16:00",
+          "local_weekday_en": "Monday",
+          "place_label": "N5 3F room 303"
+        },
+        {
+          "score": 7.5,
+          "field": "summary",
+          "text": "Sensor fusion was reviewed for localization consistency.",
+          "note_id": "holdout_sensor_fusion",
+          "note_name": "Sensor fusion",
+          "local_date": "2026-10-12",
+          "local_time": "16:00",
+          "local_weekday_en": "Monday",
+          "place_label": "N5 3F room 303"
+        },
+        {
+          "score": 7.0,
+          "field": "action_items",
+          "text": "Test sensor fusion residual checks.",
+          "note_id": "holdout_sensor_fusion",
+          "note_name": "Sensor fusion",
+          "local_date": "2026-10-12",
+          "local_time": "16:00",
+          "local_weekday_en": "Monday",
+          "place_label": "N5 3F room 303"
+        },
+        {
+          "score": 7.0,
+          "field": "feedback_points",
+          "text": "Compare sensor fusion against raw measurements.",
+          "note_id": "holdout_sensor_fusion",
+          "note_name": "Sensor fusion",
+          "local_date": "2026-10-12",
+          "local_time": "16:00",
+          "local_weekday_en": "Monday",
+          "place_label": "N5 3F room 303"
+        }
+      ]
+    },
+    {
+      "case": "typed_floor_transition",
+      "group": "typed",
+      "message": "What action items about floor transition on 2026-10-13 in B1 1F room 105?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_floor_transition"
+      ],
+      "returned_note_ids": [
+        "holdout_floor_transition",
+        "holdout_floor_transition",
+        "holdout_floor_transition",
+        "holdout_floor_transition"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "action_items",
+      "returned_fields": [
+        "action_items",
+        "summary",
+        "decisions",
+        "feedback_points"
+      ],
+      "original_query_terms": [
+        "transition"
+      ],
+      "final_query_terms": [
+        "transition"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-13",
+          "end": "2026-10-13",
+          "label": "2026-10-13"
+        },
+        "place": {
+          "building": "B1",
+          "floor": "1F",
+          "room": "105"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 4,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": [
+        {
+          "score": 9.0,
+          "field": "action_items",
+          "text": "Validate floor transition timestamps.",
+          "note_id": "holdout_floor_transition",
+          "note_name": "Floor transition",
+          "local_date": "2026-10-13",
+          "local_time": "16:00",
+          "local_weekday_en": "Tuesday",
+          "place_label": "B1 1F room 105"
+        },
+        {
+          "score": 5.5,
+          "field": "summary",
+          "text": "Floor transition detection was reviewed around the stairwell.",
+          "note_id": "holdout_floor_transition",
+          "note_name": "Floor transition",
+          "local_date": "2026-10-13",
+          "local_time": "16:00",
+          "local_weekday_en": "Tuesday",
+          "place_label": "B1 1F room 105"
+        },
+        {
+          "score": 5.0,
+          "field": "decisions",
+          "text": "Use pressure gates for floor transition.",
+          "note_id": "holdout_floor_transition",
+          "note_name": "Floor transition",
+          "local_date": "2026-10-13",
+          "local_time": "16:00",
+          "local_weekday_en": "Tuesday",
+          "place_label": "B1 1F room 105"
+        },
+        {
+          "score": 5.0,
+          "field": "feedback_points",
+          "text": "Check late floor transition events.",
+          "note_id": "holdout_floor_transition",
+          "note_name": "Floor transition",
+          "local_date": "2026-10-13",
+          "local_time": "16:00",
+          "local_weekday_en": "Tuesday",
+          "place_label": "B1 1F room 105"
+        }
+      ]
+    },
+    {
+      "case": "typed_signal_dropout",
+      "group": "typed",
+      "message": "What feedback about signal dropout on 2026-10-14 in N1 7F room 710?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_signal_dropout"
+      ],
+      "returned_note_ids": [
+        "holdout_signal_dropout",
+        "holdout_signal_dropout",
+        "holdout_signal_dropout",
+        "holdout_signal_dropout"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "feedback_points",
+      "returned_fields": [
+        "feedback_points",
+        "summary",
+        "action_items",
+        "decisions"
+      ],
+      "original_query_terms": [
+        "signal",
+        "dropout"
+      ],
+      "final_query_terms": [
+        "signal",
+        "dropout"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-14",
+          "end": "2026-10-14",
+          "label": "2026-10-14"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "710"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 4,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": [
+        {
+          "score": 11.0,
+          "field": "feedback_points",
+          "text": "Avoid hiding signal dropout episodes.",
+          "note_id": "holdout_signal_dropout",
+          "note_name": "Signal dropout",
+          "local_date": "2026-10-14",
+          "local_time": "16:00",
+          "local_weekday_en": "Wednesday",
+          "place_label": "N1 7F room 710"
+        },
+        {
+          "score": 7.5,
+          "field": "summary",
+          "text": "Signal dropout was identified during background logging.",
+          "note_id": "holdout_signal_dropout",
+          "note_name": "Signal dropout",
+          "local_date": "2026-10-14",
+          "local_time": "16:00",
+          "local_weekday_en": "Wednesday",
+          "place_label": "N1 7F room 710"
+        },
+        {
+          "score": 7.0,
+          "field": "action_items",
+          "text": "Collect signal dropout intervals.",
+          "note_id": "holdout_signal_dropout",
+          "note_name": "Signal dropout",
+          "local_date": "2026-10-14",
+          "local_time": "16:00",
+          "local_weekday_en": "Wednesday",
+          "place_label": "N1 7F room 710"
+        },
+        {
+          "score": 7.0,
+          "field": "decisions",
+          "text": "Enable signal dropout warnings.",
+          "note_id": "holdout_signal_dropout",
+          "note_name": "Signal dropout",
+          "local_date": "2026-10-14",
+          "local_time": "16:00",
+          "local_weekday_en": "Wednesday",
+          "place_label": "N1 7F room 710"
+        }
+      ]
+    },
+    {
+      "case": "typed_handoff_protocol",
+      "group": "typed",
+      "message": "What did we decide about handoff protocol on 2026-10-15 in N5 4F room 404?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_handoff_protocol"
+      ],
+      "returned_note_ids": [
+        "holdout_handoff_protocol",
+        "holdout_handoff_protocol",
+        "holdout_handoff_protocol",
+        "holdout_handoff_protocol"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "decisions",
+      "returned_fields": [
+        "decisions",
+        "summary",
+        "action_items",
+        "feedback_points"
+      ],
+      "original_query_terms": [
+        "handoff",
+        "protocol"
+      ],
+      "final_query_terms": [
+        "handoff",
+        "protocol"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-15",
+          "end": "2026-10-15",
+          "label": "2026-10-15"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "4F",
+          "room": "404"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 4,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": [
+        {
+          "score": 11.0,
+          "field": "decisions",
+          "text": "Require handoff protocol identifiers.",
+          "note_id": "holdout_handoff_protocol",
+          "note_name": "Handoff protocol",
+          "local_date": "2026-10-15",
+          "local_time": "16:00",
+          "local_weekday_en": "Thursday",
+          "place_label": "N5 4F room 404"
+        },
+        {
+          "score": 7.5,
+          "field": "summary",
+          "text": "Handoff protocol coordinates messages between two services.",
+          "note_id": "holdout_handoff_protocol",
+          "note_name": "Handoff protocol",
+          "local_date": "2026-10-15",
+          "local_time": "16:00",
+          "local_weekday_en": "Thursday",
+          "place_label": "N5 4F room 404"
+        },
+        {
+          "score": 7.0,
+          "field": "action_items",
+          "text": "Audit handoff protocol retries.",
+          "note_id": "holdout_handoff_protocol",
+          "note_name": "Handoff protocol",
+          "local_date": "2026-10-15",
+          "local_time": "16:00",
+          "local_weekday_en": "Thursday",
+          "place_label": "N5 4F room 404"
+        },
+        {
+          "score": 7.0,
+          "field": "feedback_points",
+          "text": "Document handoff protocol conflicts.",
+          "note_id": "holdout_handoff_protocol",
+          "note_name": "Handoff protocol",
+          "local_date": "2026-10-15",
+          "local_time": "16:00",
+          "local_weekday_en": "Thursday",
+          "place_label": "N5 4F room 404"
+        }
+      ]
+    },
+    {
+      "case": "typed_floorplan_annotation",
+      "group": "typed",
+      "message": "What action items about floorplan annotation on 2026-10-16 in N1 6F room 614?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_floorplan_annotation"
+      ],
+      "returned_note_ids": [
+        "holdout_floorplan_annotation",
+        "holdout_floorplan_annotation",
+        "holdout_floorplan_annotation"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "action_items",
+      "returned_fields": [
+        "action_items",
+        "summary",
+        "decisions"
+      ],
+      "original_query_terms": [
+        "floorplan",
+        "annotation"
+      ],
+      "final_query_terms": [
+        "floorplan",
+        "annotation"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-16",
+          "end": "2026-10-16",
+          "label": "2026-10-16"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "6F",
+          "room": "614"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 3,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": [
+        {
+          "score": 11.0,
+          "field": "action_items",
+          "text": "Update floorplan annotation legend.",
+          "note_id": "holdout_floorplan_annotation",
+          "note_name": "Floorplan annotation",
+          "local_date": "2026-10-16",
+          "local_time": "16:00",
+          "local_weekday_en": "Friday",
+          "place_label": "N1 6F room 614"
+        },
+        {
+          "score": 7.5,
+          "field": "summary",
+          "text": "Floorplan annotation guidelines cover missing landmark labels.",
+          "note_id": "holdout_floorplan_annotation",
+          "note_name": "Floorplan annotation",
+          "local_date": "2026-10-16",
+          "local_time": "16:00",
+          "local_weekday_en": "Friday",
+          "place_label": "N1 6F room 614"
+        },
+        {
+          "score": 7.0,
+          "field": "decisions",
+          "text": "Approve floorplan annotation rules.",
+          "note_id": "holdout_floorplan_annotation",
+          "note_name": "Floorplan annotation",
+          "local_date": "2026-10-16",
+          "local_time": "16:00",
+          "local_weekday_en": "Friday",
+          "place_label": "N1 6F room 614"
+        }
+      ]
+    },
+    {
+      "case": "historical_legacy_compass_scope_only",
+      "group": "historical",
+      "message": "What did we discuss on 2025-08-01 in N1 7F room 721?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "expected_note_ids": [
+        "holdout_legacy_compass"
+      ],
+      "returned_note_ids": [],
+      "foreign_note_ids": [],
+      "expected_field": "summary",
+      "returned_fields": [],
+      "original_query_terms": [
+        "discuss"
+      ],
+      "final_query_terms": [
+        "discuss"
+      ],
+      "status_ok": false,
+      "relevance_hit": false,
+      "no_foreign_evidence": true,
+      "field_ok": false,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": false,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-08-01",
+          "end": "2025-08-01",
+          "label": "2025-08-01"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "721"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 0,
+      "evidence_count": 0,
+      "precision": 0.0,
+      "passed": false,
+      "evidence": []
+    },
+    {
+      "case": "historical_archive_routing_scope_only",
+      "group": "historical",
+      "message": "What did we discuss on 2025-08-02 in N1 6F room 622?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "expected_note_ids": [
+        "holdout_archive_routing"
+      ],
+      "returned_note_ids": [],
+      "foreign_note_ids": [],
+      "expected_field": "summary",
+      "returned_fields": [],
+      "original_query_terms": [
+        "discuss"
+      ],
+      "final_query_terms": [
+        "discuss"
+      ],
+      "status_ok": false,
+      "relevance_hit": false,
+      "no_foreign_evidence": true,
+      "field_ok": false,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": false,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-08-02",
+          "end": "2025-08-02",
+          "label": "2025-08-02"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "6F",
+          "room": "622"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 0,
+      "evidence_count": 0,
+      "precision": 0.0,
+      "passed": false,
+      "evidence": []
+    },
+    {
+      "case": "historical_radio_fingerprint_scope_only",
+      "group": "historical",
+      "message": "What did we discuss on 2025-08-03 in N5 3F room 323?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "expected_note_ids": [
+        "holdout_radio_fingerprint"
+      ],
+      "returned_note_ids": [],
+      "foreign_note_ids": [],
+      "expected_field": "summary",
+      "returned_fields": [],
+      "original_query_terms": [
+        "discuss"
+      ],
+      "final_query_terms": [
+        "discuss"
+      ],
+      "status_ok": false,
+      "relevance_hit": false,
+      "no_foreign_evidence": true,
+      "field_ok": false,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": false,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-08-03",
+          "end": "2025-08-03",
+          "label": "2025-08-03"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "323"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 0,
+      "evidence_count": 0,
+      "precision": 0.0,
+      "passed": false,
+      "evidence": []
+    },
+    {
+      "case": "historical_floorplan_version_scope_only",
+      "group": "historical",
+      "message": "What did we discuss on 2025-08-04 in N5 4F room 424?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "expected_note_ids": [
+        "holdout_floorplan_version"
+      ],
+      "returned_note_ids": [],
+      "foreign_note_ids": [],
+      "expected_field": "summary",
+      "returned_fields": [],
+      "original_query_terms": [
+        "discuss"
+      ],
+      "final_query_terms": [
+        "discuss"
+      ],
+      "status_ok": false,
+      "relevance_hit": false,
+      "no_foreign_evidence": true,
+      "field_ok": false,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": false,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-08-04",
+          "end": "2025-08-04",
+          "label": "2025-08-04"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "4F",
+          "room": "424"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 0,
+      "evidence_count": 0,
+      "precision": 0.0,
+      "passed": false,
+      "evidence": []
+    },
+    {
+      "case": "historical_pressure_calibration_topic",
+      "group": "historical",
+      "message": "What did we decide about pressure calibration on 2025-08-05 in B1 1F room 125?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "expected_note_ids": [
+        "holdout_pressure_calibration"
+      ],
+      "returned_note_ids": [],
+      "foreign_note_ids": [],
+      "expected_field": "decisions",
+      "returned_fields": [],
+      "original_query_terms": [
+        "pressure",
+        "calibration"
+      ],
+      "final_query_terms": [],
+      "status_ok": false,
+      "relevance_hit": false,
+      "no_foreign_evidence": true,
+      "field_ok": false,
+      "topic_guard_ok": false,
+      "fallback_used": true,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-08-05",
+          "end": "2025-08-05",
+          "label": "2025-08-05"
+        },
+        "place": {
+          "building": "B1",
+          "floor": "1F",
+          "room": "125"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 0,
+      "evidence_count": 0,
+      "precision": 0.0,
+      "passed": false,
+      "evidence": []
+    },
+    {
+      "case": "historical_manual_annotation_topic",
+      "group": "historical",
+      "message": "What did we decide about manual annotation on 2025-08-06 in N1 7F room 726?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "expected_note_ids": [
+        "holdout_manual_annotation"
+      ],
+      "returned_note_ids": [],
+      "foreign_note_ids": [],
+      "expected_field": "decisions",
+      "returned_fields": [],
+      "original_query_terms": [
+        "manual",
+        "annotation"
+      ],
+      "final_query_terms": [],
+      "status_ok": false,
+      "relevance_hit": false,
+      "no_foreign_evidence": true,
+      "field_ok": false,
+      "topic_guard_ok": false,
+      "fallback_used": true,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-08-06",
+          "end": "2025-08-06",
+          "label": "2025-08-06"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "726"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 0,
+      "evidence_count": 0,
+      "precision": 0.0,
+      "passed": false,
+      "evidence": []
+    },
+    {
+      "case": "historical_model_checkpoint_topic",
+      "group": "historical",
+      "message": "What did we decide about model checkpoint on 2025-08-07 in N1 6F room 627?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "expected_note_ids": [
+        "holdout_model_checkpoint"
+      ],
+      "returned_note_ids": [],
+      "foreign_note_ids": [],
+      "expected_field": "decisions",
+      "returned_fields": [],
+      "original_query_terms": [
+        "model",
+        "checkpoint"
+      ],
+      "final_query_terms": [],
+      "status_ok": false,
+      "relevance_hit": false,
+      "no_foreign_evidence": true,
+      "field_ok": false,
+      "topic_guard_ok": false,
+      "fallback_used": true,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-08-07",
+          "end": "2025-08-07",
+          "label": "2025-08-07"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "6F",
+          "room": "627"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 0,
+      "evidence_count": 0,
+      "precision": 0.0,
+      "passed": false,
+      "evidence": []
+    },
+    {
+      "case": "historical_dataset_curation_topic",
+      "group": "historical",
+      "message": "What did we decide about dataset curation on 2025-08-08 in N5 3F room 328?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "expected_note_ids": [
+        "holdout_dataset_curation"
+      ],
+      "returned_note_ids": [],
+      "foreign_note_ids": [],
+      "expected_field": "decisions",
+      "returned_fields": [],
+      "original_query_terms": [
+        "dataset",
+        "curation"
+      ],
+      "final_query_terms": [],
+      "status_ok": false,
+      "relevance_hit": false,
+      "no_foreign_evidence": true,
+      "field_ok": false,
+      "topic_guard_ok": false,
+      "fallback_used": true,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-08-08",
+          "end": "2025-08-08",
+          "label": "2025-08-08"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "328"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 0,
+      "evidence_count": 0,
+      "precision": 0.0,
+      "passed": false,
+      "evidence": []
+    },
+    {
+      "case": "no_match_decisions_quantum",
+      "group": "no_match",
+      "message": "What did we decide about quantum encryption on 2026-10-09 in N1 7F room 709?",
+      "expected_status": "no_match",
+      "observed_status": "match",
+      "expected_note_ids": [],
+      "returned_note_ids": [
+        "holdout_atlas_drift"
+      ],
+      "foreign_note_ids": [
+        "holdout_atlas_drift"
+      ],
+      "expected_field": null,
+      "returned_fields": [
+        "decisions"
+      ],
+      "original_query_terms": [
+        "quantum",
+        "encryption"
+      ],
+      "final_query_terms": [],
+      "status_ok": false,
+      "relevance_hit": false,
+      "no_foreign_evidence": false,
+      "field_ok": true,
+      "topic_guard_ok": false,
+      "fallback_used": true,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-09",
+          "end": "2026-10-09",
+          "label": "2026-10-09"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "709"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 1,
+      "precision": 0.0,
+      "passed": false,
+      "evidence": [
+        {
+          "score": 5.0,
+          "field": "decisions",
+          "text": "Approve atlas drift correction checklist.",
+          "note_id": "holdout_atlas_drift",
+          "note_name": "Atlas drift correction",
+          "local_date": "2026-10-09",
+          "local_time": "16:00",
+          "local_weekday_en": "Friday",
+          "place_label": "N1 7F room 709"
+        }
+      ]
+    },
+    {
+      "case": "no_match_actions_mars",
+      "group": "no_match",
+      "message": "What action items about mars rover on 2026-10-10 in N1 6F room 613?",
+      "expected_status": "no_match",
+      "observed_status": "match",
+      "expected_note_ids": [],
+      "returned_note_ids": [
+        "holdout_magnetic_interference"
+      ],
+      "foreign_note_ids": [
+        "holdout_magnetic_interference"
+      ],
+      "expected_field": null,
+      "returned_fields": [
+        "action_items"
+      ],
+      "original_query_terms": [
+        "mars",
+        "rover"
+      ],
+      "final_query_terms": [],
+      "status_ok": false,
+      "relevance_hit": false,
+      "no_foreign_evidence": false,
+      "field_ok": true,
+      "topic_guard_ok": false,
+      "fallback_used": true,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-10",
+          "end": "2026-10-10",
+          "label": "2026-10-10"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "6F",
+          "room": "613"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 1,
+      "precision": 0.0,
+      "passed": false,
+      "evidence": [
+        {
+          "score": 5.0,
+          "field": "action_items",
+          "text": "Measure magnetic interference around steel doors.",
+          "note_id": "holdout_magnetic_interference",
+          "note_name": "Magnetic interference",
+          "local_date": "2026-10-10",
+          "local_time": "16:00",
+          "local_weekday_en": "Saturday",
+          "place_label": "N1 6F room 613"
+        }
+      ]
+    },
+    {
+      "case": "no_match_feedback_neutrino",
+      "group": "no_match",
+      "message": "What feedback about neutrino sensors on 2026-10-11 in N5 4F room 403?",
+      "expected_status": "no_match",
+      "observed_status": "match",
+      "expected_note_ids": [],
+      "returned_note_ids": [
+        "holdout_timestamp_harmonization"
+      ],
+      "foreign_note_ids": [
+        "holdout_timestamp_harmonization"
+      ],
+      "expected_field": null,
+      "returned_fields": [
+        "feedback_points"
+      ],
+      "original_query_terms": [
+        "neutrino",
+        "sensors"
+      ],
+      "final_query_terms": [],
+      "status_ok": false,
+      "relevance_hit": false,
+      "no_foreign_evidence": false,
+      "field_ok": true,
+      "topic_guard_ok": false,
+      "fallback_used": true,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-11",
+          "end": "2026-10-11",
+          "label": "2026-10-11"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "4F",
+          "room": "403"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 1,
+      "precision": 0.0,
+      "passed": false,
+      "evidence": [
+        {
+          "score": 5.0,
+          "field": "feedback_points",
+          "text": "Review timestamp harmonization assumptions.",
+          "note_id": "holdout_timestamp_harmonization",
+          "note_name": "Timestamp harmonization",
+          "local_date": "2026-10-11",
+          "local_time": "16:00",
+          "local_weekday_en": "Sunday",
+          "place_label": "N5 4F room 403"
+        }
+      ]
+    },
+    {
+      "case": "no_match_decisions_crystal",
+      "group": "no_match",
+      "message": "What did we decide about crystal optimizer on 2026-10-12 in N5 3F room 303?",
+      "expected_status": "no_match",
+      "observed_status": "match",
+      "expected_note_ids": [],
+      "returned_note_ids": [
+        "holdout_sensor_fusion"
+      ],
+      "foreign_note_ids": [
+        "holdout_sensor_fusion"
+      ],
+      "expected_field": null,
+      "returned_fields": [
+        "decisions"
+      ],
+      "original_query_terms": [
+        "crystal",
+        "optimizer"
+      ],
+      "final_query_terms": [],
+      "status_ok": false,
+      "relevance_hit": false,
+      "no_foreign_evidence": false,
+      "field_ok": true,
+      "topic_guard_ok": false,
+      "fallback_used": true,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-12",
+          "end": "2026-10-12",
+          "label": "2026-10-12"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "303"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 1,
+      "precision": 0.0,
+      "passed": false,
+      "evidence": [
+        {
+          "score": 5.0,
+          "field": "decisions",
+          "text": "Maintain sensor fusion provenance.",
+          "note_id": "holdout_sensor_fusion",
+          "note_name": "Sensor fusion",
+          "local_date": "2026-10-12",
+          "local_time": "16:00",
+          "local_weekday_en": "Monday",
+          "place_label": "N5 3F room 303"
+        }
+      ]
+    },
+    {
+      "case": "no_match_topic_ocean",
+      "group": "no_match",
+      "message": "What did we discuss about ocean salinity on 2026-10-01 in N1 7F room 701?",
+      "expected_status": "no_match",
+      "observed_status": "no_match",
+      "expected_note_ids": [],
+      "returned_note_ids": [],
+      "foreign_note_ids": [],
+      "expected_field": null,
+      "returned_fields": [],
+      "original_query_terms": [
+        "ocean",
+        "salinity"
+      ],
+      "final_query_terms": [
+        "ocean",
+        "salinity"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-01",
+          "end": "2026-10-01",
+          "label": "2026-10-01"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "701"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 0,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "case": "no_match_topic_satellite",
+      "group": "no_match",
+      "message": "What did we discuss about satellite propulsion on 2026-10-02 in N1 7F room 702?",
+      "expected_status": "no_match",
+      "observed_status": "no_match",
+      "expected_note_ids": [],
+      "returned_note_ids": [],
+      "foreign_note_ids": [],
+      "expected_field": null,
+      "returned_fields": [],
+      "original_query_terms": [
+        "satellite",
+        "propulsion"
+      ],
+      "final_query_terms": [
+        "satellite",
+        "propulsion"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-02",
+          "end": "2026-10-02",
+          "label": "2026-10-02"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "702"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 0,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "case": "no_match_missing_date_a",
+      "group": "no_match",
+      "message": "What did we discuss on 2025-01-03 in N1 7F room 701?",
+      "expected_status": "no_match",
+      "observed_status": "no_match",
+      "expected_note_ids": [],
+      "returned_note_ids": [],
+      "foreign_note_ids": [],
+      "expected_field": null,
+      "returned_fields": [],
+      "original_query_terms": [
+        "discuss"
+      ],
+      "final_query_terms": [
+        "discuss"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-01-03",
+          "end": "2025-01-03",
+          "label": "2025-01-03"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "701"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 0,
+      "evidence_count": 0,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "case": "no_match_missing_date_b",
+      "group": "no_match",
+      "message": "What did we discuss on 2025-02-04 in N5 3F room 301?",
+      "expected_status": "no_match",
+      "observed_status": "no_match",
+      "expected_note_ids": [],
+      "returned_note_ids": [],
+      "foreign_note_ids": [],
+      "expected_field": null,
+      "returned_fields": [],
+      "original_query_terms": [
+        "discuss"
+      ],
+      "final_query_terms": [
+        "discuss"
+      ],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2025-02-04",
+          "end": "2025-02-04",
+          "label": "2025-02-04"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "301"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 0,
+      "evidence_count": 0,
+      "precision": 1.0,
+      "passed": true,
+      "evidence": []
+    },
+    {
+      "case": "paraphrase_orientation_estimation",
+      "group": "paraphrase",
+      "message": "What did we decide about heading accuracy on 2026-10-17 in N1 7F room 711?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_orientation_estimation"
+      ],
+      "returned_note_ids": [
+        "holdout_orientation_estimation"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "decisions",
+      "returned_fields": [
+        "decisions"
+      ],
+      "original_query_terms": [
+        "heading",
+        "accuracy"
+      ],
+      "final_query_terms": [],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": false,
+      "fallback_used": true,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-17",
+          "end": "2026-10-17",
+          "label": "2026-10-17"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "711"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 1,
+      "precision": 1.0,
+      "passed": false,
+      "evidence": [
+        {
+          "score": 5.0,
+          "field": "decisions",
+          "text": "Retain gyroscope alignment for orientation estimation.",
+          "note_id": "holdout_orientation_estimation",
+          "note_name": "Orientation estimation",
+          "local_date": "2026-10-17",
+          "local_time": "16:00",
+          "local_weekday_en": "Saturday",
+          "place_label": "N1 7F room 711"
+        }
+      ]
+    },
+    {
+      "case": "paraphrase_power_consumption",
+      "group": "paraphrase",
+      "message": "What did we discuss about battery drain on 2026-10-18 in N1 7F room 712?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "expected_note_ids": [
+        "holdout_power_consumption"
+      ],
+      "returned_note_ids": [],
+      "foreign_note_ids": [],
+      "expected_field": "summary",
+      "returned_fields": [],
+      "original_query_terms": [
+        "battery",
+        "drain"
+      ],
+      "final_query_terms": [
+        "battery",
+        "drain"
+      ],
+      "status_ok": false,
+      "relevance_hit": false,
+      "no_foreign_evidence": true,
+      "field_ok": false,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-18",
+          "end": "2026-10-18",
+          "label": "2026-10-18"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "7F",
+          "room": "712"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 0,
+      "precision": 0.0,
+      "passed": false,
+      "evidence": []
+    },
+    {
+      "case": "paraphrase_speech_transcription",
+      "group": "paraphrase",
+      "message": "What action items about voice recognition on 2026-10-19 in N5 3F room 304?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_speech_transcription"
+      ],
+      "returned_note_ids": [
+        "holdout_speech_transcription"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "action_items",
+      "returned_fields": [
+        "action_items"
+      ],
+      "original_query_terms": [
+        "voice",
+        "recognition"
+      ],
+      "final_query_terms": [],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": false,
+      "fallback_used": true,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-19",
+          "end": "2026-10-19",
+          "label": "2026-10-19"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "304"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 1,
+      "precision": 1.0,
+      "passed": false,
+      "evidence": [
+        {
+          "score": 5.0,
+          "field": "action_items",
+          "text": "Revise speech transcription punctuation.",
+          "note_id": "holdout_speech_transcription",
+          "note_name": "Speech transcription",
+          "local_date": "2026-10-19",
+          "local_time": "16:00",
+          "local_weekday_en": "Monday",
+          "place_label": "N5 3F room 304"
+        }
+      ]
+    },
+    {
+      "case": "paraphrase_optical_landmarks",
+      "group": "paraphrase",
+      "message": "What feedback about camera text markers on 2026-10-20 in N5 4F room 405?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_optical_landmarks"
+      ],
+      "returned_note_ids": [
+        "holdout_optical_landmarks"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "feedback_points",
+      "returned_fields": [
+        "feedback_points"
+      ],
+      "original_query_terms": [
+        "camera",
+        "text",
+        "markers"
+      ],
+      "final_query_terms": [],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": false,
+      "fallback_used": true,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-20",
+          "end": "2026-10-20",
+          "label": "2026-10-20"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "4F",
+          "room": "405"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 1,
+      "precision": 1.0,
+      "passed": false,
+      "evidence": [
+        {
+          "score": 5.0,
+          "field": "feedback_points",
+          "text": "Recheck optical landmarks in low light.",
+          "note_id": "holdout_optical_landmarks",
+          "note_name": "Optical landmarks",
+          "local_date": "2026-10-20",
+          "local_time": "16:00",
+          "local_weekday_en": "Tuesday",
+          "place_label": "N5 4F room 405"
+        }
+      ]
+    },
+    {
+      "case": "paraphrase_data_provenance",
+      "group": "paraphrase",
+      "message": "What did we decide about origin tracking on 2026-10-21 in B1 1F room 107?",
+      "expected_status": "match",
+      "observed_status": "match",
+      "expected_note_ids": [
+        "holdout_data_provenance"
+      ],
+      "returned_note_ids": [
+        "holdout_data_provenance"
+      ],
+      "foreign_note_ids": [],
+      "expected_field": "decisions",
+      "returned_fields": [
+        "decisions"
+      ],
+      "original_query_terms": [
+        "origin",
+        "tracking"
+      ],
+      "final_query_terms": [],
+      "status_ok": true,
+      "relevance_hit": true,
+      "no_foreign_evidence": true,
+      "field_ok": true,
+      "topic_guard_ok": false,
+      "fallback_used": true,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-21",
+          "end": "2026-10-21",
+          "label": "2026-10-21"
+        },
+        "place": {
+          "building": "B1",
+          "floor": "1F",
+          "room": "107"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 1,
+      "precision": 1.0,
+      "passed": false,
+      "evidence": [
+        {
+          "score": 5.0,
+          "field": "decisions",
+          "text": "Preserve data provenance across services.",
+          "note_id": "holdout_data_provenance",
+          "note_name": "Data provenance",
+          "local_date": "2026-10-21",
+          "local_time": "16:00",
+          "local_weekday_en": "Wednesday",
+          "place_label": "B1 1F room 107"
+        }
+      ]
+    },
+    {
+      "case": "paraphrase_inertial_navigation",
+      "group": "paraphrase",
+      "message": "What did we discuss about dead reckoning on 2026-10-22 in B1 1F room 108?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "expected_note_ids": [
+        "holdout_inertial_navigation"
+      ],
+      "returned_note_ids": [],
+      "foreign_note_ids": [],
+      "expected_field": "summary",
+      "returned_fields": [],
+      "original_query_terms": [
+        "dead",
+        "reckoning"
+      ],
+      "final_query_terms": [
+        "dead",
+        "reckoning"
+      ],
+      "status_ok": false,
+      "relevance_hit": false,
+      "no_foreign_evidence": true,
+      "field_ok": false,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-22",
+          "end": "2026-10-22",
+          "label": "2026-10-22"
+        },
+        "place": {
+          "building": "B1",
+          "floor": "1F",
+          "room": "108"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 0,
+      "precision": 0.0,
+      "passed": false,
+      "evidence": []
+    },
+    {
+      "case": "paraphrase_thermal_telemetry",
+      "group": "paraphrase",
+      "message": "What did we discuss about temperature monitoring on 2026-10-03 in N1 6F room 611?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "expected_note_ids": [
+        "holdout_thermal_telemetry"
+      ],
+      "returned_note_ids": [],
+      "foreign_note_ids": [],
+      "expected_field": "summary",
+      "returned_fields": [],
+      "original_query_terms": [
+        "temperature",
+        "monitoring"
+      ],
+      "final_query_terms": [
+        "temperature",
+        "monitoring"
+      ],
+      "status_ok": false,
+      "relevance_hit": false,
+      "no_foreign_evidence": true,
+      "field_ok": false,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-03",
+          "end": "2026-10-03",
+          "label": "2026-10-03"
+        },
+        "place": {
+          "building": "N1",
+          "floor": "6F",
+          "room": "611"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 0,
+      "precision": 0.0,
+      "passed": false,
+      "evidence": []
+    },
+    {
+      "case": "paraphrase_corridor_accessibility",
+      "group": "paraphrase",
+      "message": "What did we discuss about wheelchair passage on 2026-10-06 in N5 3F room 302?",
+      "expected_status": "match",
+      "observed_status": "no_match",
+      "expected_note_ids": [
+        "holdout_corridor_accessibility"
+      ],
+      "returned_note_ids": [],
+      "foreign_note_ids": [],
+      "expected_field": "summary",
+      "returned_fields": [],
+      "original_query_terms": [
+        "wheelchair",
+        "passage"
+      ],
+      "final_query_terms": [
+        "wheelchair",
+        "passage"
+      ],
+      "status_ok": false,
+      "relevance_hit": false,
+      "no_foreign_evidence": true,
+      "field_ok": false,
+      "topic_guard_ok": true,
+      "fallback_used": false,
+      "scope_ok": true,
+      "scope_only_ok": true,
+      "scope_only_retrieval": null,
+      "filters": {
+        "date": {
+          "type": "date",
+          "start": "2026-10-06",
+          "end": "2026-10-06",
+          "label": "2026-10-06"
+        },
+        "place": {
+          "building": "N5",
+          "floor": "3F",
+          "room": "302"
+        },
+        "scope": "",
+        "count_scope": 0
+      },
+      "searched_note_count": 1,
+      "evidence_count": 0,
+      "precision": 0.0,
+      "passed": false,
+      "evidence": []
+    }
+  ]
+}

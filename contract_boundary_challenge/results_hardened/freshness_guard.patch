@@ -1,0 +1,19 @@
+--- a/kailos/agents/task/personal_task_agent_service.py
++++ b/kailos/agents/task/personal_task_agent_service.py
+@@ -2015,7 +2015,15 @@
+ 
+     age = log.get("state_age_sec")
+     try:
+-        if age is None or float(age) > _task_evidence_max_state_age_sec():
++        if age is None:
++            return "state_too_old"
++
++        age_value = float(age)
++
++        if not math.isfinite(age_value) or age_value < 0:
++            return "invalid_state_age"
++
++        if age_value > _task_evidence_max_state_age_sec():
+             return "state_too_old"
+     except (TypeError, ValueError):
+         return "invalid_state_age"

@@ -1,0 +1,90 @@
+{
+  "run_id": "20261204T074310_31aac30c",
+  "started_utc": "2026-12-04T07:43:10.006806+00:00",
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "mongo_uri": "mongodb://127.0.0.1:27018/",
+  "database": "KAILOS_Deployment_Test_20261204T074310_31aac30c",
+  "ports": {
+    "agent": 18327,
+    "pdr": 18329
+  },
+  "production_api_process": false,
+  "production_scheduler": false,
+  "synthetic_pdr": true,
+  "hardware_used": false,
+  "settings": {
+    "task_max_age_sec": 10.0,
+    "logger_max_age_sec": 120,
+    "default_logger_interval_sec": 60,
+    "task_min_samples": 3,
+    "task_min_duration_sec": 10,
+    "stress_logger_interval_sec": 0
+  },
+  "source_sha256": {
+    "api_server.py": "70ca613e96782148ec53ae5e5a3b45dd239af0297cdb3d480fe261b441f0397e",
+    "kailos/agents/active_service.py": "b59fac6a92a10735c03dc2fe10a2b69764ee27c50b10cb397b803fe00c17bd58",
+    "kailos/agents/task/personal_task_agent_service.py": "2f968d2125e92784dcc5006b626907092a73d16e258755675e9692281924d216",
+    "kailos/agents/task/task_evidence_service.py": "8d9c55308dbcddc43fcef19f2014b53a79fbf001916fc79e1d44763ad5d6abf7",
+    "kailos/location/localization_lifecycle_service.py": "aae9a20cb5b01a2e488f51b513565fda00468f1b5eb7a7d35c32d96f50bf9111",
+    "kailos/location/location_anchor_service.py": "294d118b6e2ff00853687df56b293d490e07fdde85fa8c593e0a5c5b7b981594",
+    "kailos/location/tag_context_service.py": "57f55e02632803a96466084793539e5f55c5b8361bfabe6623d2073cc91bf6b9"
+  },
+  "error": null,
+  "evaluation_variant": "freshness_and_timestamp_deduplication_hardened",
+  "baseline_run_id": "20261204T070629_c12e2c0b",
+  "expected_source_hashes": {
+    "api_server.py": [
+      "70ca613e96782148ec53ae5e5a3b45dd239af0297cdb3d480fe261b441f0397e"
+    ],
+    "kailos/agents/active_service.py": [
+      "b59fac6a92a10735c03dc2fe10a2b69764ee27c50b10cb397b803fe00c17bd58"
+    ],
+    "kailos/agents/task/personal_task_agent_service.py": [
+      "2f968d2125e92784dcc5006b626907092a73d16e258755675e9692281924d216",
+      "3d590ffad588ab8f1c99956e8a5f14abf655c9844e113425cd0b14278d0bb957"
+    ],
+    "kailos/agents/task/task_evidence_service.py": [
+      "8d9c55308dbcddc43fcef19f2014b53a79fbf001916fc79e1d44763ad5d6abf7"
+    ],
+    "kailos/location/localization_lifecycle_service.py": [
+      "aae9a20cb5b01a2e488f51b513565fda00468f1b5eb7a7d35c32d96f50bf9111"
+    ],
+    "kailos/location/location_anchor_service.py": [
+      "294d118b6e2ff00853687df56b293d490e07fdde85fa8c593e0a5c5b7b981594"
+    ],
+    "kailos/location/tag_context_service.py": [
+      "57f55e02632803a96466084793539e5f55c5b8361bfabe6623d2073cc91bf6b9"
+    ]
+  },
+  "matches_expected_source_hashes": {
+    "api_server.py": true,
+    "kailos/agents/active_service.py": true,
+    "kailos/agents/task/personal_task_agent_service.py": true,
+    "kailos/agents/task/task_evidence_service.py": true,
+    "kailos/location/localization_lifecycle_service.py": true,
+    "kailos/location/location_anchor_service.py": true,
+    "kailos/location/tag_context_service.py": true
+  },
+  "script_sha256": "607b3bb6b015b8f4953286913c6b00c96a5d49e4ea368e80439a88d88b9ced50",
+  "git_commit": "abbe623bdc6c03c64852c9018a35bf47b924bbe1",
+  "git_branch": "experiment/deployment-validation",
+  "mongodb_version": "8.2.3",
+  "finished_utc": "2026-12-04T07:45:19.385812+00:00",
+  "completed_cases": 7,
+  "default_policy_matches": 5,
+  "total_policy_matches": 7,
+  "default_cases_planned": 5,
+  "stress_cases_planned": 2,
+  "distinct_observation_shortfall_cases": [],
+  "source_sha256_after": {
+    "api_server.py": "70ca613e96782148ec53ae5e5a3b45dd239af0297cdb3d480fe261b441f0397e",
+    "kailos/agents/active_service.py": "b59fac6a92a10735c03dc2fe10a2b69764ee27c50b10cb397b803fe00c17bd58",
+    "kailos/agents/task/personal_task_agent_service.py": "2f968d2125e92784dcc5006b626907092a73d16e258755675e9692281924d216",
+    "kailos/agents/task/task_evidence_service.py": "8d9c55308dbcddc43fcef19f2014b53a79fbf001916fc79e1d44763ad5d6abf7",
+    "kailos/location/localization_lifecycle_service.py": "aae9a20cb5b01a2e488f51b513565fda00468f1b5eb7a7d35c32d96f50bf9111",
+    "kailos/location/location_anchor_service.py": "294d118b6e2ff00853687df56b293d490e07fdde85fa8c593e0a5c5b7b981594",
+    "kailos/location/tag_context_service.py": "57f55e02632803a96466084793539e5f55c5b8361bfabe6623d2073cc91bf6b9"
+  },
+  "source_files_unchanged": true
+}

@@ -1,0 +1,70 @@
+--- a/kailos/agents/task/personal_task_agent_service.py
++++ b/kailos/agents/task/personal_task_agent_service.py
+@@ -2015,9 +2015,17 @@
+ 
+     age = log.get("state_age_sec")
+     try:
+-        if age is None or float(age) > _task_evidence_max_state_age_sec():
++        if age is None:
+             return "state_too_old"
+-    except (TypeError, ValueError):
++
++        age_value = float(age)
++
++        if not math.isfinite(age_value) or age_value < 0:
++            return "invalid_state_age"
++
++        if age_value > _task_evidence_max_state_age_sec():
++            return "state_too_old"
++    except (TypeError, ValueError, OverflowError):
+         return "invalid_state_age"
+ 
+     context_source = _clean(log.get("context_source")).lower()
+@@ -2252,11 +2260,38 @@
+     start_context = session.get("start_context") or {}
+     logs: List[Dict[str, Any]] = []
+     rejected_by_reason: Dict[str, int] = {}
++    seen_state_timestamps = set()
++    accepted_without_state_timestamp_count = 0
+     for log in raw_logs:
+         reason = _execution_log_rejection_reason(log, target, start_context)
++        state_timestamp = None
++        if not reason:
++            raw_timestamp = log.get("state_timestamp")
++            if raw_timestamp is not None:
++                try:
++                    state_timestamp = float(raw_timestamp)
++                    if (
++                        isinstance(raw_timestamp, bool)
++                        or not math.isfinite(state_timestamp)
++                        or state_timestamp <= 0
++                    ):
++                        reason = "invalid_state_timestamp"
++                    else:
++                        # Match the upstream seconds/milliseconds convention.
++                        if state_timestamp > 1e12:
++                            state_timestamp /= 1000.0
++                        if state_timestamp in seen_state_timestamps:
++                            reason = "duplicate_state_timestamp"
++                except (TypeError, ValueError, OverflowError):
++                    reason = "invalid_state_timestamp"
+         if reason:
+             rejected_by_reason[reason] = rejected_by_reason.get(reason, 0) + 1
+             continue
++        if state_timestamp is None:
++            # Preserve legacy records without an observation timestamp.
++            accepted_without_state_timestamp_count += 1
++        else:
++            seen_state_timestamps.add(state_timestamp)
+         logs.append(log)
+ 
+     path_distance = 0.0
+@@ -2285,6 +2320,8 @@
+         "required_context_source": "positioning_server",
+         "max_state_age_sec": _task_evidence_max_state_age_sec(),
+         "target_and_frame_checks": True,
++        "state_timestamp_deduplication": True,
++        "accepted_without_state_timestamp_count": accepted_without_state_timestamp_count,
+     }
+ 
+     result = {

@@ -1,0 +1,8 @@
+case,configuration,raw_before,raw_after,accepted_before,accepted_after,unique_stored_observations_before,unique_stored_observations_after,decision_before,decision_after,excluded_by_reason_before,excluded_by_reason_after
+D01_fresh_distinct,default,3,3,3,3,3,3,completed_with_evidence,completed_with_evidence,{},{}
+D02_delayed_30s,default,3,3,0,0,3,3,needs_follow_up,needs_follow_up,"{""state_too_old"": 3}","{""state_too_old"": 3}"
+D03_delayed_90s,default,3,3,0,0,3,3,needs_follow_up,needs_follow_up,"{""state_too_old"": 3}","{""state_too_old"": 3}"
+D04_delayed_130s,default,0,0,0,0,0,0,needs_follow_up,needs_follow_up,{},{}
+D05_repeated_observation_default,default,2,2,1,1,1,1,needs_follow_up,needs_follow_up,"{""state_too_old"": 1}","{""state_too_old"": 1}"
+S01_distinct_unthrottled,unthrottled_stress,3,3,3,3,3,3,completed_with_evidence,completed_with_evidence,{},{}
+S02_repeated_unthrottled,unthrottled_stress,3,3,3,1,1,1,completed_with_evidence,needs_follow_up,{},"{""duplicate_state_timestamp"": 2}"

@@ -1,0 +1,1309 @@
+[
+  {
+    "case": "D01_fresh_distinct",
+    "admission": {
+      "status": "success",
+      "mode": "execution_started",
+      "context": {
+        "bldg_id": "6a32233b42641d8414d51596",
+        "floor_id": "6a32233b42641d8414d5159d",
+        "floor_level": 7,
+        "x": 0.0,
+        "y": 0.0,
+        "on_bldg_area": true,
+        "state_timestamp": 1796370195611,
+        "state_age_sec": 1.02,
+        "is_stale": false,
+        "context_source": "positioning_server",
+        "is_local_anchor": false,
+        "live_positioning": true,
+        "localization_lifecycle": {
+          "state": "PDR_TRACKING",
+          "label": "Tag movement tracking",
+          "message": "The KAILOS Tag is tracking indoor movement from the OCR anchor.",
+          "confidence": 0.95,
+          "source": "positioning_server",
+          "place_label": null,
+          "capabilities": {
+            "current_location": true,
+            "nearby_search": true,
+            "location_context_actions": true,
+            "meeting_recording": true,
+            "movement_tracking": true,
+            "needs_anchor": false
+          },
+          "transition": "INITIALIZED",
+          "state_changed": false,
+          "updated_at": "2026-12-04T07:43:16.688999",
+          "changed_at": "2026-12-04T07:43:16.688999"
+        }
+      },
+      "message": "Experiment collection started. It will stop after you leave the target or after sustained loss of valid movement evidence, and you can also press Stop experiment."
+    }
+  },
+  {
+    "case": "D02_delayed_30s",
+    "admission": {
+      "status": "success",
+      "mode": "execution_started",
+      "context": {
+        "bldg_id": "6a32233b42641d8414d51596",
+        "floor_id": "6a32233b42641d8414d5159d",
+        "floor_level": 7,
+        "x": 0.0,
+        "y": 0.0,
+        "on_bldg_area": true,
+        "state_timestamp": 1796370195707,
+        "state_age_sec": 1.0,
+        "is_stale": false,
+        "context_source": "positioning_server",
+        "is_local_anchor": false,
+        "live_positioning": true,
+        "localization_lifecycle": {
+          "state": "PDR_TRACKING",
+          "label": "Tag movement tracking",
+          "message": "The KAILOS Tag is tracking indoor movement from the OCR anchor.",
+          "confidence": 0.95,
+          "source": "positioning_server",
+          "place_label": null,
+          "capabilities": {
+            "current_location": true,
+            "nearby_search": true,
+            "location_context_actions": true,
+            "meeting_recording": true,
+            "movement_tracking": true,
+            "needs_anchor": false
+          },
+          "transition": "INITIALIZED",
+          "state_changed": false,
+          "updated_at": "2026-12-04T07:43:16.711997",
+          "changed_at": "2026-12-04T07:43:16.711997"
+        }
+      },
+      "message": "Experiment collection started. It will stop after you leave the target or after sustained loss of valid movement evidence, and you can also press Stop experiment."
+    }
+  },
+  {
+    "case": "D03_delayed_90s",
+    "admission": {
+      "status": "success",
+      "mode": "execution_started",
+      "context": {
+        "bldg_id": "6a32233b42641d8414d51596",
+        "floor_id": "6a32233b42641d8414d5159d",
+        "floor_level": 7,
+        "x": 0.0,
+        "y": 0.0,
+        "on_bldg_area": true,
+        "state_timestamp": 1796370195715,
+        "state_age_sec": 1.0,
+        "is_stale": false,
+        "context_source": "positioning_server",
+        "is_local_anchor": false,
+        "live_positioning": true,
+        "localization_lifecycle": {
+          "state": "PDR_TRACKING",
+          "label": "Tag movement tracking",
+          "message": "The KAILOS Tag is tracking indoor movement from the OCR anchor.",
+          "confidence": 0.95,
+          "source": "positioning_server",
+          "place_label": null,
+          "capabilities": {
+            "current_location": true,
+            "nearby_search": true,
+            "location_context_actions": true,
+            "meeting_recording": true,
+            "movement_tracking": true,
+            "needs_anchor": false
+          },
+          "transition": "INITIALIZED",
+          "state_changed": false,
+          "updated_at": "2026-12-04T07:43:16.720997",
+          "changed_at": "2026-12-04T07:43:16.720997"
+        }
+      },
+      "message": "Experiment collection started. It will stop after you leave the target or after sustained loss of valid movement evidence, and you can also press Stop experiment."
+    }
+  },
+  {
+    "case": "D04_delayed_130s",
+    "admission": {
+      "status": "success",
+      "mode": "execution_started",
+      "context": {
+        "bldg_id": "6a32233b42641d8414d51596",
+        "floor_id": "6a32233b42641d8414d5159d",
+        "floor_level": 7,
+        "x": 0.0,
+        "y": 0.0,
+        "on_bldg_area": true,
+        "state_timestamp": 1796370195724,
+        "state_age_sec": 1.0,
+        "is_stale": false,
+        "context_source": "positioning_server",
+        "is_local_anchor": false,
+        "live_positioning": true,
+        "localization_lifecycle": {
+          "state": "PDR_TRACKING",
+          "label": "Tag movement tracking",
+          "message": "The KAILOS Tag is tracking indoor movement from the OCR anchor.",
+          "confidence": 0.95,
+          "source": "positioning_server",
+          "place_label": null,
+          "capabilities": {
+            "current_location": true,
+            "nearby_search": true,
+            "location_context_actions": true,
+            "meeting_recording": true,
+            "movement_tracking": true,
+            "needs_anchor": false
+          },
+          "transition": "INITIALIZED",
+          "state_changed": false,
+          "updated_at": "2026-12-04T07:43:16.728997",
+          "changed_at": "2026-12-04T07:43:16.728997"
+        }
+      },
+      "message": "Experiment collection started. It will stop after you leave the target or after sustained loss of valid movement evidence, and you can also press Stop experiment."
+    }
+  },
+  {
+    "case": "D05_repeated_observation_default",
+    "admission": {
+      "status": "success",
+      "mode": "execution_started",
+      "context": {
+        "bldg_id": "6a32233b42641d8414d51596",
+        "floor_id": "6a32233b42641d8414d5159d",
+        "floor_level": 7,
+        "x": 0.0,
+        "y": 0.0,
+        "on_bldg_area": true,
+        "state_timestamp": 1796370195733,
+        "state_age_sec": 1.0,
+        "is_stale": false,
+        "context_source": "positioning_server",
+        "is_local_anchor": false,
+        "live_positioning": true,
+        "localization_lifecycle": {
+          "state": "PDR_TRACKING",
+          "label": "Tag movement tracking",
+          "message": "The KAILOS Tag is tracking indoor movement from the OCR anchor.",
+          "confidence": 0.95,
+          "source": "positioning_server",
+          "place_label": null,
+          "capabilities": {
+            "current_location": true,
+            "nearby_search": true,
+            "location_context_actions": true,
+            "meeting_recording": true,
+            "movement_tracking": true,
+            "needs_anchor": false
+          },
+          "transition": "INITIALIZED",
+          "state_changed": false,
+          "updated_at": "2026-12-04T07:43:16.738997",
+          "changed_at": "2026-12-04T07:43:16.738997"
+        }
+      },
+      "message": "Experiment collection started. It will stop after you leave the target or after sustained loss of valid movement evidence, and you can also press Stop experiment."
+    }
+  },
+  {
+    "case": "S01_distinct_unthrottled",
+    "admission": {
+      "status": "success",
+      "mode": "execution_started",
+      "context": {
+        "bldg_id": "6a32233b42641d8414d51596",
+        "floor_id": "6a32233b42641d8414d5159d",
+        "floor_level": 7,
+        "x": 0.0,
+        "y": 0.0,
+        "on_bldg_area": true,
+        "state_timestamp": 1796370195743,
+        "state_age_sec": 1.0,
+        "is_stale": false,
+        "context_source": "positioning_server",
+        "is_local_anchor": false,
+        "live_positioning": true,
+        "localization_lifecycle": {
+          "state": "PDR_TRACKING",
+          "label": "Tag movement tracking",
+          "message": "The KAILOS Tag is tracking indoor movement from the OCR anchor.",
+          "confidence": 0.95,
+          "source": "positioning_server",
+          "place_label": null,
+          "capabilities": {
+            "current_location": true,
+            "nearby_search": true,
+            "location_context_actions": true,
+            "meeting_recording": true,
+            "movement_tracking": true,
+            "needs_anchor": false
+          },
+          "transition": "INITIALIZED",
+          "state_changed": false,
+          "updated_at": "2026-12-04T07:43:16.747997",
+          "changed_at": "2026-12-04T07:43:16.747997"
+        }
+      },
+      "message": "Experiment collection started. It will stop after you leave the target or after sustained loss of valid movement evidence, and you can also press Stop experiment."
+    }
+  },
+  {
+    "case": "S02_repeated_unthrottled",
+    "admission": {
+      "status": "success",
+      "mode": "execution_started",
+      "context": {
+        "bldg_id": "6a32233b42641d8414d51596",
+        "floor_id": "6a32233b42641d8414d5159d",
+        "floor_level": 7,
+        "x": 0.0,
+        "y": 0.0,
+        "on_bldg_area": true,
+        "state_timestamp": 1796370195752,
+        "state_age_sec": 1.0,
+        "is_stale": false,
+        "context_source": "positioning_server",
+        "is_local_anchor": false,
+        "live_positioning": true,
+        "localization_lifecycle": {
+          "state": "PDR_TRACKING",
+          "label": "Tag movement tracking",
+          "message": "The KAILOS Tag is tracking indoor movement from the OCR anchor.",
+          "confidence": 0.95,
+          "source": "positioning_server",
+          "place_label": null,
+          "capabilities": {
+            "current_location": true,
+            "nearby_search": true,
+            "location_context_actions": true,
+            "meeting_recording": true,
+            "movement_tracking": true,
+            "needs_anchor": false
+          },
+          "transition": "INITIALIZED",
+          "state_changed": false,
+          "updated_at": "2026-12-04T07:43:16.757997",
+          "changed_at": "2026-12-04T07:43:16.757997"
+        }
+      },
+      "message": "Experiment collection started. It will stop after you leave the target or after sustained loss of valid movement evidence, and you can also press Stop experiment."
+    }
+  },
+  {
+    "case": "D01_fresh_distinct",
+    "final": {
+      "stop_status": "success",
+      "task_status": "completed_with_evidence",
+      "session_status": "completed_with_evidence",
+      "result": {
+        "status": "evidence_collected",
+        "execution_key": "task:deployment:DV-20261204T074310_31aac30c-D01_fresh_distinct:20261204T074316",
+        "duration_sec": 122.5,
+        "location_sample_count": 3,
+        "raw_location_sample_count": 3,
+        "observed_path_distance_m": 0.0,
+        "started_at": "2026-12-04T07:43:16.691000",
+        "ended_at": "2026-12-04T07:45:19.179000",
+        "session_integrity": {
+          "ok": true,
+          "stop_reason": "manual_stop",
+          "evidence_interruption_total": 0,
+          "evidence_interruption_count_at_stop": 0,
+          "state": "valid"
+        },
+        "evidence_filter": {
+          "raw_sample_count": 3,
+          "accepted_sample_count": 3,
+          "excluded_sample_count": 0,
+          "excluded_by_reason": {},
+          "required_context_source": "positioning_server",
+          "max_state_age_sec": 10.0,
+          "target_and_frame_checks": true,
+          "state_timestamp_deduplication": true,
+          "accepted_without_state_timestamp_count": 0
+        },
+        "evidence": {
+          "execution_key": "task:deployment:DV-20261204T074310_31aac30c-D01_fresh_distinct:20261204T074316",
+          "location_log_window": {
+            "collection": "TagLocationLog",
+            "tag_serial": "DV-20261204T074310_31aac30c-D01_fresh_distinct",
+            "started_at": "2026-12-04T07:43:16.691000",
+            "ended_at": "2026-12-04T07:45:19.179000",
+            "raw_sample_count": 3,
+            "accepted_sample_count": 3,
+            "excluded_sample_count": 0
+          },
+          "data_sources_observed": [
+            "TagLocationLog"
+          ]
+        },
+        "summary": "Accepted 3 of 3 location samples over 2.0 minutes. The collected evidence satisfies every explicit measurable collection criterion.",
+        "evaluation": {
+          "review_status": "verified_complete",
+          "decision": "completed_with_evidence",
+          "decision_source": "automatic_metric_check",
+          "evidence_sufficient": true,
+          "follow_up_required": false,
+          "checks": [
+            {
+              "metric": "location_sample_count",
+              "observed": 3,
+              "required": 3,
+              "passed": true
+            },
+            {
+              "metric": "duration_sec",
+              "observed": 122.5,
+              "required": 10.0,
+              "passed": true
+            },
+            {
+              "metric": "location_sample_count",
+              "observed": 3,
+              "required": 3.0,
+              "passed": true
+            }
+          ],
+          "baseline_comparison": {},
+          "rationale_en": "The collected evidence satisfies every explicit measurable collection criterion.",
+          "rationale_ko": "수집된 근거가 명시된 모든 측정 가능한 수집 기준을 충족합니다."
+        }
+      },
+      "logs": [
+        {
+          "_id": "6b126f14ff78b26bca21ee8a",
+          "tag_serial": "DV-20261204T074310_31aac30c-D01_fresh_distinct",
+          "display_name": "",
+          "created_at": "2026-12-04T07:43:16.840000",
+          "source": "background",
+          "bldg_id": "6a32233b42641d8414d51596",
+          "floor_id": "6a32233b42641d8414d5159d",
+          "floor_level": 7,
+          "building_name": "N1",
+          "floor_name": "7F",
+          "x": 0.0,
+          "y": 0.0,
+          "on_bldg_area": true,
+          "state_timestamp": 1796370195761.0,
+          "state_age_sec": 1.0,
+          "is_stale": false,
+          "context_source": "positioning_server",
+          "live_positioning": true,
+          "is_local_anchor": false,
+          "movement_tracking": true,
+          "localization_state": "",
+          "map_frame_key": "6a32233b42641d8414d51596|6a32233b42641d8414d5159d"
+        },
+        {
+          "_id": "6b126f52ff78b26bca21ee94",
+          "tag_serial": "DV-20261204T074310_31aac30c-D01_fresh_distinct",
+          "display_name": "",
+          "created_at": "2026-12-04T07:44:18.094000",
+          "source": "background",
+          "bldg_id": "6a32233b42641d8414d51596",
+          "floor_id": "6a32233b42641d8414d5159d",
+          "floor_level": 7,
+          "building_name": "N1",
+          "floor_name": "7F",
+          "x": 0.0,
+          "y": 0.0,
+          "on_bldg_area": true,
+          "state_timestamp": 1796370257085.0,
+          "state_age_sec": 1.01,
+          "is_stale": false,
+          "context_source": "positioning_server",
+          "live_positioning": true,
+          "is_local_anchor": false,
+          "movement_tracking": true,
+          "localization_state": "",
+          "map_frame_key": "6a32233b42641d8414d51596|6a32233b42641d8414d5159d"
+        },
+        {
+          "_id": "6b126f8fff78b26bca21ee98",
+          "tag_serial": "DV-20261204T074310_31aac30c-D01_fresh_distinct",
+          "display_name": "",
+          "created_at": "2026-12-04T07:45:19.157000",
+          "source": "background",
+          "bldg_id": "6a32233b42641d8414d51596",
+          "floor_id": "6a32233b42641d8414d5159d",
+          "floor_level": 7,
+          "building_name": "N1",
+          "floor_name": "7F",
+          "x": 0.0,
+          "y": 0.0,
+          "on_bldg_area": true,
+          "state_timestamp": 1796370318122.0,
+          "state_age_sec": 1.03,
+          "is_stale": false,
+          "context_source": "positioning_server",
+          "live_positioning": true,
+          "is_local_anchor": false,
+          "movement_tracking": true,
+          "localization_state": "",
+          "map_frame_key": "6a32233b42641d8414d51596|6a32233b42641d8414d5159d"
+        }
+      ]
+    },
+    "expected": {
+      "raw": 3,
+      "accepted": 3,
+      "unique_stored_observations": 3,
+      "decision": "completed_with_evidence"
+    }
+  },
+  {
+    "case": "D02_delayed_30s",
+    "final": {
+      "stop_status": "success",
+      "task_status": "needs_follow_up",
+      "session_status": "needs_follow_up",
+      "result": {
+        "status": "evidence_collected",
+        "execution_key": "task:deployment:DV-20261204T074310_31aac30c-D02_delayed_30s:20261204T074316",
+        "duration_sec": 122.5,
+        "location_sample_count": 0,
+        "raw_location_sample_count": 3,
+        "observed_path_distance_m": 0.0,
+        "started_at": "2026-12-04T07:43:16.714000",
+        "ended_at": "2026-12-04T07:45:19.189000",
+        "session_integrity": {
+          "ok": true,
+          "stop_reason": "manual_stop",
+          "evidence_interruption_total": 0,
+          "evidence_interruption_count_at_stop": 0,
+          "state": "valid"
+        },
+        "evidence_filter": {
+          "raw_sample_count": 3,
+          "accepted_sample_count": 0,
+          "excluded_sample_count": 3,
+          "excluded_by_reason": {
+            "state_too_old": 3
+          },
+          "required_context_source": "positioning_server",
+          "max_state_age_sec": 10.0,
+          "target_and_frame_checks": true,
+          "state_timestamp_deduplication": true,
+          "accepted_without_state_timestamp_count": 0
+        },
+        "evidence": {
+          "execution_key": "task:deployment:DV-20261204T074310_31aac30c-D02_delayed_30s:20261204T074316",
+          "location_log_window": {
+            "collection": "TagLocationLog",
+            "tag_serial": "DV-20261204T074310_31aac30c-D02_delayed_30s",
+            "started_at": "2026-12-04T07:43:16.714000",
+            "ended_at": "2026-12-04T07:45:19.189000",
+            "raw_sample_count": 3,
+            "accepted_sample_count": 0,
+            "excluded_sample_count": 3
+          },
+          "data_sources_observed": [
+            "TagLocationLog"
+          ]
+        },
+        "summary": "Accepted 0 of 3 location samples over 2.0 minutes. The run ended, but it did not collect enough duration or location samples to support completion.",
+        "evaluation": {
+          "review_status": "insufficient_evidence",
+          "decision": "needs_follow_up",
+          "decision_source": "automatic_evidence_check",
+          "evidence_sufficient": false,
+          "follow_up_required": true,
+          "checks": [
+            {
+              "metric": "location_sample_count",
+              "observed": 0,
+              "required": 3,
+              "passed": false
+            },
+            {
+              "metric": "duration_sec",
+              "observed": 122.5,
+              "required": 10.0,
+              "passed": true
+            }
+          ],
+          "baseline_comparison": {},
+          "rationale_en": "The run ended, but it did not collect enough duration or location samples to support completion.",
+          "rationale_ko": "실행은 종료됐지만 완료를 뒷받침할 만큼 충분한 시간이나 위치 샘플이 수집되지 않았습니다."
+        }
+      },
+      "logs": [
+        {
+          "_id": "6b126f14ff78b26bca21ee8b",
+          "tag_serial": "DV-20261204T074310_31aac30c-D02_delayed_30s",
+          "display_name": "",
+          "created_at": "2026-12-04T07:43:16.847000",
+          "source": "background",
+          "bldg_id": "6a32233b42641d8414d51596",
+          "floor_id": "6a32233b42641d8414d5159d",
+          "floor_level": 7,
+          "building_name": "N1",
+          "floor_name": "7F",
+          "x": 0.0,
+          "y": 0.0,
+          "on_bldg_area": true,
+          "state_timestamp": 1796370166841.0,
+          "state_age_sec": 30.01,
+          "is_stale": false,
+          "context_source": "positioning_server",
+          "live_positioning": true,
+          "is_local_anchor": false,
+          "movement_tracking": true,
+          "localization_state": "",
+          "map_frame_key": "6a32233b42641d8414d51596|6a32233b42641d8414d5159d"
+        },
+        {
+          "_id": "6b126f52ff78b26bca21ee95",
+          "tag_serial": "DV-20261204T074310_31aac30c-D02_delayed_30s",
+          "display_name": "",
+          "created_at": "2026-12-04T07:44:18.099000",
+          "source": "background",
+          "bldg_id": "6a32233b42641d8414d51596",
+          "floor_id": "6a32233b42641d8414d5159d",
+          "floor_level": 7,
+          "building_name": "N1",
+          "floor_name": "7F",
+          "x": 0.0,
+          "y": 0.0,
+          "on_bldg_area": true,
+          "state_timestamp": 1796370228095.0,
+          "state_age_sec": 30.0,
+          "is_stale": false,
+          "context_source": "positioning_server",
+          "live_positioning": true,
+          "is_local_anchor": false,
+          "movement_tracking": true,
+          "localization_state": "",
+          "map_frame_key": "6a32233b42641d8414d51596|6a32233b42641d8414d5159d"
+        },
+        {
+          "_id": "6b126f8fff78b26bca21ee99",
+          "tag_serial": "DV-20261204T074310_31aac30c-D02_delayed_30s",
+          "display_name": "",
+          "created_at": "2026-12-04T07:45:19.163000",
+          "source": "background",
+          "bldg_id": "6a32233b42641d8414d51596",
+          "floor_id": "6a32233b42641d8414d5159d",
+          "floor_level": 7,
+          "building_name": "N1",
+          "floor_name": "7F",
+          "x": 0.0,
+          "y": 0.0,
+          "on_bldg_area": true,
+          "state_timestamp": 1796370289159.0,
+          "state_age_sec": 30.0,
+          "is_stale": false,
+          "context_source": "positioning_server",
+          "live_positioning": true,
+          "is_local_anchor": false,
+          "movement_tracking": true,
+          "localization_state": "",
+          "map_frame_key": "6a32233b42641d8414d51596|6a32233b42641d8414d5159d"
+        }
+      ]
+    },
+    "expected": {
+      "raw": 3,
+      "accepted": 0,
+      "unique_stored_observations": 3,
+      "decision": "needs_follow_up"
+    }
+  },
+  {
+    "case": "D03_delayed_90s",
+    "final": {
+      "stop_status": "success",
+      "task_status": "needs_follow_up",
+      "session_status": "needs_follow_up",
+      "result": {
+        "status": "evidence_collected",
+        "execution_key": "task:deployment:DV-20261204T074310_31aac30c-D03_delayed_90s:20261204T074316",
+        "duration_sec": 122.5,
+        "location_sample_count": 0,
+        "raw_location_sample_count": 3,
+        "observed_path_distance_m": 0.0,
+        "started_at": "2026-12-04T07:43:16.722000",
+        "ended_at": "2026-12-04T07:45:19.204000",
+        "session_integrity": {
+          "ok": true,
+          "stop_reason": "manual_stop",
+          "evidence_interruption_total": 0,
+          "evidence_interruption_count_at_stop": 0,
+          "state": "valid"
+        },
+        "evidence_filter": {
+          "raw_sample_count": 3,
+          "accepted_sample_count": 0,
+          "excluded_sample_count": 3,
+          "excluded_by_reason": {
+            "state_too_old": 3
+          },
+          "required_context_source": "positioning_server",
+          "max_state_age_sec": 10.0,
+          "target_and_frame_checks": true,
+          "state_timestamp_deduplication": true,
+          "accepted_without_state_timestamp_count": 0
+        },
+        "evidence": {
+          "execution_key": "task:deployment:DV-20261204T074310_31aac30c-D03_delayed_90s:20261204T074316",
+          "location_log_window": {
+            "collection": "TagLocationLog",
+            "tag_serial": "DV-20261204T074310_31aac30c-D03_delayed_90s",
+            "started_at": "2026-12-04T07:43:16.722000",
+            "ended_at": "2026-12-04T07:45:19.204000",
+            "raw_sample_count": 3,
+            "accepted_sample_count": 0,
+            "excluded_sample_count": 3
+          },
+          "data_sources_observed": [
+            "TagLocationLog"
+          ]
+        },
+        "summary": "Accepted 0 of 3 location samples over 2.0 minutes. The run ended, but it did not collect enough duration or location samples to support completion.",
+        "evaluation": {
+          "review_status": "insufficient_evidence",
+          "decision": "needs_follow_up",
+          "decision_source": "automatic_evidence_check",
+          "evidence_sufficient": false,
+          "follow_up_required": true,
+          "checks": [
+            {
+              "metric": "location_sample_count",
+              "observed": 0,
+              "required": 3,
+              "passed": false
+            },
+            {
+              "metric": "duration_sec",
+              "observed": 122.5,
+              "required": 10.0,
+              "passed": true
+            }
+          ],
+          "baseline_comparison": {},
+          "rationale_en": "The run ended, but it did not collect enough duration or location samples to support completion.",
+          "rationale_ko": "실행은 종료됐지만 완료를 뒷받침할 만큼 충분한 시간이나 위치 샘플이 수집되지 않았습니다."
+        }
+      },
+      "logs": [
+        {
+          "_id": "6b126f14ff78b26bca21ee8c",
+          "tag_serial": "DV-20261204T074310_31aac30c-D03_delayed_90s",
+          "display_name": "",
+          "created_at": "2026-12-04T07:43:16.853000",
+          "source": "background",
+          "bldg_id": "6a32233b42641d8414d51596",
+          "floor_id": "6a32233b42641d8414d5159d",
+          "floor_level": 7,
+          "building_name": "N1",
+          "floor_name": "7F",
+          "x": 0.0,
+          "y": 0.0,
+          "on_bldg_area": true,
+          "state_timestamp": 1796370106848.0,
+          "state_age_sec": 90.0,
+          "is_stale": false,
+          "context_source": "positioning_server",
+          "live_positioning": true,
+          "is_local_anchor": false,
+          "movement_tracking": true,
+          "localization_state": "",
+          "map_frame_key": "6a32233b42641d8414d51596|6a32233b42641d8414d5159d"
+        },
+        {
+          "_id": "6b126f52ff78b26bca21ee96",
+          "tag_serial": "DV-20261204T074310_31aac30c-D03_delayed_90s",
+          "display_name": "",
+          "created_at": "2026-12-04T07:44:18.105000",
+          "source": "background",
+          "bldg_id": "6a32233b42641d8414d51596",
+          "floor_id": "6a32233b42641d8414d5159d",
+          "floor_level": 7,
+          "building_name": "N1",
+          "floor_name": "7F",
+          "x": 0.0,
+          "y": 0.0,
+          "on_bldg_area": true,
+          "state_timestamp": 1796370168100.0,
+          "state_age_sec": 90.0,
+          "is_stale": false,
+          "context_source": "positioning_server",
+          "live_positioning": true,
+          "is_local_anchor": false,
+          "movement_tracking": true,
+          "localization_state": "",
+          "map_frame_key": "6a32233b42641d8414d51596|6a32233b42641d8414d5159d"
+        },
+        {
+          "_id": "6b126f8fff78b26bca21ee9a",
+          "tag_serial": "DV-20261204T074310_31aac30c-D03_delayed_90s",
+          "display_name": "",
+          "created_at": "2026-12-04T07:45:19.169000",
+          "source": "background",
+          "bldg_id": "6a32233b42641d8414d51596",
+          "floor_id": "6a32233b42641d8414d5159d",
+          "floor_level": 7,
+          "building_name": "N1",
+          "floor_name": "7F",
+          "x": 0.0,
+          "y": 0.0,
+          "on_bldg_area": true,
+          "state_timestamp": 1796370229164.0,
+          "state_age_sec": 90.0,
+          "is_stale": false,
+          "context_source": "positioning_server",
+          "live_positioning": true,
+          "is_local_anchor": false,
+          "movement_tracking": true,
+          "localization_state": "",
+          "map_frame_key": "6a32233b42641d8414d51596|6a32233b42641d8414d5159d"
+        }
+      ]
+    },
+    "expected": {
+      "raw": 3,
+      "accepted": 0,
+      "unique_stored_observations": 3,
+      "decision": "needs_follow_up"
+    }
+  },
+  {
+    "case": "D04_delayed_130s",
+    "final": {
+      "stop_status": "success",
+      "task_status": "needs_follow_up",
+      "session_status": "needs_follow_up",
+      "result": {
+        "status": "evidence_collected",
+        "execution_key": "task:deployment:DV-20261204T074310_31aac30c-D04_delayed_130s:20261204T074316",
+        "duration_sec": 122.5,
+        "location_sample_count": 0,
+        "raw_location_sample_count": 0,
+        "observed_path_distance_m": 0.0,
+        "started_at": "2026-12-04T07:43:16.731000",
+        "ended_at": "2026-12-04T07:45:19.213000",
+        "session_integrity": {
+          "ok": true,
+          "stop_reason": "manual_stop",
+          "evidence_interruption_total": 0,
+          "evidence_interruption_count_at_stop": 0,
+          "state": "valid"
+        },
+        "evidence_filter": {
+          "raw_sample_count": 0,
+          "accepted_sample_count": 0,
+          "excluded_sample_count": 0,
+          "excluded_by_reason": {},
+          "required_context_source": "positioning_server",
+          "max_state_age_sec": 10.0,
+          "target_and_frame_checks": true,
+          "state_timestamp_deduplication": true,
+          "accepted_without_state_timestamp_count": 0
+        },
+        "evidence": {
+          "execution_key": "task:deployment:DV-20261204T074310_31aac30c-D04_delayed_130s:20261204T074316",
+          "location_log_window": {
+            "collection": "TagLocationLog",
+            "tag_serial": "DV-20261204T074310_31aac30c-D04_delayed_130s",
+            "started_at": "2026-12-04T07:43:16.731000",
+            "ended_at": "2026-12-04T07:45:19.213000",
+            "raw_sample_count": 0,
+            "accepted_sample_count": 0,
+            "excluded_sample_count": 0
+          },
+          "data_sources_observed": []
+        },
+        "summary": "Accepted 0 of 0 location samples over 2.0 minutes. The run ended, but it did not collect enough duration or location samples to support completion.",
+        "evaluation": {
+          "review_status": "insufficient_evidence",
+          "decision": "needs_follow_up",
+          "decision_source": "automatic_evidence_check",
+          "evidence_sufficient": false,
+          "follow_up_required": true,
+          "checks": [
+            {
+              "metric": "location_sample_count",
+              "observed": 0,
+              "required": 3,
+              "passed": false
+            },
+            {
+              "metric": "duration_sec",
+              "observed": 122.5,
+              "required": 10.0,
+              "passed": true
+            }
+          ],
+          "baseline_comparison": {},
+          "rationale_en": "The run ended, but it did not collect enough duration or location samples to support completion.",
+          "rationale_ko": "실행은 종료됐지만 완료를 뒷받침할 만큼 충분한 시간이나 위치 샘플이 수집되지 않았습니다."
+        }
+      },
+      "logs": []
+    },
+    "expected": {
+      "raw": 0,
+      "accepted": 0,
+      "unique_stored_observations": 0,
+      "decision": "needs_follow_up"
+    }
+  },
+  {
+    "case": "D05_repeated_observation_default",
+    "final": {
+      "stop_status": "success",
+      "task_status": "needs_follow_up",
+      "session_status": "needs_follow_up",
+      "result": {
+        "status": "evidence_collected",
+        "execution_key": "task:deployment:DV-20261204T074310_31aac30c-D05_repeated_observation_default:20261204T074316",
+        "duration_sec": 122.5,
+        "location_sample_count": 1,
+        "raw_location_sample_count": 2,
+        "observed_path_distance_m": 0.0,
+        "started_at": "2026-12-04T07:43:16.741000",
+        "ended_at": "2026-12-04T07:45:19.223000",
+        "session_integrity": {
+          "ok": true,
+          "stop_reason": "manual_stop",
+          "evidence_interruption_total": 0,
+          "evidence_interruption_count_at_stop": 0,
+          "state": "valid"
+        },
+        "evidence_filter": {
+          "raw_sample_count": 2,
+          "accepted_sample_count": 1,
+          "excluded_sample_count": 1,
+          "excluded_by_reason": {
+            "state_too_old": 1
+          },
+          "required_context_source": "positioning_server",
+          "max_state_age_sec": 10.0,
+          "target_and_frame_checks": true,
+          "state_timestamp_deduplication": true,
+          "accepted_without_state_timestamp_count": 0
+        },
+        "evidence": {
+          "execution_key": "task:deployment:DV-20261204T074310_31aac30c-D05_repeated_observation_default:20261204T074316",
+          "location_log_window": {
+            "collection": "TagLocationLog",
+            "tag_serial": "DV-20261204T074310_31aac30c-D05_repeated_observation_default",
+            "started_at": "2026-12-04T07:43:16.741000",
+            "ended_at": "2026-12-04T07:45:19.223000",
+            "raw_sample_count": 2,
+            "accepted_sample_count": 1,
+            "excluded_sample_count": 1
+          },
+          "data_sources_observed": [
+            "TagLocationLog"
+          ]
+        },
+        "summary": "Accepted 1 of 2 location samples over 2.0 minutes. The run ended, but it did not collect enough duration or location samples to support completion.",
+        "evaluation": {
+          "review_status": "insufficient_evidence",
+          "decision": "needs_follow_up",
+          "decision_source": "automatic_evidence_check",
+          "evidence_sufficient": false,
+          "follow_up_required": true,
+          "checks": [
+            {
+              "metric": "location_sample_count",
+              "observed": 1,
+              "required": 3,
+              "passed": false
+            },
+            {
+              "metric": "duration_sec",
+              "observed": 122.5,
+              "required": 10.0,
+              "passed": true
+            }
+          ],
+          "baseline_comparison": {},
+          "rationale_en": "The run ended, but it did not collect enough duration or location samples to support completion.",
+          "rationale_ko": "실행은 종료됐지만 완료를 뒷받침할 만큼 충분한 시간이나 위치 샘플이 수집되지 않았습니다."
+        }
+      },
+      "logs": [
+        {
+          "_id": "6b126f14ff78b26bca21ee8d",
+          "tag_serial": "DV-20261204T074310_31aac30c-D05_repeated_observation_default",
+          "display_name": "",
+          "created_at": "2026-12-04T07:43:16.864000",
+          "source": "background",
+          "bldg_id": "6a32233b42641d8414d51596",
+          "floor_id": "6a32233b42641d8414d5159d",
+          "floor_level": 7,
+          "building_name": "N1",
+          "floor_name": "7F",
+          "x": 0.0,
+          "y": 0.0,
+          "on_bldg_area": true,
+          "state_timestamp": 1796370195859.0,
+          "state_age_sec": 1.0,
+          "is_stale": false,
+          "context_source": "positioning_server",
+          "live_positioning": true,
+          "is_local_anchor": false,
+          "movement_tracking": true,
+          "localization_state": "",
+          "map_frame_key": "6a32233b42641d8414d51596|6a32233b42641d8414d5159d"
+        },
+        {
+          "_id": "6b126f52ff78b26bca21ee97",
+          "tag_serial": "DV-20261204T074310_31aac30c-D05_repeated_observation_default",
+          "display_name": "",
+          "created_at": "2026-12-04T07:44:18.115000",
+          "source": "background",
+          "bldg_id": "6a32233b42641d8414d51596",
+          "floor_id": "6a32233b42641d8414d5159d",
+          "floor_level": 7,
+          "building_name": "N1",
+          "floor_name": "7F",
+          "x": 0.0,
+          "y": 0.0,
+          "on_bldg_area": true,
+          "state_timestamp": 1796370195859.0,
+          "state_age_sec": 62.26,
+          "is_stale": false,
+          "context_source": "positioning_server",
+          "live_positioning": true,
+          "is_local_anchor": false,
+          "movement_tracking": true,
+          "localization_state": "",
+          "map_frame_key": "6a32233b42641d8414d51596|6a32233b42641d8414d5159d"
+        }
+      ]
+    },
+    "expected": {
+      "raw": 2,
+      "accepted": 1,
+      "unique_stored_observations": 1,
+      "decision": "needs_follow_up"
+    }
+  },
+  {
+    "case": "S01_distinct_unthrottled",
+    "final": {
+      "stop_status": "success",
+      "task_status": "completed_with_evidence",
+      "session_status": "completed_with_evidence",
+      "result": {
+        "status": "evidence_collected",
+        "execution_key": "task:deployment:DV-20261204T074310_31aac30c-S01_distinct_unthrottled:20261204T074316",
+        "duration_sec": 122.5,
+        "location_sample_count": 3,
+        "raw_location_sample_count": 3,
+        "observed_path_distance_m": 0.0,
+        "started_at": "2026-12-04T07:43:16.750000",
+        "ended_at": "2026-12-04T07:45:19.230000",
+        "session_integrity": {
+          "ok": true,
+          "stop_reason": "manual_stop",
+          "evidence_interruption_total": 0,
+          "evidence_interruption_count_at_stop": 0,
+          "state": "valid"
+        },
+        "evidence_filter": {
+          "raw_sample_count": 3,
+          "accepted_sample_count": 3,
+          "excluded_sample_count": 0,
+          "excluded_by_reason": {},
+          "required_context_source": "positioning_server",
+          "max_state_age_sec": 10.0,
+          "target_and_frame_checks": true,
+          "state_timestamp_deduplication": true,
+          "accepted_without_state_timestamp_count": 0
+        },
+        "evidence": {
+          "execution_key": "task:deployment:DV-20261204T074310_31aac30c-S01_distinct_unthrottled:20261204T074316",
+          "location_log_window": {
+            "collection": "TagLocationLog",
+            "tag_serial": "DV-20261204T074310_31aac30c-S01_distinct_unthrottled",
+            "started_at": "2026-12-04T07:43:16.750000",
+            "ended_at": "2026-12-04T07:45:19.230000",
+            "raw_sample_count": 3,
+            "accepted_sample_count": 3,
+            "excluded_sample_count": 0
+          },
+          "data_sources_observed": [
+            "TagLocationLog"
+          ]
+        },
+        "summary": "Accepted 3 of 3 location samples over 2.0 minutes. The collected evidence satisfies every explicit measurable collection criterion.",
+        "evaluation": {
+          "review_status": "verified_complete",
+          "decision": "completed_with_evidence",
+          "decision_source": "automatic_metric_check",
+          "evidence_sufficient": true,
+          "follow_up_required": false,
+          "checks": [
+            {
+              "metric": "location_sample_count",
+              "observed": 3,
+              "required": 3,
+              "passed": true
+            },
+            {
+              "metric": "duration_sec",
+              "observed": 122.5,
+              "required": 10.0,
+              "passed": true
+            },
+            {
+              "metric": "location_sample_count",
+              "observed": 3,
+              "required": 3.0,
+              "passed": true
+            }
+          ],
+          "baseline_comparison": {},
+          "rationale_en": "The collected evidence satisfies every explicit measurable collection criterion.",
+          "rationale_ko": "수집된 근거가 명시된 모든 측정 가능한 수집 기준을 충족합니다."
+        }
+      },
+      "logs": [
+        {
+          "_id": "6b126f14ff78b26bca21ee8e",
+          "tag_serial": "DV-20261204T074310_31aac30c-S01_distinct_unthrottled",
+          "display_name": "",
+          "created_at": "2026-12-04T07:43:16.875000",
+          "source": "background",
+          "bldg_id": "6a32233b42641d8414d51596",
+          "floor_id": "6a32233b42641d8414d5159d",
+          "floor_level": 7,
+          "building_name": "N1",
+          "floor_name": "7F",
+          "x": 0.0,
+          "y": 0.0,
+          "on_bldg_area": true,
+          "state_timestamp": 1796370195870.0,
+          "state_age_sec": 1.0,
+          "is_stale": false,
+          "context_source": "positioning_server",
+          "live_positioning": true,
+          "is_local_anchor": false,
+          "movement_tracking": true,
+          "localization_state": "",
+          "map_frame_key": "6a32233b42641d8414d51596|6a32233b42641d8414d5159d"
+        },
+        {
+          "_id": "6b126f14ff78b26bca21ee90",
+          "tag_serial": "DV-20261204T074310_31aac30c-S01_distinct_unthrottled",
+          "display_name": "",
+          "created_at": "2026-12-04T07:43:16.943000",
+          "source": "background",
+          "bldg_id": "6a32233b42641d8414d51596",
+          "floor_id": "6a32233b42641d8414d5159d",
+          "floor_level": 7,
+          "building_name": "N1",
+          "floor_name": "7F",
+          "x": 0.0,
+          "y": 0.0,
+          "on_bldg_area": true,
+          "state_timestamp": 1796370195937.0,
+          "state_age_sec": 1.01,
+          "is_stale": false,
+          "context_source": "positioning_server",
+          "live_positioning": true,
+          "is_local_anchor": false,
+          "movement_tracking": true,
+          "localization_state": "",
+          "map_frame_key": "6a32233b42641d8414d51596|6a32233b42641d8414d5159d"
+        },
+        {
+          "_id": "6b126f15ff78b26bca21ee92",
+          "tag_serial": "DV-20261204T074310_31aac30c-S01_distinct_unthrottled",
+          "display_name": "",
+          "created_at": "2026-12-04T07:43:17.021000",
+          "source": "background",
+          "bldg_id": "6a32233b42641d8414d51596",
+          "floor_id": "6a32233b42641d8414d5159d",
+          "floor_level": 7,
+          "building_name": "N1",
+          "floor_name": "7F",
+          "x": 0.0,
+          "y": 0.0,
+          "on_bldg_area": true,
+          "state_timestamp": 1796370196016.0,
+          "state_age_sec": 1.0,
+          "is_stale": false,
+          "context_source": "positioning_server",
+          "live_positioning": true,
+          "is_local_anchor": false,
+          "movement_tracking": true,
+          "localization_state": "",
+          "map_frame_key": "6a32233b42641d8414d51596|6a32233b42641d8414d5159d"
+        }
+      ]
+    },
+    "expected": {
+      "raw": 3,
+      "accepted": 3,
+      "unique_stored_observations": 3,
+      "decision": "completed_with_evidence"
+    }
+  },
+  {
+    "case": "S02_repeated_unthrottled",
+    "final": {
+      "stop_status": "success",
+      "task_status": "needs_follow_up",
+      "session_status": "needs_follow_up",
+      "result": {
+        "status": "evidence_collected",
+        "execution_key": "task:deployment:DV-20261204T074310_31aac30c-S02_repeated_unthrottled:20261204T074316",
+        "duration_sec": 122.5,
+        "location_sample_count": 1,
+        "raw_location_sample_count": 3,
+        "observed_path_distance_m": 0.0,
+        "started_at": "2026-12-04T07:43:16.759000",
+        "ended_at": "2026-12-04T07:45:19.237000",
+        "session_integrity": {
+          "ok": true,
+          "stop_reason": "manual_stop",
+          "evidence_interruption_total": 0,
+          "evidence_interruption_count_at_stop": 0,
+          "state": "valid"
+        },
+        "evidence_filter": {
+          "raw_sample_count": 3,
+          "accepted_sample_count": 1,
+          "excluded_sample_count": 2,
+          "excluded_by_reason": {
+            "duplicate_state_timestamp": 2
+          },
+          "required_context_source": "positioning_server",
+          "max_state_age_sec": 10.0,
+          "target_and_frame_checks": true,
+          "state_timestamp_deduplication": true,
+          "accepted_without_state_timestamp_count": 0
+        },
+        "evidence": {
+          "execution_key": "task:deployment:DV-20261204T074310_31aac30c-S02_repeated_unthrottled:20261204T074316",
+          "location_log_window": {
+            "collection": "TagLocationLog",
+            "tag_serial": "DV-20261204T074310_31aac30c-S02_repeated_unthrottled",
+            "started_at": "2026-12-04T07:43:16.759000",
+            "ended_at": "2026-12-04T07:45:19.237000",
+            "raw_sample_count": 3,
+            "accepted_sample_count": 1,
+            "excluded_sample_count": 2
+          },
+          "data_sources_observed": [
+            "TagLocationLog"
+          ]
+        },
+        "summary": "Accepted 1 of 3 location samples over 2.0 minutes. The run ended, but it did not collect enough duration or location samples to support completion.",
+        "evaluation": {
+          "review_status": "insufficient_evidence",
+          "decision": "needs_follow_up",
+          "decision_source": "automatic_evidence_check",
+          "evidence_sufficient": false,
+          "follow_up_required": true,
+          "checks": [
+            {
+              "metric": "location_sample_count",
+              "observed": 1,
+              "required": 3,
+              "passed": false
+            },
+            {
+              "metric": "duration_sec",
+              "observed": 122.5,
+              "required": 10.0,
+              "passed": true
+            }
+          ],
+          "baseline_comparison": {},
+          "rationale_en": "The run ended, but it did not collect enough duration or location samples to support completion.",
+          "rationale_ko": "실행은 종료됐지만 완료를 뒷받침할 만큼 충분한 시간이나 위치 샘플이 수집되지 않았습니다."
+        }
+      },
+      "logs": [
+        {
+          "_id": "6b126f14ff78b26bca21ee8f",
+          "tag_serial": "DV-20261204T074310_31aac30c-S02_repeated_unthrottled",
+          "display_name": "",
+          "created_at": "2026-12-04T07:43:16.884000",
+          "source": "background",
+          "bldg_id": "6a32233b42641d8414d51596",
+          "floor_id": "6a32233b42641d8414d5159d",
+          "floor_level": 7,
+          "building_name": "N1",
+          "floor_name": "7F",
+          "x": 0.0,
+          "y": 0.0,
+          "on_bldg_area": true,
+          "state_timestamp": 1796370195877.0,
+          "state_age_sec": 1.01,
+          "is_stale": false,
+          "context_source": "positioning_server",
+          "live_positioning": true,
+          "is_local_anchor": false,
+          "movement_tracking": true,
+          "localization_state": "",
+          "map_frame_key": "6a32233b42641d8414d51596|6a32233b42641d8414d5159d"
+        },
+        {
+          "_id": "6b126f14ff78b26bca21ee91",
+          "tag_serial": "DV-20261204T074310_31aac30c-S02_repeated_unthrottled",
+          "display_name": "",
+          "created_at": "2026-12-04T07:43:16.949000",
+          "source": "background",
+          "bldg_id": "6a32233b42641d8414d51596",
+          "floor_id": "6a32233b42641d8414d5159d",
+          "floor_level": 7,
+          "building_name": "N1",
+          "floor_name": "7F",
+          "x": 0.0,
+          "y": 0.0,
+          "on_bldg_area": true,
+          "state_timestamp": 1796370195877.0,
+          "state_age_sec": 1.07,
+          "is_stale": false,
+          "context_source": "positioning_server",
+          "live_positioning": true,
+          "is_local_anchor": false,
+          "movement_tracking": true,
+          "localization_state": "",
+          "map_frame_key": "6a32233b42641d8414d51596|6a32233b42641d8414d5159d"
+        },
+        {
+          "_id": "6b126f15ff78b26bca21ee93",
+          "tag_serial": "DV-20261204T074310_31aac30c-S02_repeated_unthrottled",
+          "display_name": "",
+          "created_at": "2026-12-04T07:43:17.026000",
+          "source": "background",
+          "bldg_id": "6a32233b42641d8414d51596",
+          "floor_id": "6a32233b42641d8414d5159d",
+          "floor_level": 7,
+          "building_name": "N1",
+          "floor_name": "7F",
+          "x": 0.0,
+          "y": 0.0,
+          "on_bldg_area": true,
+          "state_timestamp": 1796370195877.0,
+          "state_age_sec": 1.15,
+          "is_stale": false,
+          "context_source": "positioning_server",
+          "live_positioning": true,
+          "is_local_anchor": false,
+          "movement_tracking": true,
+          "localization_state": "",
+          "map_frame_key": "6a32233b42641d8414d51596|6a32233b42641d8414d5159d"
+        }
+      ]
+    },
+    "expected": {
+      "raw": 3,
+      "accepted": 1,
+      "unique_stored_observations": 1,
+      "decision": "needs_follow_up"
+    }
+  }
+]

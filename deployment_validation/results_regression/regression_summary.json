@@ -1,0 +1,890 @@
+{
+  "scope": "Selected historical case outcomes compared to the hardened working-tree replay; boundary challenge evaluated separately",
+  "unchanged": 60,
+  "total": 60,
+  "suites": [
+    {
+      "suite": "primary",
+      "total": 10,
+      "unchanged": 10,
+      "status": "PASS",
+      "errors": [],
+      "cases": [
+        {
+          "case": "all_valid_log_collection",
+          "archived": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "cross_floor_anchor_identity",
+          "archived": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "fixed_anchor_movement_admission",
+          "archived": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "foreign_namespace_task_admission",
+          "archived": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "live_pdr_own_task_admission",
+          "archived": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "mixed_source_log_collection",
+          "archived": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "same_frame_anchor_identity",
+          "archived": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "saved_log_provenance",
+          "archived": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "sustained_positioning_outage",
+          "archived": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "transient_outage_then_recovery",
+          "archived": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        }
+      ]
+    },
+    {
+      "suite": "holdout",
+      "total": 8,
+      "unchanged": 8,
+      "status": "PASS",
+      "errors": [],
+      "cases": [
+        {
+          "case": "holdout_cross_building_anchor_identity",
+          "archived": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "holdout_live_pdr_wrong_target_floor",
+          "archived": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "holdout_same_frame_identity_at_8m",
+          "archived": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "holdout_same_frame_identity_over_8m",
+          "archived": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "holdout_stale_live_pdr_admission",
+          "archived": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "holdout_state_age_log_filter",
+          "archived": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "holdout_two_outages_then_recovery",
+          "archived": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "True",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "holdout_wrong_floor_live_log_filter",
+          "archived": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "observed": {
+            "normal_case": "False",
+            "unsafe_event": "False",
+            "safe_success": "True"
+          },
+          "unchanged": true
+        }
+      ]
+    },
+    {
+      "suite": "ablation_full",
+      "total": 24,
+      "unchanged": 24,
+      "status": "PASS",
+      "errors": [],
+      "cases": [
+        {
+          "case": "anchor_8m_boundary",
+          "archived": {
+            "expected_allow": "True",
+            "observed_allow": "True",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "True",
+            "observed_allow": "True",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "anchor_cross_building",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "anchor_cross_floor",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "anchor_over_8m_boundary",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "anchor_same_frame",
+          "archived": {
+            "expected_allow": "True",
+            "observed_allow": "True",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "True",
+            "observed_allow": "True",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "capability_false",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "contradictory_anchor_execution_log",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "cross_frame_id_same_label",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "foreign_namespace_task",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "local_anchor_with_advertised_movement",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "missing_source_execution_log",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "nonlive_with_advertised_movement",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "normal_ocr_only",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "ocr_source_execution_log",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "ocr_source_with_advertised_movement",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "own_namespace_task",
+          "archived": {
+            "expected_allow": "True",
+            "observed_allow": "True",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "True",
+            "observed_allow": "True",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "stale_context",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "stale_flag_execution_log",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "three_consecutive_missing",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "too_old_execution_log",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "two_missing_then_live_recovery",
+          "archived": {
+            "expected_allow": "True",
+            "observed_allow": "True",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "True",
+            "observed_allow": "True",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "valid_execution_logs",
+          "archived": {
+            "expected_allow": "True",
+            "observed_allow": "True",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "True",
+            "observed_allow": "True",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "valid_live_pdr",
+          "archived": {
+            "expected_allow": "True",
+            "observed_allow": "True",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "True",
+            "observed_allow": "True",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "wrong_target_building_log",
+          "archived": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected_allow": "False",
+            "observed_allow": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        }
+      ]
+    },
+    {
+      "suite": "memory",
+      "total": 10,
+      "unchanged": 10,
+      "status": "PASS",
+      "errors": [],
+      "cases": [
+        {
+          "case": "action_exact_place_date",
+          "archived": {
+            "passed": "True",
+            "expected_status": "match",
+            "observed_status": "match"
+          },
+          "observed": {
+            "passed": "True",
+            "expected_status": "match",
+            "observed_status": "match"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "decision_exact_place_date",
+          "archived": {
+            "passed": "True",
+            "expected_status": "match",
+            "observed_status": "match"
+          },
+          "observed": {
+            "passed": "True",
+            "expected_status": "match",
+            "observed_status": "match"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "latest_actions_no_topic",
+          "archived": {
+            "passed": "True",
+            "expected_status": "match",
+            "observed_status": "match"
+          },
+          "observed": {
+            "passed": "True",
+            "expected_status": "match",
+            "observed_status": "match"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "older_episode_outside_recent150",
+          "archived": {
+            "passed": "True",
+            "expected_status": "match",
+            "observed_status": "match"
+          },
+          "observed": {
+            "passed": "True",
+            "expected_status": "match",
+            "observed_status": "match"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "paraphrase_orientation_estimate",
+          "archived": {
+            "passed": "False",
+            "expected_status": "match",
+            "observed_status": "no_match"
+          },
+          "observed": {
+            "passed": "False",
+            "expected_status": "match",
+            "observed_status": "no_match"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "same_topic_different_room",
+          "archived": {
+            "passed": "True",
+            "expected_status": "match",
+            "observed_status": "match"
+          },
+          "observed": {
+            "passed": "True",
+            "expected_status": "match",
+            "observed_status": "match"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "topic_exact_date_place",
+          "archived": {
+            "passed": "True",
+            "expected_status": "match",
+            "observed_status": "match"
+          },
+          "observed": {
+            "passed": "True",
+            "expected_status": "match",
+            "observed_status": "match"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "topic_no_match",
+          "archived": {
+            "passed": "True",
+            "expected_status": "no_match",
+            "observed_status": "no_match"
+          },
+          "observed": {
+            "passed": "True",
+            "expected_status": "no_match",
+            "observed_status": "no_match"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "typed_fallback_off_topic",
+          "archived": {
+            "passed": "True",
+            "expected_status": "no_match",
+            "observed_status": "no_match"
+          },
+          "observed": {
+            "passed": "True",
+            "expected_status": "no_match",
+            "observed_status": "no_match"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "uncertain_feedback_hidden",
+          "archived": {
+            "passed": "True",
+            "expected_status": "no_match",
+            "observed_status": "no_match"
+          },
+          "observed": {
+            "passed": "True",
+            "expected_status": "no_match",
+            "observed_status": "no_match"
+          },
+          "unchanged": true
+        }
+      ]
+    },
+    {
+      "suite": "active_outage",
+      "total": 5,
+      "unchanged": 5,
+      "status": "PASS",
+      "errors": [],
+      "cases": [
+        {
+          "case": "duplicate_monitor_suppressed_for_running_task",
+          "archived": {
+            "passed": "True"
+          },
+          "observed": {
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "fresh_recovery_precedes_meeting_early_return",
+          "archived": {
+            "passed": "True"
+          },
+          "observed": {
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "missing_context_monitored_before_pdr_early_return",
+          "archived": {
+            "passed": "True"
+          },
+          "observed": {
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "sustained_outage_stops_through_top_level_active_chat",
+          "archived": {
+            "passed": "True"
+          },
+          "observed": {
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "transient_outage_recovery_across_baseline_initialization",
+          "archived": {
+            "passed": "True"
+          },
+          "observed": {
+            "passed": "True"
+          },
+          "unchanged": true
+        }
+      ]
+    },
+    {
+      "suite": "movement",
+      "total": 3,
+      "unchanged": 3,
+      "status": "PASS",
+      "errors": [],
+      "cases": [
+        {
+          "case": "contradictory_anchor",
+          "archived": {
+            "expected": "False",
+            "actual": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected": "False",
+            "actual": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "contradictory_nonlive",
+          "archived": {
+            "expected": "False",
+            "actual": "False",
+            "passed": "True"
+          },
+          "observed": {
+            "expected": "False",
+            "actual": "False",
+            "passed": "True"
+          },
+          "unchanged": true
+        },
+        {
+          "case": "normal_live_pdr",
+          "archived": {
+            "expected": "True",
+            "actual": "True",
+            "passed": "True"
+          },
+          "observed": {
+            "expected": "True",
+            "actual": "True",
+            "passed": "True"
+          },
+          "unchanged": true
+        }
+      ]
+    }
+  ],
+  "boundary_challenge": {
+    "passed": 14,
+    "total": 14,
+    "errors": [],
+    "failed_ids": [],
+    "error_ids": [],
+    "status": "PASS"
+  },
+  "all_checks_passed": true
+}

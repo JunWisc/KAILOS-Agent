@@ -1,0 +1,7 @@
+{
+  "ocr_task_service_sha256": "6221c682d3eded70a7da8bb333b0186225e49a446d2af636156b6b64180f307f",
+  "ocr_anchor_service_sha256": "294d118b6e2ff00853687df56b293d490e07fdde85fa8c593e0a5c5b7b981594",
+  "test_script_sha256": "da46b9939fe843309b6d9df499caefaaf519f65bc75b2a98a19674dd82169760",
+  "supplement_sha256": "e17dab94595c6217bc2ee4f42ec7cab610476e8c4f551d646c5553513ffeb34f",
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]"
+}

@@ -1,0 +1,59 @@
+{
+  "question_count": 40,
+  "baseline_passed": 20,
+  "guarded_passed": 32,
+  "difference": 12,
+  "groups": {
+    "topic": {
+      "baseline": 8,
+      "guarded": 8,
+      "total": 8
+    },
+    "typed": {
+      "baseline": 8,
+      "guarded": 8,
+      "total": 8
+    },
+    "historical": {
+      "baseline": 0,
+      "guarded": 8,
+      "total": 8
+    },
+    "no_match": {
+      "baseline": 4,
+      "guarded": 8,
+      "total": 8
+    },
+    "paraphrase": {
+      "baseline": 0,
+      "guarded": 0,
+      "total": 8
+    }
+  },
+  "improved_cases": [
+    "historical_legacy_compass_scope_only",
+    "historical_archive_routing_scope_only",
+    "historical_radio_fingerprint_scope_only",
+    "historical_floorplan_version_scope_only",
+    "historical_pressure_calibration_topic",
+    "historical_manual_annotation_topic",
+    "historical_model_checkpoint_topic",
+    "historical_dataset_curation_topic",
+    "no_match_decisions_quantum",
+    "no_match_actions_mars",
+    "no_match_feedback_neutrino",
+    "no_match_decisions_crystal"
+  ],
+  "regressed_cases": [],
+  "both_failed_cases": [
+    "paraphrase_orientation_estimation",
+    "paraphrase_power_consumption",
+    "paraphrase_speech_transcription",
+    "paraphrase_optical_landmarks",
+    "paraphrase_data_provenance",
+    "paraphrase_inertial_navigation",
+    "paraphrase_thermal_telemetry",
+    "paraphrase_corridor_accessibility"
+  ],
+  "note": "No inferences about deployment accuracy, LLM-generated answer faithfulness, or real user queries."
+}

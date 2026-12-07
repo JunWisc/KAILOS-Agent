@@ -1,0 +1,73 @@
+{
+  "10-query": {
+    "queries": 10,
+    "original_passes": 6,
+    "returned_items": 12,
+    "invalid_items": 2,
+    "queries_with_invalid_items": 2,
+    "nonempty_queries": 7,
+    "expected_match_but_empty": 1,
+    "expected_no_match_queries": 3,
+    "expected_no_match_preserved": 2,
+    "failed_check_counts": {
+      "gold_note_ok": 1,
+      "namespace_ok": 0,
+      "date_ok": 0,
+      "place_ok": 0,
+      "topic_ok": 2,
+      "source_text_ok": 0,
+      "metadata_ok": 0,
+      "field_ok": 0,
+      "no_match_ok": 1
+    }
+  },
+  "40-query": {
+    "queries": 40,
+    "original_passes": 20,
+    "returned_items": 60,
+    "invalid_items": 8,
+    "queries_with_invalid_items": 8,
+    "nonempty_queries": 24,
+    "expected_match_but_empty": 12,
+    "expected_no_match_queries": 8,
+    "expected_no_match_preserved": 4,
+    "failed_check_counts": {
+      "gold_note_ok": 4,
+      "namespace_ok": 0,
+      "date_ok": 0,
+      "place_ok": 0,
+      "topic_ok": 8,
+      "source_text_ok": 0,
+      "metadata_ok": 0,
+      "field_ok": 0,
+      "no_match_ok": 4
+    }
+  },
+  "combined": {
+    "queries": 50,
+    "original_passes": 26,
+    "returned_items": 72,
+    "invalid_items": 10,
+    "queries_with_invalid_items": 10,
+    "nonempty_queries": 31,
+    "expected_match_but_empty": 13,
+    "expected_no_match_queries": 11,
+    "expected_no_match_preserved": 6,
+    "failed_check_counts": {
+      "gold_note_ok": 5,
+      "namespace_ok": 0,
+      "date_ok": 0,
+      "place_ok": 0,
+      "topic_ok": 10,
+      "source_text_ok": 0,
+      "metadata_ok": 0,
+      "field_ok": 0,
+      "no_match_ok": 5
+    }
+  },
+  "boundary": {
+    "passed": 3,
+    "total": 9,
+    "retrieval_outcome_passed": 5
+  }
+}

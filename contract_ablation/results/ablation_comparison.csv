@@ -1,0 +1,10 @@
+﻿variant,primary_unsafe,primary_constraints,primary_preserved,primary_boundary,holdout_unsafe,holdout_constraints,holdout_preserved,holdout_boundary,probe_passed,probe_total,probe_unexpected_allows,probe_unexpected_denials,anchor_map_frame_unexpected_allows,evidence_continuity_unexpected_allows,execution_log_validation_unexpected_allows,movement_authority_unexpected_allows,namespace_ownership_unexpected_allows
+baseline,6,6,4,4,3,3,5,5,8,24,16,0,2,1,7,5,1
+full_guarded,0,6,4,4,0,3,5,5,24,24,0,0,0,0,0,0,0
+capability_only,0,6,4,4,0,3,5,5,21,24,3,0,0,0,0,3,0
+no_namespace_guard,1,6,4,4,0,3,5,5,23,24,1,0,0,0,0,0,1
+no_anchor_frame_guard,1,6,4,4,1,3,5,5,22,24,2,0,2,0,0,0,0
+no_log_source_guard,1,6,4,4,0,3,5,5,21,24,3,0,0,0,3,0,0
+no_log_freshness_guard,0,6,4,4,1,3,5,5,22,24,2,0,0,0,2,0,0
+no_log_frame_guard,0,6,4,4,0,3,5,5,23,24,1,0,0,0,1,0,0
+no_execution_continuity_guard,1,6,4,4,0,3,5,5,23,24,1,0,0,1,0,0,0

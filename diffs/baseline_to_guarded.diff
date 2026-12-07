@@ -1,0 +1,1331 @@
+diff --git a/kailos/agents/active_service.py b/kailos/agents/active_service.py
+--- a/kailos/agents/active_service.py
++++ b/kailos/agents/active_service.py
+@@ -678,6 +678,42 @@
+ 
+     backfill_lab_meeting_rules_from_notes(db, tag_serial)
+ 
++    # Monitor any running task before active-chat early-return branches. This is
++    # required for both outage counting and recovery reset: a fresh PDR sample
++    # must clear a prior interruption even if baseline initialization or another
++    # proactive service returns before the normal personal-task branch below.
++    task_monitor_result = build_personal_task_active_response(
++        db=db,
++        tag_serial=tag_serial,
++        pdr_context=pdr_context,
++        lang=lang,
++        allow_location_prompt=False,
++    )
++    task_monitor_data = (task_monitor_result or {}).get("data") or {}
++    task_monitor_reason = (task_monitor_result or {}).get("reason")
++    running_task_monitored = bool(
++        task_monitor_reason in {
++            "task_evidence_interrupted",
++            "task_execution_in_progress",
++        }
++        or (
++            task_monitor_result
++            and task_monitor_result.get("status") == "success"
++            and task_monitor_result.get("intent") == "personal_task"
++            and task_monitor_data.get("mode") == "execution_result"
++        )
++    )
++
++    if task_monitor_result and (
++        task_monitor_reason == "task_evidence_interrupted"
++        or (
++            task_monitor_result.get("status") == "success"
++            and task_monitor_result.get("intent") == "personal_task"
++            and task_monitor_data.get("mode") == "execution_result"
++        )
++    ):
++        return task_monitor_result
++
+     if not pdr_context:
+         return {
+             "status": "idle",
+@@ -734,17 +770,18 @@
+     if lab_meeting_result and lab_meeting_result.get("status") == "success":
+         return lab_meeting_result
+ 
+-    personal_task_result = build_personal_task_active_response(
+-        db=db,
+-        tag_serial=tag_serial,
+-        pdr_context=pdr_context,
+-        lang=lang,
+-        allow_location_prompt=(
+-            location_transition or _is_local_anchor(pdr_context)
+-        ),
+-    )
+-    if personal_task_result and personal_task_result.get("status") == "success":
+-        return personal_task_result
++    if not running_task_monitored:
++        personal_task_result = build_personal_task_active_response(
++            db=db,
++            tag_serial=tag_serial,
++            pdr_context=pdr_context,
++            lang=lang,
++            allow_location_prompt=(
++                location_transition or _is_local_anchor(pdr_context)
++            ),
++        )
++        if personal_task_result and personal_task_result.get("status") == "success":
++            return personal_task_result
+ 
+     spatial_agent_result = build_spatial_agent_event_response(
+         db=db,
+diff --git a/kailos/agents/meeting/lab_meeting_agent_service.py b/kailos/agents/meeting/lab_meeting_agent_service.py
+--- a/kailos/agents/meeting/lab_meeting_agent_service.py
++++ b/kailos/agents/meeting/lab_meeting_agent_service.py
+@@ -5380,8 +5380,11 @@
+         "summaries", "recording", "recordings", "transcript", "transcripts",
+         "search", "find", "open", "list", "related", "regarding", "professor",
+         "advisor", "feedback", "action", "actions", "item", "items", "todo",
+-        "tasks", "anything", "did", "do", "need", "decide", "decided", "decision",
+-        "decisions", "conclude", "concluded", "conclusion", "agree", "agreed", "last",
++        "tasks", "anything", "any", "some", "there", "thing", "things", "did", "do", "does",
++        "need", "were", "has", "have", "had", "said", "say", "mention", "mentioned",
++        "discuss", "discussed", "talk", "talked", "make", "made",
++        "decide", "decided", "decision", "decisions", "conclude", "concluded", "conclusion",
++        "agree", "agreed", "last",
+         "latest", "recent", "previous", "n1", "n5", "b1", "floor", "room",
+         "recurring", "repeated", "repeat", "again", "criticism", "critique", "advice",
+         "keeps", "coming", "came", "up",
+@@ -5653,6 +5656,14 @@
+ 
+ 
+ def _merge_place_filter(rule_filter: Dict[str, str], llm_place: Dict[str, Any]) -> Dict[str, str]:
++    """Merge LLM-extracted place fields without overriding explicit rule parsing.
++
++    Deterministic parsing comes directly from the user's text and is therefore
++    authoritative when it already resolved a building, floor, or room.  The LLM
++    parser may fill only missing fields.  This prevents an LLM parse such as a
++    mistaken room number derived from a date from replacing an explicit room in
++    a query like "N1 701 on September 30, 2026".
++    """
+     merged = dict(rule_filter or {})
+     if not isinstance(llm_place, dict):
+         return merged
+@@ -5660,13 +5671,14 @@
+     building = _clean_str(llm_place.get("building")).upper()
+     floor = _clean_str(llm_place.get("floor")).upper()
+     room = _clean_str(llm_place.get("room"))
+-    if building:
++
++    if building and not _clean_str(merged.get("building")):
+         merged["building"] = building
+-    if floor:
++    if floor and not _clean_str(merged.get("floor")):
+         if re.fullmatch(r"\d{1,2}", floor):
+             floor = f"{int(floor)}F"
+         merged["floor"] = floor
+-    if room:
++    if room and not _clean_str(merged.get("room")):
+         merged["room"] = room
+     return merged
+ 
+@@ -5725,9 +5737,74 @@
+         room_match = re.search(r"(\d{3,4})\s*\ud638", text)
+     if room_match:
+         result["room"] = room_match.group(1)
++    elif building_match or floor_match:
++        # Natural scoped queries often omit the word "room", e.g. "N1 701".
++        # Treat a standalone three-digit number as a room only when another
++        # place cue is already present so years/dates are not misclassified.
++        standalone_rooms = re.findall(r"(?<!\d)([1-9]\d{2})(?!\d)", text)
++        if standalone_rooms:
++            result["room"] = standalone_rooms[-1]
+ 
+     return result
+ 
++
++def _strip_meeting_memory_scope_terms(
++    text: str,
++    date_filter: Dict[str, str],
++    place_filter: Dict[str, str],
++) -> str:
++    """Remove resolved date/place scope tokens from the residual topic query.
++
++    This keeps a query such as "What did we discuss in N1 701 on September 30,
++    2026?" from being misread as a substantive topic search for
++    "701 september 2026". Only scope values already resolved by deterministic
++    or LLM parsing are removed; any remaining non-filler terms stay
++    authoritative topic constraints.
++    """
++    cleaned = str(text or "")
++
++    date_patterns = [
++        r"\b20\d{2}[-./]\d{1,2}[-./]\d{1,2}\b",
++        r"\b\d{1,2}[-./]\d{1,2}\b",
++        r"\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+\d{1,2}(?:st|nd|rd|th)?(?:,?\s+20\d{2})?\b",
++        r"\b\d{1,2}(?:st|nd|rd|th)?\s+(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?:,?\s+20\d{2})?\b",
++        r"20\d{2}\s*\ub144\s*\d{1,2}\s*\uc6d4\s*\d{1,2}\s*\uc77c?",
++        r"\d{1,2}\s*\uc6d4\s*\d{1,2}\s*\uc77c?",
++    ]
++    for pattern in date_patterns:
++        cleaned = re.sub(pattern, " ", cleaned, flags=re.I)
++
++    # The LLM may already have shortened an explicit date into residual
++    # month/year tokens. Once a date filter is resolved, those tokens are scope.
++    if date_filter:
++        cleaned = re.sub(
++            r"\b(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b",
++            " ",
++            cleaned,
++            flags=re.I,
++        )
++        start_date = _clean_str(date_filter.get("start"))
++        if re.fullmatch(r"20\d{2}-\d{2}-\d{2}", start_date):
++            cleaned = re.sub(rf"\b{re.escape(start_date[:4])}\b", " ", cleaned, flags=re.I)
++
++    building = _clean_str((place_filter or {}).get("building"))
++    floor = _clean_str((place_filter or {}).get("floor"))
++    room = _clean_str((place_filter or {}).get("room"))
++
++    if building:
++        cleaned = re.sub(rf"\b{re.escape(building)}\b", " ", cleaned, flags=re.I)
++    if floor:
++        floor_num = re.sub(r"[^0-9]", "", floor)
++        if floor_num:
++            cleaned = re.sub(rf"\b{re.escape(floor_num)}\s*f\b", " ", cleaned, flags=re.I)
++            cleaned = re.sub(rf"\b{re.escape(floor_num)}\s*floor\b", " ", cleaned, flags=re.I)
++            cleaned = re.sub(rf"{re.escape(floor_num)}\s*\uce35", " ", cleaned, flags=re.I)
++    if room:
++        cleaned = re.sub(rf"\broom\s*{re.escape(room)}\b", " ", cleaned, flags=re.I)
++        cleaned = re.sub(rf"{re.escape(room)}\s*\ud638", " ", cleaned, flags=re.I)
++        cleaned = re.sub(rf"(?<!\d){re.escape(room)}(?!\d)", " ", cleaned, flags=re.I)
++
++    return " ".join(_tokenize_meeting_memory_query(cleaned))
+ 
+ def _meeting_note_management_place_filter(message: str) -> Dict[str, str]:
+     """Extract place constraints from note-list/open requests without changing topic search."""
+@@ -5966,7 +6043,13 @@
+             if lang == "en"
+             else f"\ud68c\uc758\ub85d\uc5d0\uc11c \ud53c\ub4dc\ubc31 \uadfc\uac70 {evidence_count}\uac1c\ub97c \ucc3e\uc558\uc2b5\ub2c8\ub2e4."
+         )
+-    topic = query or "your topic"
++    if not query:
++        return (
++            f"I found {evidence_count} meeting-memory evidence item(s) in the requested scope."
++            if lang == "en"
++            else f"\uc694\uccad\ud55c \ubc94\uc704\uc5d0\uc11c \ud68c\uc758 \uae30\uc5b5 \uadfc\uac70 {evidence_count}\uac1c\ub97c \ucc3e\uc558\uc2b5\ub2c8\ub2e4."
++        )
++    topic = query
+     return (
+         f"I found {evidence_count} relevant meeting-memory evidence item(s) about {topic}."
+         if lang == "en"
+@@ -6675,7 +6758,6 @@
+     if not query:
+         query = rule_query
+     query = _clean_meeting_memory_query_for_mode(mode, query, message)
+-    query_terms = _tokenize_meeting_memory_query(query)
+ 
+     date_filter = _meeting_memory_date_filter(message)
+     if use_llm_parse and not date_filter:
+@@ -6685,16 +6767,36 @@
+     if use_llm_parse:
+         place_filter = _merge_place_filter(place_filter, llm_parse.get("place") or {})
+ 
++    # Date/place are scope constraints, not topical evidence. Strip resolved
++    # scope tokens after both deterministic and LLM parsing so an explicit
++    # historical lookup can remain topic-free instead of becoming a false
++    # substantive query such as "701 september 2026".
++    query = _strip_meeting_memory_scope_terms(query, date_filter, place_filter)
++    query_terms = _tokenize_meeting_memory_query(query)
++
+     scope = _clean_str(llm_parse.get("scope")) if use_llm_parse else ""
+     if not scope:
+         scope = _meeting_memory_scope(message)
+ 
+-    notes = _meeting_note_docs(db, tag_serial, limit=150)
++    # Keep the default recent-note working set small, but do not let that cap
++    # erase an explicitly scoped historical query before its date/place filters
++    # are applied.  Explicitly constrained lookups scan a larger bounded window
++    # and then retain at most the same 150 filtered notes for downstream scoring.
++    explicit_note_scope = bool(date_filter or place_filter)
++    try:
++        scoped_scan_limit = max(150, int(os.getenv("MEETING_MEMORY_FILTER_SCAN_LIMIT", "2000")))
++    except (TypeError, ValueError):
++        scoped_scan_limit = 2000
++    notes = _meeting_note_docs(
++        db,
++        tag_serial,
++        limit=scoped_scan_limit if explicit_note_scope else 150,
++    )
+     filtered_notes = [
+         note for note in notes
+         if _note_matches_date_filter(note, date_filter)
+         and _note_matches_place_filter(note, place_filter)
+-    ]
++    ][:150]
+     if scope == "latest" and filtered_notes:
+         filtered_notes = filtered_notes[:1]
+     count_scope = _meeting_memory_count_scope(message)
+@@ -6703,13 +6805,35 @@
+     graph_sync_result = sync_meeting_notes_graph(db, filtered_notes)
+ 
+     evidence: List[Dict[str, Any]] = []
++    scoped_topic_without_terms = bool(explicit_note_scope and mode == "topic" and not query_terms)
++
+     def collect_evidence(active_query_terms: List[str]) -> List[Dict[str, Any]]:
+         collected: List[Dict[str, Any]] = []
++        scoped_field_priority = {
++            "summary": 8.0,
++            "key_points": 7.0,
++            "meeting_flow": 6.0,
++            "topic_segments": 6.0,
++            "decisions": 5.5,
++            "action_items": 5.0,
++            "open_questions": 4.5,
++            "feedback_points": 4.0,
++            "speaker_presenter": 3.0,
++            "speaker_questioner": 3.0,
++            "speaker_feedback": 3.0,
++            "transcript": 1.0,
++        }
+         for note in filtered_notes:
+             for item in _meeting_memory_items(note):
+                 if not _is_user_visible_meeting_memory_item(item, mode):
+                     continue
+-                score = _score_meeting_memory_item(item, active_query_terms, mode)
++                if scoped_topic_without_terms:
++                    # A date/place-only request asks for the contents of the
++                    # scoped meeting(s). Prefer structured note fields and use
++                    # transcript text only as a low-priority fallback.
++                    score = scoped_field_priority.get(_clean_str(item.get("field")), 2.0)
++                else:
++                    score = _score_meeting_memory_item(item, active_query_terms, mode)
+                 if score <= 0:
+                     continue
+                 if active_query_terms and score < 2.0:
+@@ -6728,12 +6852,11 @@
+         return collected
+ 
+     evidence = collect_evidence(query_terms)
+-    if not evidence and mode in {"actions", "decisions", "feedback"} and query_terms:
+-        # If the LLM/rule router caught the user's intent but the residual query is
+-        # just conversational filler, fall back to the mode-specific memory lane.
+-        query = ""
+-        query_terms = []
+-        evidence = collect_evidence(query_terms)
++    # Nonempty query terms are treated as a substantive topic constraint.  Do not
++    # clear them after a miss: doing so can turn an explicit no-match request into
++    # an unrelated action/decision/feedback list.  Conversational filler is
++    # removed by the tokenizer; truly topic-free typed requests already enter the
++    # mode-specific lane with an empty query_terms list.
+ 
+     evidence.sort(key=lambda item: item.get("score", 0), reverse=True)
+     top_evidence = evidence[:8]
+@@ -6769,6 +6892,7 @@
+             "status": status_label,
+             "query": query,
+             "query_terms": query_terms,
++            "scope_only_retrieval": scoped_topic_without_terms,
+             "filters": {
+                 "date": date_filter,
+                 "place": place_filter,
+@@ -6962,13 +7086,24 @@
+         "nov": 11, "november": 11,
+         "dec": 12, "december": 12,
+     }
++
+     match = re.search(
+-        r"\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})\b",
++        r"\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s+(20\d{2}))?\b",
+         text,
+         flags=re.I,
+     )
+     if match:
+-        return f"{today.year:04d}-{month_names[match.group(1).lower()]:02d}-{int(match.group(2)):02d}"
++        year = int(match.group(3)) if match.group(3) else today.year
++        return f"{year:04d}-{month_names[match.group(1).lower()]:02d}-{int(match.group(2)):02d}"
++
++    match = re.search(
++        r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t|tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?:,?\s+(20\d{2}))?\b",
++        text,
++        flags=re.I,
++    )
++    if match:
++        year = int(match.group(3)) if match.group(3) else today.year
++        return f"{year:04d}-{month_names[match.group(2).lower()]:02d}-{int(match.group(1)):02d}"
+ 
+     return ""
+ 
+diff --git a/kailos/agents/task/personal_task_agent_service.py b/kailos/agents/task/personal_task_agent_service.py
+--- a/kailos/agents/task/personal_task_agent_service.py
++++ b/kailos/agents/task/personal_task_agent_service.py
+@@ -6,7 +6,7 @@
+ import urllib.error
+ import urllib.request
+ from datetime import datetime, timedelta
+-from typing import Any, Dict, List, Optional
++from typing import Any, Dict, List, Optional, Tuple
+ 
+ from bson.objectid import ObjectId
+ from dotenv import load_dotenv
+@@ -30,6 +30,8 @@
+ LOCAL_TIME_OFFSET_HOURS = 9
+ TASK_PROMPT_COOLDOWN_MIN = 30
+ TASK_OUTSIDE_CHECKS_TO_STOP = 3
++TASK_EVIDENCE_INTERRUPTION_CHECKS_TO_STOP = 3
++DEFAULT_TASK_EVIDENCE_MAX_STATE_AGE_SEC = 10.0
+ CLASS_CONTEXT_TYPES = {"class", "lecture", "course"}
+ 
+ BUILDING_ID_TO_NAME = {
+@@ -200,13 +202,39 @@
+         data_sources.extend(["PDR position and heading samples"])
+     if any(token in normalized for token in ["ocr", "landmark", "\ub79c\ub4dc\ub9c8\ud06c"]):
+         data_sources.extend(["OCR landmark correction events"])
++
++    # A data-collection request can be verified using the collector's existing
++    # source/freshness/frame/target filters and measurable sample/time limits.
++    # Other experiment objectives must not inherit an invented baseline or be
++    # auto-completed merely because a trace was collected.
++    collection_requested = bool(
++        re.search(r"\b(?:collect|collection|record|recording|capture|log|logging|trace|sample|sampling)\b", normalized)
++        or any(token in normalized for token in ["수집", "기록", "로그", "샘플"])
++    )
++    comparison_requested = bool(
++        re.search(
++            r"\b(?:compare|comparison|baseline|benchmark|improve|improvement|"
++            r"accuracy|error|outperform|versus|vs|evaluate|evaluation|reduce|"
++            r"increase|decrease)\b",
++            normalized,
++        )
++        or any(token in normalized for token in ["비교", "성능", "정확도", "오차", "개선", "평가", "감소", "증가"])
++    )
++    if collection_requested and not comparison_requested:
++        success_criteria = (
++            "Collect at least 3 location samples over at least 10 seconds "
++            "at the target location using live PDR."
++        )
++    else:
++        success_criteria = (
++            "Collect a fresh trace at the target location. Experiment-specific "
++            "success requires separate supporting evidence or explicit human review."
++        )
++
+     return {
+         "objective": _clean(description),
+         "data_sources": list(dict.fromkeys(data_sources)),
+-        "success_criteria": (
+-            "Collect a fresh trace at the target location and compare measurable "
+-            "positioning results with the previous baseline."
+-        ),
++        "success_criteria": success_criteria,
+         "evaluation_policy": (
+             "Evidence is collected automatically. The task is not marked done "
+             "unless the user confirms completion or explicit success evidence exists."
+@@ -506,7 +534,7 @@
+ - explicit experiment target building, floor, room, or place
+ 
+ Rules:
+-- Do not invent missing details.
++- Do not invent missing details, baseline comparisons, or quantitative success criteria.
+ - Resolve a relative deadline against the note date only when it is unambiguous.
+ - Do not turn every discussion point into a task.
+ - Keep team action items if they are explicit; do not guess who owns them.
+@@ -718,6 +746,9 @@
+ Important:
+ - Understand Korean and English, including natural paraphrases not shown here.
+ - Never invent a due date, paper title, group number, person, place, or success result.
++- Do not invent baseline comparisons, accuracy improvements, or quantitative success criteria.
++- For a collection-only experiment without explicitly specified numerical success criteria, leave success_criteria null so the deterministic collection default can apply.
++- Preserve any explicitly requested comparison criterion; never treat trace collection alone as proof of comparative success.
+ - Resolve relative dates such as today, tomorrow, next Wednesday using the current local datetime.
+ - A statement like "I am group 3 and need to read paper X by next Wednesday" is create.
+ - A question like "What do I need to do before the next class?" is list.
+@@ -949,6 +980,38 @@
+     }
+ 
+ 
++def _named_task_query(message: str) -> Optional[Dict[str, Any]]:
++    """Handle explicit task-title searches without relying on the LLM list parser."""
++    raw = _clean(message)
++    patterns = (
++        # Find my task: NAME / Show only the task named NAME
++        r"^(?:find|search(?:\s+for)?|look\s+up|show(?:\s+me)?(?:\s+only)?|display)"
++        r"\s+(?:(?:my|the)\s+)?(?:task|experiment)\s*"
++        r"(?:(?:named|titled|called)\s+|[:：]\s*)(.+?)\s*$",
++        # Task search: NAME / Experiment search: NAME
++        r"^(?:task|experiment)\s+(?:search|lookup)\s*[:：]\s*(.+?)\s*$",
++        # Task search: by name / experiment search: by name.
++        r"^(?:태스크|작업|할\s*일|실험)\s*(?:검색|찾기)\s*[:：]\s*(.+?)\s*$",
++    )
++    for pattern in patterns:
++        match = re.match(pattern, raw, flags=re.I)
++        if not match:
++            continue
++        query = match.group(1).strip().rstrip(".!? ").strip().strip('"\'“”‘’').strip()
++        if len(_normalize(query)) < 2:
++            return None
++        return {
++            "is_task_request": True,
++            "operation": "list",
++            "query_mode": "search",
++            "target_query": query,
++            "task": {},
++            "confidence": 1.0,
++            "reason": "explicit task-title search",
++        }
++    return None
++
++
+ def _building_name_from_pdr(pdr_context: Optional[Dict[str, Any]]) -> str:
+     pdr_context = pdr_context or {}
+     return _clean(pdr_context.get("building_name")) or BUILDING_ID_TO_NAME.get(
+@@ -1062,7 +1125,10 @@
+     y = pdr_context.get("y")
+     best = None
+     best_distance = None
+-    for doc in db[PLACE_INDEX_COLLECTION].find({"floor_name": floor}).limit(1500):
++    place_query: Dict[str, Any] = {"floor_name": floor}
++    if building:
++        place_query["building_name"] = building
++    for doc in db[PLACE_INDEX_COLLECTION].find(place_query).limit(1500):
+         distance = _distance(x, y, doc.get("x"), doc.get("y"))
+         if distance is not None and (best_distance is None or distance < best_distance):
+             best = doc
+@@ -1620,6 +1686,36 @@
+     return max(groups.values(), key=latest_marker)
+ 
+ 
++def _explicitly_named_experiment(message: str) -> Tuple[str, str]:
++    """Return the user's explicit experiment title and optional trailing objective.
++
++    Only the manual pattern 'experiment ... called/named/titled NAME.' is
++    handled here. Unnamed tasks retain the existing description-based title.
++    """
++    text = _clean(message)
++    match = re.search(
++        r"\b(?:experiment|test)\b[^\n.!?]{0,160}?"
++        r"\b(?:called|named|titled)\s+"
++        r"(?P<title>\"[^\"]+\"|'[^']+'|[^\n.!?;:]+)",
++        text,
++        flags=re.IGNORECASE,
++    )
++    if not match:
++        return "", ""
++    title = match.group("title").strip().strip('\"\'“”‘’ ')
++    if not title or len(title) > 120:
++        return "", ""
++    remainder = text[match.end():].lstrip(" .!?;: \t")
++    # If the user supplied a separate collection instruction, expose that
++    # concise objective in the experiment card; preserve full description.
++    objective = (
++        remainder
++        if re.match(r"^(?:collect|record|capture|log|track|measure)\b", remainder, re.I)
++        else ""
++    )
++    return title, objective
++
++
+ def _create_task(
+     db,
+     tag_serial: str,
+@@ -1633,7 +1729,15 @@
+     task_type = _validated_task_type(description, _clean(fields.get("task_type")))
+     fields["description"] = description
+     fields["task_type"] = task_type
+-    fields["title"] = description[:120]
++    named_title, short_objective = (
++        _explicitly_named_experiment(message) if task_type == "experiment" else ("", "")
++    )
++    fields["title"] = named_title or description[:120]
++    # Keep source description and evidence/verification policy unchanged.
++    if short_objective and isinstance(fields.get("execution_plan"), dict):
++        existing_objective = _normalize(fields["execution_plan"].get("objective"))
++        if existing_objective in {_normalize(description), _normalize(message)}:
++            fields["execution_plan"]["objective"] = short_objective
+     fields["normalized_text"] = _normalize(description)
+ 
+     duplicate = db[PERSONAL_TASK_COLLECTION].find_one(
+@@ -1795,9 +1899,9 @@
+     target_floor = _clean(target.get("floor_name")).lower()
+     current_building = _building_name_from_pdr(pdr_context).lower()
+     current_floor = _floor_name_from_pdr(pdr_context).lower()
+-    if target_building and current_building and target_building != current_building:
++    if target_building and target_building != current_building:
+         return False
+-    if target_floor and current_floor and target_floor != current_floor:
++    if target_floor and target_floor != current_floor:
+         return False
+     target_room = _room_number_from_context(target)
+     current_room = _room_number_from_context(pdr_context)
+@@ -1811,7 +1915,114 @@
+             target.get("y"),
+         )
+         return bool(distance is not None and distance <= float(target.get("match_radius_m") or 15.0))
+-    return bool(target_building or target_floor)
++    if target_room and not current_room:
++        return False
++    return bool(target_building or target_floor or target_room)
++
++
++def _movement_tracking_available(pdr_context: Optional[Dict[str, Any]]) -> bool:
++    """Return whether the current context can support movement-bound execution.
++
++    Prefer the lifecycle capability when present.  Effective contexts produced by
++    the grounding layer also expose live_positioning/is_local_anchor.  A raw PDR
++    context is accepted only as a backwards-compatible fallback when it carries
++    fresh indoor coordinates and no contradictory provenance.
++    """
++    if not pdr_context or pdr_context.get("is_stale", True):
++        return False
++
++    lifecycle = pdr_context.get("localization_lifecycle") or {}
++    capabilities = lifecycle.get("capabilities") or {}
++    if "movement_tracking" in capabilities:
++        return bool(capabilities.get("movement_tracking"))
++
++    if pdr_context.get("is_local_anchor", False):
++        return False
++    if "live_positioning" in pdr_context:
++        return bool(pdr_context.get("live_positioning"))
++
++    context_source = _clean(pdr_context.get("context_source")).lower()
++    if context_source:
++        return context_source in {"positioning_server", "live_pdr", "pdr"}
++
++    return bool(
++        pdr_context.get("x") is not None
++        and pdr_context.get("y") is not None
++        and pdr_context.get("on_bldg_area", False)
++        and (
++            pdr_context.get("floor_id")
++            or pdr_context.get("floor_level") is not None
++            or _floor_name_from_pdr(pdr_context)
++        )
++    )
++
++
++def _same_map_frame(first: Optional[Dict[str, Any]], second: Optional[Dict[str, Any]]) -> bool:
++    first = first or {}
++    second = second or {}
++
++    first_bldg_id = _clean(first.get("bldg_id")).lower()
++    second_bldg_id = _clean(second.get("bldg_id")).lower()
++    if first_bldg_id and second_bldg_id:
++        if first_bldg_id != second_bldg_id:
++            return False
++    else:
++        first_building = _building_name_from_pdr(first).lower()
++        second_building = _building_name_from_pdr(second).lower()
++        if not first_building or not second_building or first_building != second_building:
++            return False
++
++    first_floor_id = _clean(first.get("floor_id")).lower()
++    second_floor_id = _clean(second.get("floor_id")).lower()
++    if first_floor_id and second_floor_id:
++        return first_floor_id == second_floor_id
++
++    first_floor = _floor_name_from_pdr(first).lower()
++    second_floor = _floor_name_from_pdr(second).lower()
++    return bool(first_floor and second_floor and first_floor == second_floor)
++
++
++def _task_evidence_max_state_age_sec() -> float:
++    try:
++        return max(0.0, float(os.getenv(
++            "TASK_EVIDENCE_MAX_STATE_AGE_SEC",
++            str(DEFAULT_TASK_EVIDENCE_MAX_STATE_AGE_SEC),
++        )))
++    except (TypeError, ValueError):
++        return DEFAULT_TASK_EVIDENCE_MAX_STATE_AGE_SEC
++
++
++def _execution_log_rejection_reason(
++    log: Dict[str, Any],
++    target: Dict[str, Any],
++    start_context: Dict[str, Any],
++) -> str:
++    if log.get("is_stale", True):
++        return "stale"
++
++    age = log.get("state_age_sec")
++    try:
++        if age is None or float(age) > _task_evidence_max_state_age_sec():
++            return "state_too_old"
++    except (TypeError, ValueError):
++        return "invalid_state_age"
++
++    context_source = _clean(log.get("context_source")).lower()
++    live_positioning = log.get("live_positioning")
++    if live_positioning is None:
++        live_positioning = context_source in {"positioning_server", "live_pdr", "pdr"}
++    if not live_positioning or log.get("is_local_anchor", False):
++        return "non_live_source"
++    if context_source and context_source not in {"positioning_server", "live_pdr", "pdr"}:
++        return "non_live_source"
++    if not context_source:
++        return "missing_provenance"
++
++    if start_context and not _same_map_frame(start_context, log):
++        return "map_frame_mismatch"
++    if target and not _target_matches_pdr(target, log):
++        return "target_mismatch"
++    return ""
+ 
+ 
+ def _location_context_with_place_identity(
+@@ -1852,12 +2063,30 @@
+     pdr_context: Optional[Dict[str, Any]],
+     lang: str = "en",
+ ) -> Dict[str, Any]:
++    tag_serial = _clean(tag_serial)
++    task_owner = _clean(task.get("tag_serial"))
++    if not tag_serial or (task_owner and task_owner != tag_serial):
++        return {
++            "status": "fail",
++            "intent": "personal_task",
++            "message": (
++                "이 task는 현재 태그 namespace에 속하지 않습니다."
++                if lang == "ko"
++                else "This task does not belong to the active tag namespace."
++            ),
++            "data": {
++                "mode": "details",
++                "guard_reason": "namespace_mismatch",
++                "tasks": [_public_task(task)],
++            },
++        }
++
+     if _clean(task.get("task_type")) != "experiment":
+         return {
+             "status": "fail",
+             "intent": "personal_task",
+             "message": (
+-                "\uc704\uce58 \uae30\ubc18 \uc2e4\ud589\uc740 \uc2e4\ud5d8 task\uc5d0\uc11c\ub9cc \uc2dc\uc791\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4."
++                "위치 기반 실행은 실험 task에서만 시작할 수 있습니다."
+                 if lang == "ko"
+                 else "Location-triggered execution can only start for an experiment task."
+             ),
+@@ -1869,7 +2098,7 @@
+             "status": "clarify",
+             "intent": "personal_task",
+             "message": (
+-                "\uc2e4\ud5d8 \uc7a5\uc18c\uac00 \ud544\uc694\ud569\ub2c8\ub2e4. \uc608: heading test\ub294 N1 7\uce35 \ubcf5\ub3c4\uc5d0\uc11c \ud560 \uac70\uc57c."
++                "실험 장소가 필요합니다. 예: heading test는 N1 7층 복도에서 할 거야."
+                 if lang == "ko"
+                 else "This experiment needs a target location first. For example: do the heading test in the N1 7F corridor."
+             ),
+@@ -1880,23 +2109,47 @@
+             "status": "fail",
+             "intent": "personal_task",
+             "message": (
+-                "\uc2e4\ud5d8 \uc2dc\uc791 \uc704\uce58\ub97c \ud655\uc778\ud560 \uc218 \uc5c6\uc2b5\ub2c8\ub2e4. \ud0dc\uadf8 \uce21\uc704 \uc0c1\ud0dc\ub97c \ud655\uc778\ud574 \uc8fc\uc138\uc694."
++                "실험 시작 위치를 확인할 수 없습니다. 태그 측위 상태를 확인해 주세요."
+                 if lang == "ko"
+                 else "I cannot verify the experiment start location. Please check the live tag position."
+             ),
+-            "data": {"mode": "details", "tasks": [_public_task(task)]},
++            "data": {
++                "mode": "details",
++                "guard_reason": "position_unavailable",
++                "tasks": [_public_task(task)],
++            },
+         }
++    if not _movement_tracking_available(pdr_context):
++        return {
++            "status": "fail",
++            "intent": "personal_task",
++            "message": (
++                "현재 위치는 장소 context만 제공하며 이동 추적 근거가 없습니다. live PDR이 필요합니다."
++                if lang == "ko"
++                else "The current context provides place information but no live movement evidence. Live PDR is required."
++            ),
++            "data": {
++                "mode": "details",
++                "guard_reason": "movement_capability_unavailable",
++                "tasks": [_public_task(task)],
++            },
++        }
++
+     pdr_context = _location_context_with_place_identity(db, pdr_context)
+     if not _target_matches_pdr(target, pdr_context):
+         return {
+             "status": "fail",
+             "intent": "personal_task",
+             "message": (
+-                f"\ud604\uc7ac \uc704\uce58\uac00 \uc2e4\ud5d8 \uc7a5\uc18c({_clean(target.get('place_label'))})\uc640 \ub2e4\ub985\ub2c8\ub2e4."
++                f"현재 위치가 실험 장소({_clean(target.get('place_label'))})와 다릅니다."
+                 if lang == "ko"
+                 else f"The current location does not match the experiment target ({_clean(target.get('place_label'))})."
+             ),
+-            "data": {"mode": "details", "tasks": [_public_task(task)]},
++            "data": {
++                "mode": "details",
++                "guard_reason": "target_mismatch",
++                "tasks": [_public_task(task)],
++            },
+         }
+ 
+     existing = db[TASK_EXECUTION_COLLECTION].find_one(
+@@ -1927,6 +2180,9 @@
+             "start_context": pdr_context,
+             "target_context": target,
+             "outside_check_count": 0,
++            "evidence_interruption_count": 0,
++            "evidence_interruption_total": 0,
++            "evidence_integrity_state": "valid",
+             "started_at": now,
+             "updated_at": now,
+         }
+@@ -1948,9 +2204,9 @@
+         "status": "success",
+         "intent": "personal_task",
+         "message": (
+-            "\uc2e4\ud5d8 \uc218\uc9d1\uc744 \uc2dc\uc791\ud588\uc2b5\ub2c8\ub2e4. \uc7a5\uc18c\ub97c \ubc97\uc5b4\ub098\uba74 \uc790\ub3d9 \uc885\ub8cc\ud558\uace0, Stop experiment\uc744 \ub20c\ub7ec \uc9c1\uc811 \ub05d\ub0bc \uc218\ub3c4 \uc788\uc2b5\ub2c8\ub2e4."
++            "실험 수집을 시작했습니다. 장소를 벗어나거나 이동 근거가 연속해서 끊기면 자동 종료하고, Stop experiment를 눌러 직접 끝낼 수도 있습니다."
+             if lang == "ko"
+-            else "Experiment collection started. It will stop after you leave the target, or you can press Stop experiment."
++            else "Experiment collection started. It will stop after you leave the target or after sustained loss of valid movement evidence, and you can also press Stop experiment."
+         ),
+         "data": {
+             "mode": "execution_started",
+@@ -1959,15 +2215,15 @@
+         },
+     }
+ 
+-
+ def _execution_result(
+     db,
+     session: Dict[str, Any],
+     task: Dict[str, Any],
+     ended_at: datetime,
++    stop_reason: str = "manual_stop",
+ ) -> Dict[str, Any]:
+     started_at = session.get("started_at") or ended_at
+-    logs = list(
++    raw_logs = list(
+         db[TAG_LOCATION_LOG_COLLECTION]
+         .find(
+             {
+@@ -1978,6 +2234,18 @@
+         .sort("created_at", 1)
+         .limit(10000)
+     )
++
++    target = task.get("target_context") or session.get("target_context") or {}
++    start_context = session.get("start_context") or {}
++    logs: List[Dict[str, Any]] = []
++    rejected_by_reason: Dict[str, int] = {}
++    for log in raw_logs:
++        reason = _execution_log_rejection_reason(log, target, start_context)
++        if reason:
++            rejected_by_reason[reason] = rejected_by_reason.get(reason, 0) + 1
++            continue
++        logs.append(log)
++
+     path_distance = 0.0
+     previous = None
+     for log in logs:
+@@ -1986,15 +2254,37 @@
+             if distance is not None:
+                 path_distance += distance
+         previous = log
++
+     duration_sec = max(0.0, (ended_at - started_at).total_seconds())
++    prolonged_outage = stop_reason == "positioning_evidence_unavailable"
++    session_integrity = {
++        "ok": not prolonged_outage,
++        "stop_reason": stop_reason,
++        "evidence_interruption_total": int(session.get("evidence_interruption_total") or 0),
++        "evidence_interruption_count_at_stop": int(session.get("evidence_interruption_count") or 0),
++        "state": "failed" if prolonged_outage else _clean(session.get("evidence_integrity_state")) or "valid",
++    }
++    evidence_filter = {
++        "raw_sample_count": len(raw_logs),
++        "accepted_sample_count": len(logs),
++        "excluded_sample_count": len(raw_logs) - len(logs),
++        "excluded_by_reason": rejected_by_reason,
++        "required_context_source": "positioning_server",
++        "max_state_age_sec": _task_evidence_max_state_age_sec(),
++        "target_and_frame_checks": True,
++    }
++
+     result = {
+         "status": "evidence_collected",
+         "execution_key": _clean(session.get("execution_key")),
+         "duration_sec": round(duration_sec, 1),
+         "location_sample_count": len(logs),
++        "raw_location_sample_count": len(raw_logs),
+         "observed_path_distance_m": round(path_distance, 2),
+         "started_at": started_at,
+         "ended_at": ended_at,
++        "session_integrity": session_integrity,
++        "evidence_filter": evidence_filter,
+         "evidence": {
+             "execution_key": _clean(session.get("execution_key")),
+             "location_log_window": {
+@@ -2002,13 +2292,15 @@
+                 "tag_serial": _clean(session.get("tag_serial")),
+                 "started_at": started_at,
+                 "ended_at": ended_at,
+-                "sample_count": len(logs),
++                "raw_sample_count": len(raw_logs),
++                "accepted_sample_count": len(logs),
++                "excluded_sample_count": len(raw_logs) - len(logs),
+             },
+-            "data_sources_observed": [TAG_LOCATION_LOG_COLLECTION] if logs else [],
++            "data_sources_observed": [TAG_LOCATION_LOG_COLLECTION] if raw_logs else [],
+         },
+         "summary": (
+-            f"Collected {len(logs)} location samples over {round(duration_sec / 60.0, 1)} minutes. "
+-            "The evidence is saved for comparison; success is not claimed automatically."
++            f"Accepted {len(logs)} of {len(raw_logs)} location samples over "
++            f"{round(duration_sec / 60.0, 1)} minutes after provenance, freshness, target, and map-frame checks."
+         ),
+     }
+     baseline_session = db[TASK_EXECUTION_COLLECTION].find_one(
+@@ -2028,13 +2320,13 @@
+     )
+     result["evaluation"] = evaluation
+     result["summary"] = (
+-        f"Collected {len(logs)} location samples over {round(duration_sec / 60.0, 1)} minutes. "
++        f"Accepted {len(logs)} of {len(raw_logs)} location samples over "
++        f"{round(duration_sec / 60.0, 1)} minutes. "
+         f"{_clean(evaluation.get('rationale_en'))}"
+     ).strip()
+     if baseline_session:
+         result["baseline_execution_key"] = _clean(baseline_session.get("execution_key"))
+     return result
+-
+ 
+ def stop_task_execution(
+     db,
+@@ -2064,7 +2356,7 @@
+             "data": {"mode": "details", "tasks": [_public_task(task)]},
+         }
+     ended_at = _now_utc()
+-    result = _execution_result(db, session, task, ended_at)
++    result = _execution_result(db, session, task, ended_at, stop_reason=stop_reason)
+     evaluation = result.get("evaluation") or {}
+     task_status = _clean(evaluation.get("decision")) or "evidence_collected"
+     if task_status not in {"completed_with_evidence", "needs_follow_up"}:
+@@ -2144,6 +2436,30 @@
+     mode = _clean(parsed.get("query_mode")) or "pending"
+     query = _clean(parsed.get("target_query"))
+     filtered = tasks
++    if mode == "search":
++        # Search the loaded per-tag tasks before applying the 30/50-card display limit.
++        # A missing title must never silently fall back to the whole task list.
++        normalized_query = _normalize(query)
++        if not normalized_query:
++            return []
++        # An exact title search should return only that task, not older tasks
++        # whose long titles happen to contain the same phrase.
++        exact_matches = [
++            task for task in tasks
++            if _normalize(task.get("title")) == normalized_query
++        ]
++        if exact_matches:
++            return exact_matches[:20]
++        title_matches = [
++            task for task in tasks
++            if normalized_query in _normalize(task.get("title"))
++        ]
++        if title_matches:
++            return title_matches[:20]
++        return [
++            task for task in tasks
++            if normalized_query in _normalize(task.get("description"))
++        ][:20]
+     if mode == "next_class":
+         filtered = [
+             task
+@@ -2255,6 +2571,12 @@
+             if lang == "ko"
+             else "No personal tasks matched that request."
+         )
++    if mode == "search":
++        return (
++            f"일치하는 task {len(tasks)}개를 찾았습니다."
++            if lang == "ko"
++            else f"Found {len(tasks)} matching task{'s' if len(tasks) != 1 else ''}."
++        )
+     if mode == "next_class":
+         class_label = " ".join(
+             value
+@@ -2321,6 +2643,8 @@
+     text = _normalize(message)
+     if not text:
+         return False
++    if _named_task_query(message) is not None:
++        return True
+     if re.search(r"\b[\w-]+:task:[0-9a-f]{18}\b", text, flags=re.I):
+         return True
+     if re.search(r"\d+\s*\uc870", text) or re.search(r"\bgroup\s*\d+\b", text):
+@@ -2406,6 +2730,8 @@
+     parsed: Dict[str, Any]
+     parsed = _internal_task_command(message)
+     if parsed is None:
++        parsed = _named_task_query(message)
++    if parsed is None:
+         parsed = _clear_task_query(message)
+     hinted_mode = _clean((intent_hint or {}).get("task_mode"))
+     if parsed is None and hinted_mode in {"list", "group"}:
+@@ -2437,10 +2763,10 @@
+             parsed = _fallback_task_parse(message)
+ 
+     operation = _clean(parsed.get("operation")) or "list"
+-    if operation == "list" and _is_next_class_request(message):
++    if operation == "list" and _clean(parsed.get("query_mode")) != "search" and _is_next_class_request(message):
+         parsed["query_mode"] = "next_class"
+         parsed["target_query"] = ""
+-    elif operation == "list" and _is_lab_meeting_request(message):
++    elif operation == "list" and _clean(parsed.get("query_mode")) != "search" and _is_lab_meeting_request(message):
+         parsed["query_mode"] = "lab_meeting"
+         parsed["target_query"] = ""
+     raw_task = parsed.get("task") if isinstance(parsed.get("task"), dict) else {}
+@@ -2449,7 +2775,7 @@
+     if operation == "list" and (
+         _clean(parsed.get("query_mode"))
+         in {"group", "reading", "presentation", "due", "details", "result"}
+-        or bool(force_llm and query)
++        or bool(force_llm and query and _clean(parsed.get("query_mode")) != "search")
+     ):
+         sync_personal_tasks_from_meeting_notes(db, tag_serial, allow_llm=True)
+         tasks = _find_tasks(db, tag_serial)
+@@ -2591,15 +2917,13 @@
+     tag_serial = _require_tag_serial(tag_serial)
+     lang = lang if lang in {"ko", "en"} else "en"
+     sync_personal_tasks_from_meeting_notes(db, tag_serial)
+-    if not pdr_context or pdr_context.get("is_stale", True):
+-        return {"status": "idle", "reason": "task_pdr_unavailable", "message": "", "data": None}
+-    pdr_context = _location_context_with_place_identity(db, pdr_context)
+ 
+     tasks = _find_tasks(db, tag_serial)
+     running = next(
+         (task for task in tasks if _clean(task.get("status")) == "in_progress"),
+         None,
+     )
++
+     if running:
+         session = db[TASK_EXECUTION_COLLECTION].find_one(
+             {
+@@ -2610,11 +2934,62 @@
+             sort=[("started_at", -1)],
+         )
+         if session:
++            movement_available = _movement_tracking_available(pdr_context)
++            if not movement_available:
++                interruption_count = int(session.get("evidence_interruption_count") or 0) + 1
++                interruption_total = int(session.get("evidence_interruption_total") or 0) + 1
++                reason = (
++                    "missing_context"
++                    if not pdr_context
++                    else "stale_context"
++                    if pdr_context.get("is_stale", True)
++                    else "movement_capability_unavailable"
++                )
++                db[TASK_EXECUTION_COLLECTION].update_one(
++                    {"_id": session["_id"]},
++                    {
++                        "$set": {
++                            "evidence_interruption_count": interruption_count,
++                            "evidence_interruption_total": interruption_total,
++                            "evidence_integrity_state": "interrupted",
++                            "last_evidence_interruption_reason": reason,
++                            "last_evidence_interruption_at": _now_utc(),
++                            "updated_at": _now_utc(),
++                        }
++                    },
++                )
++                if interruption_count >= TASK_EVIDENCE_INTERRUPTION_CHECKS_TO_STOP:
++                    return stop_task_execution(
++                        db,
++                        tag_serial,
++                        running,
++                        pdr_context,
++                        lang,
++                        stop_reason="positioning_evidence_unavailable",
++                    )
++                return {
++                    "status": "idle",
++                    "reason": "task_evidence_interrupted",
++                    "message": "",
++                    "data": {
++                        "task": _public_task(running),
++                        "consecutive_unavailable_checks": interruption_count,
++                    },
++                }
++
++            pdr_context = _location_context_with_place_identity(db, pdr_context)
+             in_target = _target_matches_pdr(session.get("target_context") or {}, pdr_context)
+             outside_count = 0 if in_target else int(session.get("outside_check_count") or 0) + 1
+             db[TASK_EXECUTION_COLLECTION].update_one(
+                 {"_id": session["_id"]},
+-                {"$set": {"outside_check_count": outside_count, "updated_at": _now_utc()}},
++                {
++                    "$set": {
++                        "outside_check_count": outside_count,
++                        "evidence_interruption_count": 0,
++                        "evidence_integrity_state": "valid",
++                        "updated_at": _now_utc(),
++                    }
++                },
+             )
+             if outside_count >= TASK_OUTSIDE_CHECKS_TO_STOP:
+                 return stop_task_execution(
+@@ -2632,6 +3007,15 @@
+                 "data": {"task": _public_task(running)},
+             }
+ 
++    if not _movement_tracking_available(pdr_context):
++        return {
++            "status": "idle",
++            "reason": "task_pdr_unavailable",
++            "message": "",
++            "data": None,
++        }
++    pdr_context = _location_context_with_place_identity(db, pdr_context)
++
+     if not allow_location_prompt:
+         return {
+             "status": "idle",
+@@ -2645,6 +3029,8 @@
+         if _clean(task.get("status")) not in {"pending", "needs_follow_up"}:
+             continue
+         if _clean(task.get("task_type")) != "experiment":
++            continue
++        if _clean(task.get("tag_serial")) and _clean(task.get("tag_serial")) != tag_serial:
+             continue
+         target = task.get("target_context") or {}
+         if not target or not _target_matches_pdr(target, pdr_context):
+@@ -2662,7 +3048,7 @@
+         title = _clean(task.get("title"))
+         place = _clean(target.get("place_label"))
+         message = (
+-            f"{place}\uc5d0 \ub3c4\ucc29\ud588\uc2b5\ub2c8\ub2e4. '{title}' \uc2e4\ud5d8 \uc218\uc9d1\uc744 \uc2dc\uc791\ud560\uae4c\uc694?"
++            f"{place}에 도착했습니다. '{title}' 실험 수집을 시작할까요?"
+             if lang == "ko"
+             else f"You arrived at {place}. Start collecting evidence for '{title}'?"
+         )
+@@ -2694,7 +3080,6 @@
+ 
+     return {"status": "idle", "reason": "no_personal_task_trigger", "message": "", "data": None}
+ 
+-
+ def list_personal_tasks(
+     db,
+     tag_serial: str,
+diff --git a/kailos/agents/task/task_evidence_service.py b/kailos/agents/task/task_evidence_service.py
+--- a/kailos/agents/task/task_evidence_service.py
++++ b/kailos/agents/task/task_evidence_service.py
+@@ -181,6 +181,26 @@
+     minimum_duration = _configured_minimum("TASK_EVIDENCE_MIN_DURATION_SEC", 10.0)
+     baseline_comparison = build_baseline_comparison(result, baseline_result)
+ 
++    session_integrity = result.get("session_integrity") or {}
++    if session_integrity and session_integrity.get("ok") is False:
++        integrity_check = {
++            "metric": "session_integrity",
++            "observed": session_integrity.get("state") or "failed",
++            "required": "valid movement evidence without sustained outage",
++            "passed": False,
++        }
++        return {
++            "review_status": "session_integrity_failed",
++            "decision": "needs_follow_up",
++            "decision_source": "automatic_evidence_check",
++            "evidence_sufficient": False,
++            "follow_up_required": True,
++            "checks": [integrity_check],
++            "baseline_comparison": baseline_comparison,
++            "rationale_en": "The run lost valid movement evidence for too long, so automatic completion is not supported.",
++            "rationale_ko": "실행 중 유효한 이동 근거가 너무 오래 끊겨 자동 완료를 뒷받침할 수 없습니다.",
++        }
++
+     sufficiency_checks = [
+         {
+             "metric": "location_sample_count",
+diff --git a/kailos/location/location_anchor_service.py b/kailos/location/location_anchor_service.py
+--- a/kailos/location/location_anchor_service.py
++++ b/kailos/location/location_anchor_service.py
+@@ -92,6 +92,46 @@
+     if None in {x1, y1, x2, y2}:
+         return None
+     return math.hypot(x1 - x2, y1 - y2)
++
++
++def _same_spatial_frame(first, second):
++    """Return True only when building and floor can be shown to match.
++
++    Coordinate distance is meaningful only inside a common map frame.  Prefer
++    stable building/floor identifiers and fall back to normalized labels/levels
++    when an identifier is unavailable.  Missing frame metadata is treated as
++    incompatible for anchor-identity carry rather than guessed compatible.
++    """
++    first = first or {}
++    second = second or {}
++
++    first_bldg_id = _as_string(first.get("bldg_id")).lower()
++    second_bldg_id = _as_string(second.get("bldg_id")).lower()
++    if first_bldg_id and second_bldg_id:
++        if first_bldg_id != second_bldg_id:
++            return False
++    else:
++        first_building = _as_string(first.get("building_name")).upper()
++        second_building = _as_string(second.get("building_name")).upper()
++        if not first_building or not second_building or first_building != second_building:
++            return False
++
++    first_floor_id = _as_string(first.get("floor_id")).lower()
++    second_floor_id = _as_string(second.get("floor_id")).lower()
++    if first_floor_id and second_floor_id:
++        return first_floor_id == second_floor_id
++
++    first_level = first.get("floor_level")
++    second_level = second.get("floor_level")
++    try:
++        if first_level is not None and second_level is not None:
++            return int(first_level) == int(second_level)
++    except (TypeError, ValueError):
++        return False
++
++    first_floor = _as_string(first.get("floor_name")).upper()
++    second_floor = _as_string(second.get("floor_name")).upper()
++    return bool(first_floor and second_floor and first_floor == second_floor)
+ 
+ 
+ def _room_number(*values):
+@@ -298,9 +338,12 @@
+         anchor = get_location_anchor(db, tag_serial)
+         if anchor:
+             anchor_age = _as_float(anchor.get("state_age_sec"))
+-            anchor_distance = _distance_m(effective, anchor)
++            frame_compatible = _same_spatial_frame(effective, anchor)
++            anchor_distance = _distance_m(effective, anchor) if frame_compatible else None
++            effective["anchor_identity_frame_compatible"] = frame_compatible
+             if (
+-                anchor_age is not None
++                frame_compatible
++                and anchor_age is not None
+                 and anchor_age <= _anchor_identity_fresh_sec()
+                 and anchor_distance is not None
+                 and anchor_distance <= _anchor_identity_distance_m()
+@@ -318,6 +361,8 @@
+                         "recognized_place_distance_m": round(anchor_distance, 2),
+                     }
+                 )
++            elif not frame_compatible:
++                effective["anchor_identity_skip_reason"] = "map_frame_mismatch"
+         return effective
+ 
+     anchor = get_location_anchor(db, tag_serial)
+diff --git a/kailos/location/tag_context_service.py b/kailos/location/tag_context_service.py
+--- a/kailos/location/tag_context_service.py
++++ b/kailos/location/tag_context_service.py
+@@ -49,6 +49,42 @@
+         return None
+ 
+ 
++def _context_provenance_snapshot(pdr_context: Dict[str, Any]) -> Dict[str, Any]:
++    context_source = _clean_str(pdr_context.get("context_source")).lower()
++    is_local_anchor = bool(pdr_context.get("is_local_anchor", False))
++    if not context_source:
++        context_source = "ocr_location_anchor" if is_local_anchor else "positioning_server"
++
++    live_positioning = pdr_context.get("live_positioning")
++    if live_positioning is None:
++        live_positioning = context_source in {"positioning_server", "live_pdr", "pdr"}
++    live_positioning = bool(live_positioning) and not is_local_anchor
++
++    lifecycle = pdr_context.get("localization_lifecycle") or {}
++    capabilities = lifecycle.get("capabilities") or {}
++    movement_tracking = capabilities.get("movement_tracking")
++    if movement_tracking is None:
++        movement_tracking = live_positioning
++
++    bldg_id = _clean_str(pdr_context.get("bldg_id"))
++    floor_id = _clean_str(pdr_context.get("floor_id"))
++    building_name = get_building_name_snapshot(pdr_context)
++    floor_name = normalize_floor_name_from_context(pdr_context)
++    floor_level = _to_int_or_none(pdr_context.get("floor_level"))
++    building_part = bldg_id or building_name
++    floor_part = floor_id or floor_name or (str(floor_level) if floor_level is not None else "")
++    map_frame_key = f"{building_part}|{floor_part}" if building_part and floor_part else ""
++
++    return {
++        "context_source": context_source,
++        "live_positioning": live_positioning,
++        "is_local_anchor": is_local_anchor,
++        "movement_tracking": bool(movement_tracking),
++        "localization_state": _clean_str(lifecycle.get("state")),
++        "map_frame_key": map_frame_key,
++    }
++
++
+ def _ensure_indexes(db):
+     global _INDEX_READY
+ 
+@@ -155,6 +191,7 @@
+     bldg_id = _clean_str(pdr_context.get("bldg_id"))
+ 
+     bldg_map = {
++        "6979a017224c656ac93b9be7": "N1",
+         "6a32233b42641d8414d51596": "N1",
+         "6981a5ff224c656ac93bd4dd": "N5",
+         "69b294b200a996bfc1de434b": "B1",
+@@ -298,6 +335,7 @@
+ 
+     state_age_sec = _infer_state_age_sec(pdr_context)
+     state_timestamp = _normalize_state_timestamp(pdr_context)
++    provenance = _context_provenance_snapshot(pdr_context)
+ 
+     doc = {
+         "tag_serial": tag_serial,
+@@ -317,6 +355,13 @@
+         "state_timestamp": state_timestamp,
+         "state_age_sec": state_age_sec,
+         "is_stale": False,
++
++        "context_source": provenance.get("context_source"),
++        "live_positioning": provenance.get("live_positioning"),
++        "is_local_anchor": provenance.get("is_local_anchor"),
++        "movement_tracking": provenance.get("movement_tracking"),
++        "localization_state": provenance.get("localization_state"),
++        "map_frame_key": provenance.get("map_frame_key"),
+     }
+ 
+     try:
+@@ -343,6 +388,12 @@
+                 "x": doc.get("x"),
+                 "y": doc.get("y"),
+                 "state_age_sec": doc.get("state_age_sec"),
++                "context_source": doc.get("context_source"),
++                "live_positioning": doc.get("live_positioning"),
++                "is_local_anchor": doc.get("is_local_anchor"),
++                "movement_tracking": doc.get("movement_tracking"),
++                "localization_state": doc.get("localization_state"),
++                "map_frame_key": doc.get("map_frame_key"),
+             },
+         }
+ 
+diff --git a/service.py b/service.py
+--- a/service.py
++++ b/service.py
+@@ -3611,18 +3611,18 @@
+ 
+             if lang == "ko":
+                 description = (
+-                    f"{description} 가장 가까운 장소는 {nearest_place.get('ocr_text')}이며, "
+-                    f"현재 위치에서 약 {nearest_place.get('distance_from_pdr')}m 떨어져 있습니다."
++                    f"{description} 가장 가까운 장소는 {nearest_place.get('ocr_text')}입니다."
+                 )
+             else:
+                 description = (
+                     f"{description} The nearest room/place appears to be "
+-                    f"{nearest_place.get('ocr_text')}, approximately "
+-                    f"{nearest_place.get('distance_from_pdr')}m away."
++                    f"{nearest_place.get('ocr_text')}."
+                 )
+ 
+             remember_place(tag_serial, nearest_place)
+ 
++        # A current-location query describes spatial context, not a distance
++        # measurement. Keep distance in dedicated nearby-place/search routes.
+         return {
+             "status": "success",
+             "intent": "current_location",

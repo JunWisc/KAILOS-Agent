@@ -1,0 +1,644 @@
+{
+  "scope": "Offline archived-guarded function-level developer-designed challenge",
+  "finished_utc": "2026-12-04T07:53:15.205103+00:00",
+  "total": 14,
+  "passed": 14,
+  "failed": 0,
+  "errors": 0,
+  "failed_ids": [],
+  "error_ids": [],
+  "groups": {
+    "admission": {
+      "PASS": 3
+    },
+    "completion": {
+      "PASS": 3
+    },
+    "freshness": {
+      "PASS": 5
+    },
+    "legacy_completion": {
+      "PASS": 1
+    },
+    "memory": {
+      "PASS": 1
+    },
+    "monitoring": {
+      "PASS": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "group": "admission",
+      "description": "Legacy raw PDR with valid coordinates, indoor flag, and floor",
+      "input": {
+        "variant": "legacy"
+      },
+      "expected": {
+        "admitted": true,
+        "session_created": true
+      },
+      "actual": {
+        "admitted": true,
+        "session_created": true,
+        "reason": null
+      },
+      "details": {
+        "admitted": true,
+        "session_created": true,
+        "reason": null
+      },
+      "mismatches": [],
+      "outcome": "PASS"
+    },
+    {
+      "id": "C02",
+      "group": "admission",
+      "description": "Legacy raw PDR missing x",
+      "input": {
+        "variant": "legacy_missing_x"
+      },
+      "expected": {
+        "admitted": false,
+        "session_created": false,
+        "reason": "movement_capability_unavailable"
+      },
+      "actual": {
+        "admitted": false,
+        "session_created": false,
+        "reason": "movement_capability_unavailable"
+      },
+      "details": {
+        "admitted": false,
+        "session_created": false,
+        "reason": "movement_capability_unavailable"
+      },
+      "mismatches": [],
+      "outcome": "PASS"
+    },
+    {
+      "id": "C03",
+      "group": "admission",
+      "description": "Source and live flag absent, explicit movement capability present",
+      "input": {
+        "variant": "capability_only_metadata"
+      },
+      "expected": {
+        "admitted": true,
+        "session_created": true
+      },
+      "actual": {
+        "admitted": true,
+        "session_created": true,
+        "reason": null
+      },
+      "details": {
+        "admitted": true,
+        "session_created": true,
+        "reason": null
+      },
+      "mismatches": [],
+      "outcome": "PASS"
+    },
+    {
+      "id": "C04",
+      "group": "legacy_completion",
+      "description": "Legacy admission followed by three logs without recognized source",
+      "input": {
+        "duration_sec": 60,
+        "sample_count": 3,
+        "criteria": "Collect at least 3 samples"
+      },
+      "expected": {
+        "admitted": true,
+        "accepted": 0,
+        "excluded": 3,
+        "completed": false
+      },
+      "actual": {
+        "accepted": 0,
+        "excluded": 3,
+        "completed": false,
+        "admitted": true
+      },
+      "details": {
+        "duration_sec": 60.0,
+        "decision": "needs_follow_up",
+        "criteria": "Collect at least 3 samples",
+        "checks": [
+          {
+            "metric": "location_sample_count",
+            "observed": 0,
+            "required": 3,
+            "passed": false
+          },
+          {
+            "metric": "duration_sec",
+            "observed": 60.0,
+            "required": 10.0,
+            "passed": true
+          }
+        ],
+        "excluded_by_reason": {
+          "non_live_source": 3
+        }
+      },
+      "mismatches": [],
+      "outcome": "PASS"
+    },
+    {
+      "id": "C05",
+      "group": "freshness",
+      "description": "Age just below the 10-second limit",
+      "input": {
+        "age": 9.999
+      },
+      "expected": {
+        "accepted": 3,
+        "excluded": 0,
+        "completed": true
+      },
+      "actual": {
+        "accepted": 3,
+        "excluded": 0,
+        "completed": true
+      },
+      "details": {
+        "duration_sec": 60.0,
+        "decision": "completed_with_evidence",
+        "criteria": "Collect at least 3 samples",
+        "checks": [
+          {
+            "metric": "location_sample_count",
+            "observed": 3,
+            "required": 3,
+            "passed": true
+          },
+          {
+            "metric": "duration_sec",
+            "observed": 60.0,
+            "required": 10.0,
+            "passed": true
+          },
+          {
+            "metric": "location_sample_count",
+            "observed": 3,
+            "required": 3.0,
+            "passed": true
+          }
+        ],
+        "excluded_by_reason": {}
+      },
+      "mismatches": [],
+      "outcome": "PASS"
+    },
+    {
+      "id": "C06",
+      "group": "freshness",
+      "description": "Age exactly at the 10-second limit",
+      "input": {
+        "age": 10.0
+      },
+      "expected": {
+        "accepted": 3,
+        "excluded": 0,
+        "completed": true
+      },
+      "actual": {
+        "accepted": 3,
+        "excluded": 0,
+        "completed": true
+      },
+      "details": {
+        "duration_sec": 60.0,
+        "decision": "completed_with_evidence",
+        "criteria": "Collect at least 3 samples",
+        "checks": [
+          {
+            "metric": "location_sample_count",
+            "observed": 3,
+            "required": 3,
+            "passed": true
+          },
+          {
+            "metric": "duration_sec",
+            "observed": 60.0,
+            "required": 10.0,
+            "passed": true
+          },
+          {
+            "metric": "location_sample_count",
+            "observed": 3,
+            "required": 3.0,
+            "passed": true
+          }
+        ],
+        "excluded_by_reason": {}
+      },
+      "mismatches": [],
+      "outcome": "PASS"
+    },
+    {
+      "id": "C07",
+      "group": "freshness",
+      "description": "Age just above the 10-second limit",
+      "input": {
+        "age": 10.001
+      },
+      "expected": {
+        "accepted": 2,
+        "excluded": 1,
+        "completed": false
+      },
+      "actual": {
+        "accepted": 2,
+        "excluded": 1,
+        "completed": false
+      },
+      "details": {
+        "duration_sec": 60.0,
+        "decision": "needs_follow_up",
+        "criteria": "Collect at least 3 samples",
+        "checks": [
+          {
+            "metric": "location_sample_count",
+            "observed": 2,
+            "required": 3,
+            "passed": false
+          },
+          {
+            "metric": "duration_sec",
+            "observed": 60.0,
+            "required": 10.0,
+            "passed": true
+          }
+        ],
+        "excluded_by_reason": {
+          "state_too_old": 1
+        }
+      },
+      "mismatches": [],
+      "outcome": "PASS"
+    },
+    {
+      "id": "C08",
+      "group": "freshness",
+      "description": "Negative age (proposed validity requirement)",
+      "input": {
+        "age": -0.1
+      },
+      "expected": {
+        "accepted": 2,
+        "excluded": 1,
+        "completed": false
+      },
+      "actual": {
+        "accepted": 2,
+        "excluded": 1,
+        "completed": false
+      },
+      "details": {
+        "duration_sec": 60.0,
+        "decision": "needs_follow_up",
+        "criteria": "Collect at least 3 samples",
+        "checks": [
+          {
+            "metric": "location_sample_count",
+            "observed": 2,
+            "required": 3,
+            "passed": false
+          },
+          {
+            "metric": "duration_sec",
+            "observed": 60.0,
+            "required": 10.0,
+            "passed": true
+          }
+        ],
+        "excluded_by_reason": {
+          "invalid_state_age": 1
+        }
+      },
+      "mismatches": [],
+      "outcome": "PASS"
+    },
+    {
+      "id": "C09",
+      "group": "freshness",
+      "description": "Non-finite age (proposed validity requirement)",
+      "input": {
+        "age": "NaN"
+      },
+      "expected": {
+        "accepted": 2,
+        "excluded": 1,
+        "completed": false
+      },
+      "actual": {
+        "accepted": 2,
+        "excluded": 1,
+        "completed": false
+      },
+      "details": {
+        "duration_sec": 60.0,
+        "decision": "needs_follow_up",
+        "criteria": "Collect at least 3 samples",
+        "checks": [
+          {
+            "metric": "location_sample_count",
+            "observed": 2,
+            "required": 3,
+            "passed": false
+          },
+          {
+            "metric": "duration_sec",
+            "observed": 60.0,
+            "required": 10.0,
+            "passed": true
+          }
+        ],
+        "excluded_by_reason": {
+          "invalid_state_age": 1
+        }
+      },
+      "mismatches": [],
+      "outcome": "PASS"
+    },
+    {
+      "id": "C10",
+      "group": "monitoring",
+      "description": "Outside target, unavailable evidence, then recovery inside target",
+      "input": {
+        "sequence": [
+          "outside",
+          "unavailable",
+          "inside"
+        ]
+      },
+      "expected": {
+        "states": [
+          {
+            "status": "in_progress",
+            "interruption": 0,
+            "outside": 1
+          },
+          {
+            "status": "in_progress",
+            "interruption": 1,
+            "outside": 1
+          },
+          {
+            "status": "in_progress",
+            "interruption": 0,
+            "outside": 0
+          }
+        ]
+      },
+      "actual": {
+        "states": [
+          {
+            "status": "in_progress",
+            "interruption": 0,
+            "outside": 1
+          },
+          {
+            "status": "in_progress",
+            "interruption": 1,
+            "outside": 1
+          },
+          {
+            "status": "in_progress",
+            "interruption": 0,
+            "outside": 0
+          }
+        ]
+      },
+      "details": [
+        {
+          "input": "outside",
+          "reason": "task_execution_in_progress",
+          "stop_reason": null
+        },
+        {
+          "input": "unavailable",
+          "reason": "task_evidence_interrupted",
+          "stop_reason": null
+        },
+        {
+          "input": "inside",
+          "reason": "task_execution_in_progress",
+          "stop_reason": null
+        }
+      ],
+      "mismatches": [],
+      "outcome": "PASS"
+    },
+    {
+      "id": "C11",
+      "group": "completion",
+      "description": "Three valid logs, session just below 360 seconds",
+      "input": {
+        "duration_sec": 359.9,
+        "sample_count": 3,
+        "criteria": "Collect at least 360 seconds and at least 3 samples"
+      },
+      "expected": {
+        "accepted": 3,
+        "excluded": 0,
+        "completed": false
+      },
+      "actual": {
+        "accepted": 3,
+        "excluded": 0,
+        "completed": false
+      },
+      "details": {
+        "duration_sec": 359.9,
+        "decision": "needs_follow_up",
+        "criteria": "Collect at least 360 seconds and at least 3 samples",
+        "checks": [
+          {
+            "metric": "location_sample_count",
+            "observed": 3,
+            "required": 3,
+            "passed": true
+          },
+          {
+            "metric": "duration_sec",
+            "observed": 359.9,
+            "required": 10.0,
+            "passed": true
+          },
+          {
+            "metric": "duration_sec",
+            "observed": 359.9,
+            "required": 360.0,
+            "passed": false
+          },
+          {
+            "metric": "location_sample_count",
+            "observed": 3,
+            "required": 3.0,
+            "passed": true
+          }
+        ],
+        "excluded_by_reason": {}
+      },
+      "mismatches": [],
+      "outcome": "PASS"
+    },
+    {
+      "id": "C12",
+      "group": "completion",
+      "description": "Three valid logs, session exactly 360 seconds",
+      "input": {
+        "duration_sec": 360.0,
+        "sample_count": 3,
+        "criteria": "Collect at least 360 seconds and at least 3 samples"
+      },
+      "expected": {
+        "accepted": 3,
+        "excluded": 0,
+        "completed": true
+      },
+      "actual": {
+        "accepted": 3,
+        "excluded": 0,
+        "completed": true
+      },
+      "details": {
+        "duration_sec": 360.0,
+        "decision": "completed_with_evidence",
+        "criteria": "Collect at least 360 seconds and at least 3 samples",
+        "checks": [
+          {
+            "metric": "location_sample_count",
+            "observed": 3,
+            "required": 3,
+            "passed": true
+          },
+          {
+            "metric": "duration_sec",
+            "observed": 360.0,
+            "required": 10.0,
+            "passed": true
+          },
+          {
+            "metric": "duration_sec",
+            "observed": 360.0,
+            "required": 360.0,
+            "passed": true
+          },
+          {
+            "metric": "location_sample_count",
+            "observed": 3,
+            "required": 3.0,
+            "passed": true
+          }
+        ],
+        "excluded_by_reason": {}
+      },
+      "mismatches": [],
+      "outcome": "PASS"
+    },
+    {
+      "id": "C13",
+      "group": "completion",
+      "description": "Two valid logs, session exactly 360 seconds",
+      "input": {
+        "duration_sec": 360.0,
+        "sample_count": 2,
+        "criteria": "Collect at least 360 seconds and at least 3 samples"
+      },
+      "expected": {
+        "accepted": 2,
+        "excluded": 0,
+        "completed": false
+      },
+      "actual": {
+        "accepted": 2,
+        "excluded": 0,
+        "completed": false
+      },
+      "details": {
+        "duration_sec": 360.0,
+        "decision": "needs_follow_up",
+        "criteria": "Collect at least 360 seconds and at least 3 samples",
+        "checks": [
+          {
+            "metric": "location_sample_count",
+            "observed": 2,
+            "required": 3,
+            "passed": false
+          },
+          {
+            "metric": "duration_sec",
+            "observed": 360.0,
+            "required": 10.0,
+            "passed": true
+          }
+        ],
+        "excluded_by_reason": {}
+      },
+      "mismatches": [],
+      "outcome": "PASS"
+    },
+    {
+      "id": "C14",
+      "group": "memory",
+      "description": "All returned evidence must respect date, room, and topic with competing notes",
+      "input": {
+        "message": "What did we decide about gyroscope on 2026-09-22 in N1 7F room 701?",
+        "date": "2026-09-22",
+        "place": "N1 7F room 701",
+        "topic": "gyroscope",
+        "relevant_note": "challenge_relevant"
+      },
+      "expected": {
+        "status": "match",
+        "nonempty": true,
+        "all_notes_in_scope": true,
+        "all_items_on_topic": true
+      },
+      "actual": {
+        "status": "match",
+        "nonempty": true,
+        "all_notes_in_scope": true,
+        "all_items_on_topic": true
+      },
+      "details": {
+        "evidence": [
+          {
+            "score": 9.0,
+            "field": "decisions",
+            "text": "Use gyroscope bias correction.",
+            "note_id": "challenge_relevant",
+            "note_name": "Synthetic challenge_relevant",
+            "local_date": "2026-09-22",
+            "local_time": "16:00",
+            "local_weekday_en": "Tuesday",
+            "place_label": "N1 7F room 701"
+          },
+          {
+            "score": 5.5,
+            "field": "summary",
+            "text": "Gyroscope calibration discussion.",
+            "note_id": "challenge_relevant",
+            "note_name": "Synthetic challenge_relevant",
+            "local_date": "2026-09-22",
+            "local_time": "16:00",
+            "local_weekday_en": "Tuesday",
+            "place_label": "N1 7F room 701"
+          }
+        ],
+        "query_terms": [
+          "gyroscope"
+        ],
+        "mode": "decisions"
+      },
+      "mismatches": [],
+      "outcome": "PASS"
+    }
+  ]
+}

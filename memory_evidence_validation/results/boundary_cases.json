@@ -1,0 +1,65 @@
+[
+  {
+    "case": "recent_149",
+    "kind": "recent",
+    "target_rank": 149,
+    "cap": 150,
+    "expected_match": true
+  },
+  {
+    "case": "recent_150",
+    "kind": "recent",
+    "target_rank": 150,
+    "cap": 150,
+    "expected_match": true
+  },
+  {
+    "case": "recent_151",
+    "kind": "recent",
+    "target_rank": 151,
+    "cap": 150,
+    "expected_match": false
+  },
+  {
+    "case": "scoped_scan_1999",
+    "kind": "scoped_scan",
+    "target_rank": 1999,
+    "cap": 2000,
+    "expected_match": true
+  },
+  {
+    "case": "scoped_scan_2000",
+    "kind": "scoped_scan",
+    "target_rank": 2000,
+    "cap": 2000,
+    "expected_match": true
+  },
+  {
+    "case": "scoped_scan_2001",
+    "kind": "scoped_scan",
+    "target_rank": 2001,
+    "cap": 2000,
+    "expected_match": false
+  },
+  {
+    "case": "scoped_retention_149",
+    "kind": "scoped_retention",
+    "target_rank": 149,
+    "cap": 150,
+    "expected_match": true
+  },
+  {
+    "case": "scoped_retention_150",
+    "kind": "scoped_retention",
+    "target_rank": 150,
+    "cap": 150,
+    "expected_match": true
+  },
+  {
+    "case": "scoped_retention_151",
+    "kind": "scoped_retention",
+    "target_rank": 151,
+    "cap": 150,
+    "expected_match": false
+  }
+]

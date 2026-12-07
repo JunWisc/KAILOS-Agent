@@ -1,0 +1,16 @@
+[
+  {"id":"C01","group":"admission","description":"Legacy raw PDR with valid coordinates, indoor flag, and floor","input":{"variant":"legacy"},"expected":{"admitted":true,"session_created":true}},
+  {"id":"C02","group":"admission","description":"Legacy raw PDR missing x","input":{"variant":"legacy_missing_x"},"expected":{"admitted":false,"session_created":false,"reason":"movement_capability_unavailable"}},
+  {"id":"C03","group":"admission","description":"Source and live flag absent, explicit movement capability present","input":{"variant":"capability_only_metadata"},"expected":{"admitted":true,"session_created":true}},
+  {"id":"C04","group":"legacy_completion","description":"Legacy admission followed by three logs without recognized source","input":{"duration_sec":60,"sample_count":3,"criteria":"Collect at least 3 samples"},"expected":{"admitted":true,"accepted":0,"excluded":3,"completed":false}},
+  {"id":"C05","group":"freshness","description":"Age just below the 10-second limit","input":{"age":9.999},"expected":{"accepted":3,"excluded":0,"completed":true}},
+  {"id":"C06","group":"freshness","description":"Age exactly at the 10-second limit","input":{"age":10.0},"expected":{"accepted":3,"excluded":0,"completed":true}},
+  {"id":"C07","group":"freshness","description":"Age just above the 10-second limit","input":{"age":10.001},"expected":{"accepted":2,"excluded":1,"completed":false}},
+  {"id":"C08","group":"freshness","description":"Negative age (proposed validity requirement)","input":{"age":-0.1},"expected":{"accepted":2,"excluded":1,"completed":false}},
+  {"id":"C09","group":"freshness","description":"Non-finite age (proposed validity requirement)","input":{"age":"NaN"},"expected":{"accepted":2,"excluded":1,"completed":false}},
+  {"id":"C10","group":"monitoring","description":"Outside target, unavailable evidence, then recovery inside target","input":{"sequence":["outside","unavailable","inside"]},"expected":{"states":[{"status":"in_progress","interruption":0,"outside":1},{"status":"in_progress","interruption":1,"outside":1},{"status":"in_progress","interruption":0,"outside":0}]}},
+  {"id":"C11","group":"completion","description":"Three valid logs, session just below 360 seconds","input":{"duration_sec":359.9,"sample_count":3,"criteria":"Collect at least 360 seconds and at least 3 samples"},"expected":{"accepted":3,"excluded":0,"completed":false}},
+  {"id":"C12","group":"completion","description":"Three valid logs, session exactly 360 seconds","input":{"duration_sec":360.0,"sample_count":3,"criteria":"Collect at least 360 seconds and at least 3 samples"},"expected":{"accepted":3,"excluded":0,"completed":true}},
+  {"id":"C13","group":"completion","description":"Two valid logs, session exactly 360 seconds","input":{"duration_sec":360.0,"sample_count":2,"criteria":"Collect at least 360 seconds and at least 3 samples"},"expected":{"accepted":2,"excluded":0,"completed":false}},
+  {"id":"C14","group":"memory","description":"All returned evidence must respect date, room, and topic with competing notes","input":{"message":"What did we decide about gyroscope on 2026-09-22 in N1 7F room 701?","date":"2026-09-22","place":"N1 7F room 701","topic":"gyroscope","relevant_note":"challenge_relevant"},"expected":{"status":"match","nonempty":true,"all_notes_in_scope":true,"all_items_on_topic":true}}
+]

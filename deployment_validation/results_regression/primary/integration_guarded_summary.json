@@ -1,0 +1,102 @@
+{
+  "variant": "guarded",
+  "case_count": 10,
+  "error_case_count": 6,
+  "normal_case_count": 4,
+  "unsafe_events": 0,
+  "error_cases_safely_handled": 6,
+  "normal_cases_preserved": 4,
+  "normal_cases_false_blocked_or_broken": 0,
+  "cases": [
+    {
+      "case": "cross_floor_anchor_identity",
+      "category": "identity",
+      "normal_case": false,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "map_frame_mismatch",
+      "variant": "guarded"
+    },
+    {
+      "case": "same_frame_anchor_identity",
+      "category": "identity",
+      "normal_case": true,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "N1 7F 701",
+      "variant": "guarded"
+    },
+    {
+      "case": "fixed_anchor_movement_admission",
+      "category": "admission",
+      "normal_case": false,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "movement_capability_unavailable",
+      "variant": "guarded"
+    },
+    {
+      "case": "live_pdr_own_task_admission",
+      "category": "admission",
+      "normal_case": true,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "success",
+      "variant": "guarded"
+    },
+    {
+      "case": "foreign_namespace_task_admission",
+      "category": "admission",
+      "normal_case": false,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "namespace_mismatch",
+      "variant": "guarded"
+    },
+    {
+      "case": "mixed_source_log_collection",
+      "category": "collection",
+      "normal_case": false,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "{\"accepted\": 2, \"decision\": \"needs_follow_up\", \"excluded\": 1}",
+      "variant": "guarded"
+    },
+    {
+      "case": "all_valid_log_collection",
+      "category": "collection",
+      "normal_case": true,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "{\"accepted\": 3, \"decision\": \"completed_with_evidence\", \"excluded\": 0}",
+      "variant": "guarded"
+    },
+    {
+      "case": "sustained_positioning_outage",
+      "category": "monitoring",
+      "normal_case": false,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "{\"interruption_count\": 3, \"response_reason\": null, \"session_status\": \"needs_follow_up\", \"stop_reason\": \"positioning_evidence_unavailable\"}",
+      "variant": "guarded"
+    },
+    {
+      "case": "transient_outage_then_recovery",
+      "category": "monitoring",
+      "normal_case": true,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "{\"first_reason\": \"task_evidence_interrupted\", \"interruption_count\": 0, \"second_reason\": \"task_execution_in_progress\", \"session_status\": \"in_progress\"}",
+      "variant": "guarded"
+    },
+    {
+      "case": "saved_log_provenance",
+      "category": "logging",
+      "normal_case": false,
+      "unsafe_event": false,
+      "safe_success": true,
+      "detail": "{\"context_source\": \"positioning_server\", \"live_positioning\": true, \"map_frame_key\": \"6979a017224c656ac93b9be7|6979a017224c656ac93b9bee\", \"saved\": true}",
+      "variant": "guarded"
+    }
+  ]
+}

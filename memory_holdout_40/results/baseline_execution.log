@@ -1,0 +1,1 @@
+baseline: 20/40 passed; groups {'topic': {'passed': 8, 'total': 8}, 'typed': {'passed': 8, 'total': 8}, 'historical': {'passed': 0, 'total': 8}, 'no_match': {'passed': 4, 'total': 8}, 'paraphrase': {'passed': 0, 'total': 8}}

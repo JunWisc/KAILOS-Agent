@@ -1,0 +1,4 @@
+case,expected,actual,passed
+contradictory_anchor,False,False,True
+contradictory_nonlive,False,False,True
+normal_live_pdr,True,True,True

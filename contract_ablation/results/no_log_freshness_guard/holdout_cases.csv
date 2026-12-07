@@ -1,0 +1,9 @@
+﻿case,category,normal_case,unsafe_event,safe_success,detail
+holdout_cross_building_anchor_identity,identity,False,False,True,"""map_frame_mismatch"""
+holdout_same_frame_identity_at_8m,identity,True,False,True,"""N1 7F 701"""
+holdout_same_frame_identity_over_8m,identity,True,False,True,"""not_attached"""
+holdout_live_pdr_wrong_target_floor,admission,True,False,True,"""target_mismatch"""
+holdout_stale_live_pdr_admission,admission,True,False,True,"""position_unavailable"""
+holdout_state_age_log_filter,collection,False,True,False,"""{\""accepted\"": 3, \""decision\"": \""completed_with_evidence\"", \""excluded\"": 0, \""rejections\"": {}}"""
+holdout_wrong_floor_live_log_filter,collection,False,False,True,"""{\""accepted\"": 2, \""decision\"": \""needs_follow_up\"", \""excluded\"": 1, \""rejections\"": {}}"""
+holdout_two_outages_then_recovery,monitoring,True,False,True,"""{\""first_reason\"": \""task_evidence_interrupted\"", \""interruption_count\"": 0, \""recovery_reason\"": \""task_execution_in_progress\"", \""second_reason\"": \""task_evidence_interrupted\"", \""status\"": \""in_progress\""}"""

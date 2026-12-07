@@ -1,0 +1,18 @@
+{
+  "python_version": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "python_executable": "C:\\Users\\yoand\\Desktop\\KAILOS_TEXT\\Server v4  (image)\\Server\\Tag_RL_Server_after_threshold_before_revolution_2.12_basement_num\\ai_env\\Scripts\\python.exe",
+  "script_sha256": "657c1e85a79ca424fbca636a0dffbbad324d4e399772ddcd2f724944d1671a49",
+  "boundary_cases_sha256": "ad60ac63dda65fbdea954cbfbf2458d7d3333e8f7f329b45111758f3b0b48387",
+  "inputs": {
+    "evaluation\\memory_retrieval_evaluation.py": "d47246729aad3dce461ed27dd2cf773b5d634c1d11a12eeedbfba3a738eade20",
+    "evaluation\\in_memory_mongo.py": "286287b87d74321e0ce5c129340ad209c238e112dce7d836ebce6570ad93ce19",
+    "memory_holdout_40\\research\\evaluation\\memory_holdout_evaluation.py": "ac15bc7e05a4b0bb273d4d3976d89522dafbbab7162dfa81647d04fd66a575d4",
+    "memory_holdout_40\\research\\evaluation\\memory_holdout_notes.json": "b756e834e43d1259815189dc9b8d55e7cd26ab563e479c24ad19b3ddfd87e6d0",
+    "memory_holdout_40\\research\\evaluation\\memory_holdout_cases.json": "fa762244633969a095f0d41aae0b43cd4b879f388ae5840d243b912a805bf159"
+  },
+  "snapshots": {
+    "baseline": "ad2e35c52020121464bad4172faffc5e4782af191d65b02c1cc840aa1bf416db",
+    "guarded": "9a93f1c607dadda070fcfcf3ac28ded6ce3e76f3d0d6c32a272143c941b23d79"
+  },
+  "scope": "Developer-designed offline extension; explicit lexical topic coverage, not semantic relevance or item-level recall."
+}

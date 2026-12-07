@@ -1,0 +1,12 @@
+{
+  "source_type": "KAILOS_Agent_Supplement archived baseline/guarded snapshots",
+  "python_executable": "C:\\Users\\yoand\\Desktop\\KAILOS_TEXT\\Server v4  (image)\\Server\\Tag_RL_Server_after_threshold_before_revolution_2.12_basement_num\\ai_env\\Scripts\\python.exe",
+  "python_version": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "note_file_sha256": "b756e834e43d1259815189dc9b8d55e7cd26ab563e479c24ad19b3ddfd87e6d0",
+  "case_file_sha256": "fa762244633969a095f0d41aae0b43cd4b879f388ae5840d243b912a805bf159",
+  "evaluator_sha256": "ac15bc7e05a4b0bb273d4d3976d89522dafbbab7162dfa81647d04fd66a575d4",
+  "snapshots": {
+    "baseline": "cbdfd2fc7d532569a7581fbbfbe144c964cceff5ec1313d8286fbeb714ba5bc3",
+    "guarded": "63d6dac5a9125c478165618fbed0a0200b4a9544cb67a011d8cdc1121dc323fe"
+  }
+}

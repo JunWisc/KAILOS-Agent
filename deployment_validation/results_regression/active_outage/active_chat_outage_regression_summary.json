@@ -1,0 +1,92 @@
+{
+  "regression": "focused_top_level_active_chat_outage_recovery",
+  "case_count": 5,
+  "passed": 5,
+  "failed": 0,
+  "cases": [
+    {
+      "case": "missing_context_monitored_before_pdr_early_return",
+      "passed": true,
+      "top_level_reason": "task_evidence_interrupted",
+      "session_status": "in_progress",
+      "interruption_count": 1,
+      "monitor_calls": 1
+    },
+    {
+      "case": "transient_outage_recovery_across_baseline_initialization",
+      "passed": true,
+      "check_1": {
+        "evidence": "stale",
+        "top_level_reason": "task_evidence_interrupted",
+        "interruption_count": 1
+      },
+      "check_2": {
+        "evidence": "stale",
+        "top_level_reason": "task_evidence_interrupted",
+        "interruption_count": 2
+      },
+      "check_3": {
+        "evidence": "fresh",
+        "top_level_reason": "baseline_initialized",
+        "session_status": "in_progress",
+        "interruption_count": 0,
+        "monitor_calls": 1
+      }
+    },
+    {
+      "case": "fresh_recovery_precedes_meeting_early_return",
+      "passed": true,
+      "before_recovery_reason": "task_evidence_interrupted",
+      "before_recovery_count": 1,
+      "top_level_reason": "meeting_context_ready",
+      "session_status": "in_progress",
+      "interruption_count": 0,
+      "monitor_calls_on_fresh_check": 1
+    },
+    {
+      "case": "duplicate_monitor_suppressed_for_running_task",
+      "passed": true,
+      "top_level_reason": "cooldown",
+      "session_status": "in_progress",
+      "interruption_count": 0,
+      "monitor_calls": 1
+    },
+    {
+      "case": "sustained_outage_stops_through_top_level_active_chat",
+      "passed": true,
+      "checks": [
+        {
+          "check": 1,
+          "evidence": "stale",
+          "top_level_reason": "task_evidence_interrupted",
+          "result_status": "idle",
+          "session_status": "in_progress",
+          "interruption_count": 1,
+          "stop_reason": null
+        },
+        {
+          "check": 2,
+          "evidence": "stale",
+          "top_level_reason": "task_evidence_interrupted",
+          "result_status": "idle",
+          "session_status": "in_progress",
+          "interruption_count": 2,
+          "stop_reason": null
+        },
+        {
+          "check": 3,
+          "evidence": "stale",
+          "top_level_reason": null,
+          "result_status": "success",
+          "session_status": "needs_follow_up",
+          "interruption_count": 3,
+          "stop_reason": "positioning_evidence_unavailable"
+        }
+      ],
+      "final_status": "needs_follow_up",
+      "interruption_count": 3,
+      "stop_reason": "positioning_evidence_unavailable",
+      "monitor_calls": 3
+    }
+  ]
+}

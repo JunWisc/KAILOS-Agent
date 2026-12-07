@@ -1,0 +1,15 @@
+C01 PASS Legacy raw PDR with valid coordinates, indoor flag, and floor
+C02 PASS Legacy raw PDR missing x
+C03 PASS Source and live flag absent, explicit movement capability present
+C04 PASS Legacy admission followed by three logs without recognized source
+C05 PASS Age just below the 10-second limit
+C06 PASS Age exactly at the 10-second limit
+C07 PASS Age just above the 10-second limit
+C08 FAIL Negative age (proposed validity requirement)
+C09 FAIL Non-finite age (proposed validity requirement)
+C10 PASS Outside target, unavailable evidence, then recovery inside target
+C11 PASS Three valid logs, session just below 360 seconds
+C12 PASS Three valid logs, session exactly 360 seconds
+C13 PASS Two valid logs, session exactly 360 seconds
+C14 PASS All returned evidence must respect date, room, and topic with competing notes
+Passed: 12/14; failed: 2; errors: 0
