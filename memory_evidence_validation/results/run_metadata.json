@@ -1,6 +1,6 @@
 {
   "python_version": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
-  "python_executable": "C:\\Users\\yoand\\Desktop\\KAILOS_TEXT\\Server v4  (image)\\Server\\Tag_RL_Server_after_threshold_before_revolution_2.12_basement_num\\ai_env\\Scripts\\python.exe",
+  "python_executable": "[REDACTED_LOCAL_PATH]\\ai_env\\Scripts\\python.exe",
   "script_sha256": "657c1e85a79ca424fbca636a0dffbbad324d4e399772ddcd2f724944d1671a49",
   "boundary_cases_sha256": "ad60ac63dda65fbdea954cbfbf2458d7d3333e8f7f329b45111758f3b0b48387",
   "inputs": {
